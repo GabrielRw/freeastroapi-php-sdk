@@ -1,0 +1,19 @@
+* text=auto eol=lf
+
+# Keep the Packagist/Composer dist archive to the runtime library.
+/.github export-ignore
+/generator export-ignore
+/scripts export-ignore
+/spec export-ignore
+/tests export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/phpcs.xml.dist export-ignore
+/phpstan.neon.dist export-ignore
+/phpunit.xml.dist export-ignore
+
+/src/Schemas.php linguist-generated=true
+/src/Operations.php linguist-generated=true
+/src/ClientResources.php linguist-generated=true
+/src/Resources/** linguist-generated=true
+/spec/freeastro.json linguist-generated=true

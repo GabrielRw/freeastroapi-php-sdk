@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<ruleset name="FreeAstroAPI PHP SDK">
+    <description>PSR-12 for the SDK, its generator and tests.</description>
+    <arg name="extensions" value="php"/>
+    <arg name="colors"/>
+    <arg name="cache" value=".phpcs-cache"/>
+    <arg value="sp"/>
+
+    <file>src</file>
+    <file>generator</file>
+    <file>tests</file>
+
+    <rule ref="PSR12"/>
+
+    <!-- Generated type aliases keep long enum unions on one line so PHPStan can parse them. -->
+    <rule ref="Generic.Files.LineLength">
+        <exclude-pattern>src/Schemas.php</exclude-pattern>
+    </rule>
+</ruleset>

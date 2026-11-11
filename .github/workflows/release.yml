@@ -1,0 +1,67 @@
+name: Release
+
+# Runs the checks and creates a GitHub release when a v* tag is pushed (for example v0.1.0).
+#
+# Packagist (https://packagist.org/packages/freeastroapi/sdk) builds versions from git tags, so
+# nothing is uploaded from here: once the package is submitted on Packagist and the GitHub
+# webhook is enabled (Packagist profile -> "GitHub hook sync", or the repository's
+# Settings -> Webhooks -> https://packagist.org/api/github), pushing the tag publishes it.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.4"
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: composer validate --strict --no-check-lock
+      - run: composer update --no-interaction --no-progress --prefer-dist
+      - name: Check the tag matches FreeAstro::VERSION
+        run: |
+          version="v$(php -r 'require "vendor/autoload.php"; echo FreeAstroApi\Sdk\FreeAstro::VERSION;')"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match FreeAstro::VERSION $version" >&2
+            exit 1
+          fi
+      - run: composer check
+      - name: Contract tests
+        run: python scripts/with_prism.py -- vendor/bin/phpunit --testsuite contract
+      - name: Release notes from CHANGELOG.md
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '
+            $0 ~ "^## " { if (found) exit; if ($2 == v) { found = 1; next } }
+            found { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if [ ! -s "$RUNNER_TEMP/notes.md" ]; then
+            echo "CHANGELOG.md has no section for $version" >&2
+            exit 1
+          fi
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+            --notes-file "$RUNNER_TEMP/notes.md"

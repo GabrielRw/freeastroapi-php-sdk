@@ -1,0 +1,103 @@
+{
+    "name": "freeastroapi/sdk",
+    "description": "Official PHP SDK for FreeAstroAPI: Western, Vedic and Chinese astrology, numerology, horoscopes and ephemeris over a typed REST client.",
+    "type": "library",
+    "license": "Apache-2.0",
+    "keywords": [
+        "astrology",
+        "api",
+        "sdk",
+        "freeastroapi",
+        "natal-chart",
+        "vedic",
+        "horoscope",
+        "psr-18"
+    ],
+    "homepage": "https://www.freeastroapi.com/docs/utilities/sdk",
+    "authors": [
+        {
+            "name": "FreeAstroAPI",
+            "homepage": "https://www.freeastroapi.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/GabrielRw/freeastroapi-php-sdk/issues",
+        "source": "https://github.com/GabrielRw/freeastroapi-php-sdk",
+        "docs": "https://www.freeastroapi.com/docs/utilities/sdk"
+    },
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "php-http/discovery": "^1.19",
+        "psr/http-client": "^1.0",
+        "psr/http-client-implementation": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-factory-implementation": "^1.0",
+        "psr/http-message": "^1.1 || ^2.0"
+    },
+    "require-dev": {
+        "guzzlehttp/guzzle": "^7.8",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpunit/phpunit": "^10.5 || ^11.5",
+        "squizlabs/php_codesniffer": "^3.10",
+        "symfony/http-client": "^6.4 || ^7.0"
+    },
+    "suggest": {
+        "guzzlehttp/guzzle": "Default PSR-18 HTTP client; the SDK applies its timeout option to it automatically.",
+        "symfony/http-client": "Alternative PSR-18 HTTP client (with nyholm/psr7); the SDK applies its timeout option to it automatically."
+    },
+    "autoload": {
+        "psr-4": {
+            "FreeAstroApi\\Sdk\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "FreeAstroApi\\Sdk\\Generator\\": "generator/",
+            "FreeAstroApi\\Sdk\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": false
+        }
+    },
+    "scripts": {
+        "generate": "@php generator/generate.php",
+        "generate:check": "@php generator/generate.php --check",
+        "generate:fixtures": [
+            "@php generator/generate.php --spec=tests/fixtures/synthetic-spec.json --out=build/fixtures/shared --namespace=FreeAstroApi\\\\Sdk\\\\Tests\\\\Generated\\\\Shared",
+            "@php generator/generate.php --spec=tests/fixtures/generator-edge-cases.json --out=build/fixtures/edge --namespace=FreeAstroApi\\\\Sdk\\\\Tests\\\\Generated\\\\Edge"
+        ],
+        "test": "phpunit",
+        "test:contract": "python3 scripts/with_prism.py -- vendor/bin/phpunit --testsuite contract",
+        "test:live": "phpunit --testsuite live",
+        "analyse": "phpstan analyse --no-progress --memory-limit=1G",
+        "analyse:fixtures": [
+            "@generate:fixtures",
+            "phpstan analyse --no-progress --memory-limit=1G build/fixtures"
+        ],
+        "cs": "phpcs",
+        "cs:fix": "phpcbf",
+        "check": [
+            "@generate:check",
+            "@cs",
+            "@analyse",
+            "@analyse:fixtures",
+            "@test"
+        ]
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "scripts-descriptions": {
+        "generate": "Regenerate src/ from spec/freeastro.json",
+        "generate:check": "Fail if the generated code is out of date",
+        "generate:fixtures": "Generate the synthetic fixture specs into build/fixtures",
+        "test:contract": "Run every operation against a Prism mock (needs Node.js and Python 3)",
+        "test:live": "Smoke-test production (needs FREEASTRO_TEST_API_KEY)",
+        "analyse:fixtures": "PHPStan on code generated from the synthetic fixture specs",
+        "check": "Everything CI runs, except the contract tests"
+    }
+}
