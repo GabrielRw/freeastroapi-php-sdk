@@ -37,7 +37,7 @@ final class FreeAstro extends ClientResources
     public const VERSION = '0.1.0';
     public const DEFAULT_BASE_URL = 'https://api.freeastroapi.com';
     public const DEFAULT_TIMEOUT = 20.0;
-    public const DEFAULT_MAX_RETRIES = 2;
+    public const DEFAULT_MAX_RETRIES = RetryPolicy::DEFAULT_MAX_RETRIES;
 
     private readonly Transport $transport;
 
@@ -46,7 +46,7 @@ final class FreeAstro extends ClientResources
      * @param string|null $baseUrl defaults to FREEASTRO_BASE_URL, then https://api.freeastroapi.com
      * @param float $timeout seconds; applied when the SDK creates the Guzzle or Symfony client itself.
      *                       Configure timeouts on your own client when you pass `$httpClient`.
-     * @param int $maxRetries retries for replay-safe requests on 408/429/5xx and network errors
+     * @param int $maxRetries automatic retries per request; see {@see RetryPolicy} for what is retried
      * @param ClientInterface|null $httpClient any PSR-18 client; discovered when omitted
      * @param RequestFactoryInterface|null $requestFactory PSR-17 factory; discovered when omitted
      * @param StreamFactoryInterface|null $streamFactory PSR-17 factory; discovered when omitted

@@ -46,7 +46,15 @@ final class TransitsResource
     public function insights(array $body, ?RequestOptions $options = null): array
     {
         /** @var TransitInsightsResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/transits/insights', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/transits/insights',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_western_transits_insights',
+        );
 
         return $result;
     }
@@ -68,7 +76,15 @@ final class TransitsResource
     public function search(array $body, ?RequestOptions $options = null): array
     {
         /** @var TransitSearchResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/transits/search', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/transits/search',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_western_transits_search',
+        );
 
         return $result;
     }
@@ -90,7 +106,15 @@ final class TransitsResource
     public function timeline(array $body, ?RequestOptions $options = null): array
     {
         /** @var TransitTimelineResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/transits/timeline', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/transits/timeline',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_western_transits_timeline',
+        );
 
         return $result;
     }
@@ -119,6 +143,7 @@ final class TransitsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_transits_timeline_index_documents',
         );
 
         return $result;

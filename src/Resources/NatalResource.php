@@ -22,8 +22,12 @@ use FreeAstroApi\Sdk\Schemas;
  * @phpstan-import-type ExperimentalSolarReturnChartRequest from Schemas
  * @phpstan-import-type ExperimentalSynastryChartRequest from Schemas
  * @phpstan-import-type ExperimentalTransitChartRequest from Schemas
+ * @phpstan-import-type NatalCalculateResponse from Schemas
  * @phpstan-import-type NatalChartRequest from Schemas
+ * @phpstan-import-type PsychologicalReportJobResponse from Schemas
+ * @phpstan-import-type ReportCreditsResponse from Schemas
  * @phpstan-import-type SimpleNatalRequest from Schemas
+ * @phpstan-import-type SimpleNatalResponse from Schemas
  */
 final class NatalResource
 {
@@ -45,13 +49,16 @@ final class NatalResource
      * @param SimpleNatalRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return SimpleNatalResponse
      *
      * @throws FreeAstroException
      */
-    public function simple(array $body, ?RequestOptions $options = null): mixed
+    public function simple(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/natal', [], [], $body, $options);
+        /** @var SimpleNatalResponse $result */
+        $result = $this->transport->json('POST', '/natal', [], [], $body, $options, operationId: 'simple_natal');
+
+        return $result;
     }
 
     /**
@@ -68,13 +75,24 @@ final class NatalResource
      * } $query
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return NatalCalculateResponse
      *
      * @throws FreeAstroException
      */
-    public function calculate(array $body, array $query = [], ?RequestOptions $options = null): mixed
+    public function calculate(array $body, array $query = [], ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/natal/calculate', [], $query, $body, $options);
+        /** @var NatalCalculateResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/natal/calculate',
+            [],
+            $query,
+            $body,
+            $options,
+            operationId: 'v1_natal_calculate',
+        );
+
+        return $result;
     }
 
     /**
@@ -84,16 +102,27 @@ final class NatalResource
      *
      * `POST /api/v1/natal/chart/`
      *
+     * Returns the image/svg+xml or image/png response body as a string; binary formats are raw bytes.
+     *
      * @param ExperimentalNatalChartRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return string
      *
      * @throws FreeAstroException
      */
-    public function chart(array $body, ?RequestOptions $options = null): mixed
+    public function chart(array $body, ?RequestOptions $options = null): string
     {
-        return $this->transport->json('POST', '/api/v1/natal/chart/', [], [], $body, $options);
+        return $this->transport->text(
+            'POST',
+            '/api/v1/natal/chart/',
+            [],
+            [],
+            $body,
+            $options,
+            'image/svg+xml, image/png',
+            operationId: 'v1_natal_chart',
+        );
     }
 
     /**
@@ -104,16 +133,27 @@ final class NatalResource
      *
      * `POST /api/v1/natal/chart/composite`
      *
+     * Returns the image/svg+xml or image/png response body as a string; binary formats are raw bytes.
+     *
      * @param ExperimentalCompositeChartRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return string
      *
      * @throws FreeAstroException
      */
-    public function chartComposite(array $body, ?RequestOptions $options = null): mixed
+    public function chartComposite(array $body, ?RequestOptions $options = null): string
     {
-        return $this->transport->json('POST', '/api/v1/natal/chart/composite', [], [], $body, $options);
+        return $this->transport->text(
+            'POST',
+            '/api/v1/natal/chart/composite',
+            [],
+            [],
+            $body,
+            $options,
+            'image/svg+xml, image/png',
+            operationId: 'v1_natal_chart_composite',
+        );
     }
 
     /**
@@ -123,16 +163,27 @@ final class NatalResource
      *
      * `POST /api/v1/natal/chart/progressions`
      *
+     * Returns the image/svg+xml or image/png response body as a string; binary formats are raw bytes.
+     *
      * @param ExperimentalSecondaryProgressionsChartRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return string
      *
      * @throws FreeAstroException
      */
-    public function chartProgressions(array $body, ?RequestOptions $options = null): mixed
+    public function chartProgressions(array $body, ?RequestOptions $options = null): string
     {
-        return $this->transport->json('POST', '/api/v1/natal/chart/progressions', [], [], $body, $options);
+        return $this->transport->text(
+            'POST',
+            '/api/v1/natal/chart/progressions',
+            [],
+            [],
+            $body,
+            $options,
+            'image/svg+xml, image/png',
+            operationId: 'v1_natal_chart_progressions',
+        );
     }
 
     /**
@@ -142,16 +193,27 @@ final class NatalResource
      *
      * `POST /api/v1/natal/chart/secondary-progressions`
      *
+     * Returns the image/svg+xml or image/png response body as a string; binary formats are raw bytes.
+     *
      * @param ExperimentalSecondaryProgressionsChartRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return string
      *
      * @throws FreeAstroException
      */
-    public function chartSecondaryProgressions(array $body, ?RequestOptions $options = null): mixed
+    public function chartSecondaryProgressions(array $body, ?RequestOptions $options = null): string
     {
-        return $this->transport->json('POST', '/api/v1/natal/chart/secondary-progressions', [], [], $body, $options);
+        return $this->transport->text(
+            'POST',
+            '/api/v1/natal/chart/secondary-progressions',
+            [],
+            [],
+            $body,
+            $options,
+            'image/svg+xml, image/png',
+            operationId: 'v1_natal_chart_secondary_progressions',
+        );
     }
 
     /**
@@ -161,16 +223,27 @@ final class NatalResource
      *
      * `POST /api/v1/natal/chart/solar-return`
      *
+     * Returns the image/svg+xml or image/png response body as a string; binary formats are raw bytes.
+     *
      * @param ExperimentalSolarReturnChartRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return string
      *
      * @throws FreeAstroException
      */
-    public function chartSolarReturn(array $body, ?RequestOptions $options = null): mixed
+    public function chartSolarReturn(array $body, ?RequestOptions $options = null): string
     {
-        return $this->transport->json('POST', '/api/v1/natal/chart/solar-return', [], [], $body, $options);
+        return $this->transport->text(
+            'POST',
+            '/api/v1/natal/chart/solar-return',
+            [],
+            [],
+            $body,
+            $options,
+            'image/svg+xml, image/png',
+            operationId: 'v1_natal_chart_solar_return',
+        );
     }
 
     /**
@@ -181,16 +254,27 @@ final class NatalResource
      *
      * `POST /api/v1/natal/chart/synastry`
      *
+     * Returns the image/svg+xml or image/png response body as a string; binary formats are raw bytes.
+     *
      * @param ExperimentalSynastryChartRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return string
      *
      * @throws FreeAstroException
      */
-    public function chartSynastry(array $body, ?RequestOptions $options = null): mixed
+    public function chartSynastry(array $body, ?RequestOptions $options = null): string
     {
-        return $this->transport->json('POST', '/api/v1/natal/chart/synastry', [], [], $body, $options);
+        return $this->transport->text(
+            'POST',
+            '/api/v1/natal/chart/synastry',
+            [],
+            [],
+            $body,
+            $options,
+            'image/svg+xml, image/png',
+            operationId: 'v1_natal_chart_synastry',
+        );
     }
 
     /**
@@ -200,16 +284,27 @@ final class NatalResource
      *
      * `POST /api/v1/natal/chart/transits`
      *
+     * Returns the image/svg+xml or image/png response body as a string; binary formats are raw bytes.
+     *
      * @param ExperimentalTransitChartRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return string
      *
      * @throws FreeAstroException
      */
-    public function chartTransits(array $body, ?RequestOptions $options = null): mixed
+    public function chartTransits(array $body, ?RequestOptions $options = null): string
     {
-        return $this->transport->json('POST', '/api/v1/natal/chart/transits', [], [], $body, $options);
+        return $this->transport->text(
+            'POST',
+            '/api/v1/natal/chart/transits',
+            [],
+            [],
+            $body,
+            $options,
+            'image/svg+xml, image/png',
+            operationId: 'v1_natal_chart_transits',
+        );
     }
 
     /**
@@ -219,19 +314,32 @@ final class NatalResource
      *
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return ReportCreditsResponse
      *
      * @throws FreeAstroException
      */
-    public function reportCredits(?RequestOptions $options = null): mixed
+    public function reportCredits(?RequestOptions $options = null): array
     {
-        return $this->transport->json('GET', '/api/v1/natal/report-credits', [], [], null, $options);
+        /** @var ReportCreditsResponse $result */
+        $result = $this->transport->json(
+            'GET',
+            '/api/v1/natal/report-credits',
+            [],
+            [],
+            null,
+            $options,
+            operationId: 'v1_natal_report_credits',
+        );
+
+        return $result;
     }
 
     /**
      * Get Psychological Report
      *
      * `GET /api/v1/natal/report/{job_id}`
+     *
+     * Returns the application/pdf response body as a string (JSON responses are decoded); binary formats are raw bytes.
      *
      * @param string $jobId
      * @param array{
@@ -240,19 +348,24 @@ final class NatalResource
      * } $query
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return PsychologicalReportJobResponse|string
      *
      * @throws FreeAstroException
      */
     public function report(string $jobId, array $query = [], ?RequestOptions $options = null): mixed
     {
-        return $this->transport->json(
+        /** @var PsychologicalReportJobResponse|string $result */
+        $result = $this->transport->call(
             'GET',
             '/api/v1/natal/report/{job_id}',
             ['job_id' => $jobId],
             $query,
             null,
             $options,
+            'application/json, application/pdf',
+            operationId: 'v1_natal_report_job_id',
         );
+
+        return $result;
     }
 }

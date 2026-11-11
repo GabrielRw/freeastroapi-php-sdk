@@ -1147,6 +1147,7 @@ final class Generator
         if ($accept !== 'application/json') {
             $callArgs[] = self::export($accept);
         }
+        $callArgs[] = 'operationId: ' . self::export($o['id']);
         $call = "\$this->transport->$kind(" . implode(', ', $callArgs) . ')';
         if (strlen('        $result = ' . $call . ';') > self::MAX_LINE) {
             $call = "\$this->transport->$kind(\n            " . implode(",\n            ", $callArgs) . ",\n        )";

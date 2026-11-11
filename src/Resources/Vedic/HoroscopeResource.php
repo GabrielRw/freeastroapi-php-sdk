@@ -52,7 +52,15 @@ final class HoroscopeResource
     public function dailyBulk(array $query = [], ?RequestOptions $options = null): array
     {
         /** @var DailyRashifalBulkResponse $result */
-        $result = $this->transport->json('GET', '/api/v2/vedic/horoscope/daily/bulk', [], $query, null, $options);
+        $result = $this->transport->json(
+            'GET',
+            '/api/v2/vedic/horoscope/daily/bulk',
+            [],
+            $query,
+            null,
+            $options,
+            operationId: 'v2_vedic_horoscope_daily_bulk',
+        );
 
         return $result;
     }
@@ -75,7 +83,15 @@ final class HoroscopeResource
     public function dailyPersonal(array $body, ?RequestOptions $options = null): array
     {
         /** @var DailyVedicHoroscopeV2Response $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/horoscope/daily/personal', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/horoscope/daily/personal',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_horoscope_daily_personal',
+        );
 
         return $result;
     }
@@ -107,7 +123,15 @@ final class HoroscopeResource
     public function dailySign(array $query, ?RequestOptions $options = null): array
     {
         /** @var DailyRashifalSignResponse $result */
-        $result = $this->transport->json('GET', '/api/v2/vedic/horoscope/daily/sign', [], $query, null, $options);
+        $result = $this->transport->json(
+            'GET',
+            '/api/v2/vedic/horoscope/daily/sign',
+            [],
+            $query,
+            null,
+            $options,
+            operationId: 'v2_vedic_horoscope_daily_sign',
+        );
 
         return $result;
     }

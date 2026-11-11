@@ -17,6 +17,7 @@ use FreeAstroApi\Sdk\Schemas;
  * Operations reached through `$client->space`.
  *
  * @phpstan-import-type SpaceChartRequest from Schemas
+ * @phpstan-import-type SpaceChartResponse from Schemas
  * @phpstan-import-type SpaceChartSvgRequest from Schemas
  */
 final class SpaceResource
@@ -33,13 +34,24 @@ final class SpaceResource
      * @param SpaceChartRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return SpaceChartResponse
      *
      * @throws FreeAstroException
      */
-    public function chart(array $body, ?RequestOptions $options = null): mixed
+    public function chart(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/space/chart', [], [], $body, $options);
+        /** @var SpaceChartResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/space/chart',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_space_chart',
+        );
+
+        return $result;
     }
 
     /**
@@ -49,15 +61,26 @@ final class SpaceResource
      *
      * `POST /api/v1/space/chart/svg`
      *
+     * Returns the image/svg+xml response body as a string; binary formats are raw bytes.
+     *
      * @param SpaceChartSvgRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return string
      *
      * @throws FreeAstroException
      */
-    public function chartSvg(array $body, ?RequestOptions $options = null): mixed
+    public function chartSvg(array $body, ?RequestOptions $options = null): string
     {
-        return $this->transport->json('POST', '/api/v1/space/chart/svg', [], [], $body, $options);
+        return $this->transport->text(
+            'POST',
+            '/api/v1/space/chart/svg',
+            [],
+            [],
+            $body,
+            $options,
+            'image/svg+xml',
+            operationId: 'v1_space_chart_svg',
+        );
     }
 }

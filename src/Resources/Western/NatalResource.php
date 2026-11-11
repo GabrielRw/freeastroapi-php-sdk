@@ -44,7 +44,15 @@ final class NatalResource
     public function insights(array $body, ?RequestOptions $options = null): array
     {
         /** @var NatalInsightsResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/natal/insights', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/natal/insights',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_western_natal_insights',
+        );
 
         return $result;
     }
@@ -73,6 +81,7 @@ final class NatalResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_natal_insights_index_documents',
         );
 
         return $result;

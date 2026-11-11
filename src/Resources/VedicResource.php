@@ -41,12 +41,22 @@ use FreeAstroApi\Sdk\Schemas;
  * @phpstan-import-type VargasRequest from Schemas
  * @phpstan-import-type VargasV2Response from Schemas
  * @phpstan-import-type VedicBatchRequest from Schemas
+ * @phpstan-import-type VedicBatchResponse from Schemas
+ * @phpstan-import-type VedicCalculateResponse from Schemas
  * @phpstan-import-type VedicChartRequest from Schemas
+ * @phpstan-import-type VedicChartResponse from Schemas
  * @phpstan-import-type VedicChatRequest from Schemas
  * @phpstan-import-type VedicChatResponse from Schemas
+ * @phpstan-import-type VedicCompatibilityResponse from Schemas
  * @phpstan-import-type VedicDashaInsightsResponse from Schemas
+ * @phpstan-import-type VedicDashaResponse from Schemas
+ * @phpstan-import-type VedicMatchResponse from Schemas
+ * @phpstan-import-type VedicPanchangResponse from Schemas
  * @phpstan-import-type VedicQARequest from Schemas
  * @phpstan-import-type VedicQAResponse from Schemas
+ * @phpstan-import-type VedicStrengthResponse from Schemas
+ * @phpstan-import-type VedicVargasResponse from Schemas
+ * @phpstan-import-type VedicYogasResponse from Schemas
  * @phpstan-import-type YogasV2Response from Schemas
  */
 final class VedicResource
@@ -81,13 +91,24 @@ final class VedicResource
      * @param VedicBatchRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return VedicBatchResponse
      *
      * @throws FreeAstroException
      */
-    public function batch(array $body, ?RequestOptions $options = null): mixed
+    public function batch(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/vedic/batch', [], [], $body, $options);
+        /** @var VedicBatchResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/vedic/batch',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_vedic_batch',
+        );
+
+        return $result;
     }
 
     /**
@@ -101,13 +122,24 @@ final class VedicResource
      * @param VedicChartRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return VedicCalculateResponse
      *
      * @throws FreeAstroException
      */
-    public function calculateV1(array $body, ?RequestOptions $options = null): mixed
+    public function calculateV1(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/vedic/calculate', [], [], $body, $options);
+        /** @var VedicCalculateResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/vedic/calculate',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_vedic_calculate',
+        );
+
+        return $result;
     }
 
     /**
@@ -121,13 +153,24 @@ final class VedicResource
      * @param BaseChartRequestV1 $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return VedicChartResponse
      *
      * @throws FreeAstroException
      */
-    public function chartV1(array $body, ?RequestOptions $options = null): mixed
+    public function chartV1(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/vedic/chart', [], [], $body, $options);
+        /** @var VedicChartResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/vedic/chart',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_vedic_chart',
+        );
+
+        return $result;
     }
 
     /**
@@ -141,13 +184,24 @@ final class VedicResource
      * @param CompatibilityRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return VedicCompatibilityResponse
      *
      * @throws FreeAstroException
      */
-    public function compatibilityV1(array $body, ?RequestOptions $options = null): mixed
+    public function compatibilityV1(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/vedic/compatibility', [], [], $body, $options);
+        /** @var VedicCompatibilityResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/vedic/compatibility',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_vedic_compatibility',
+        );
+
+        return $result;
     }
 
     /**
@@ -160,13 +214,24 @@ final class VedicResource
      * @param DashaRequestV1 $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return VedicDashaResponse
      *
      * @throws FreeAstroException
      */
-    public function dashaV1(array $body, ?RequestOptions $options = null): mixed
+    public function dashaV1(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/vedic/dasha', [], [], $body, $options);
+        /** @var VedicDashaResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/vedic/dasha',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_vedic_dasha',
+        );
+
+        return $result;
     }
 
     /**
@@ -186,7 +251,15 @@ final class VedicResource
     public function dashaInsightsV1(array $body, ?RequestOptions $options = null): array
     {
         /** @var VedicDashaInsightsResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/vedic/dasha/insights', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/vedic/dasha/insights',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_vedic_dasha_insights',
+        );
 
         return $result;
     }
@@ -202,13 +275,24 @@ final class VedicResource
      * @param MatchRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return VedicMatchResponse
      *
      * @throws FreeAstroException
      */
-    public function matchV1(array $body, ?RequestOptions $options = null): mixed
+    public function matchV1(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/vedic/match', [], [], $body, $options);
+        /** @var VedicMatchResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/vedic/match',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_vedic_match',
+        );
+
+        return $result;
     }
 
     /**
@@ -221,13 +305,24 @@ final class VedicResource
      * @param PanchangRequestV1 $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return VedicPanchangResponse
      *
      * @throws FreeAstroException
      */
-    public function panchangV1(array $body, ?RequestOptions $options = null): mixed
+    public function panchangV1(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/vedic/panchang', [], [], $body, $options);
+        /** @var VedicPanchangResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/vedic/panchang',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_vedic_panchang',
+        );
+
+        return $result;
     }
 
     /**
@@ -240,13 +335,24 @@ final class VedicResource
      * @param BaseChartRequestV1 $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return VedicStrengthResponse
      *
      * @throws FreeAstroException
      */
-    public function strengthV1(array $body, ?RequestOptions $options = null): mixed
+    public function strengthV1(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/vedic/strength', [], [], $body, $options);
+        /** @var VedicStrengthResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/vedic/strength',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_vedic_strength',
+        );
+
+        return $result;
     }
 
     /**
@@ -259,13 +365,24 @@ final class VedicResource
      * @param VargaRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return VedicVargasResponse
      *
      * @throws FreeAstroException
      */
-    public function vargasV1(array $body, ?RequestOptions $options = null): mixed
+    public function vargasV1(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/vedic/vargas', [], [], $body, $options);
+        /** @var VedicVargasResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/vedic/vargas',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_vedic_vargas',
+        );
+
+        return $result;
     }
 
     /**
@@ -278,13 +395,24 @@ final class VedicResource
      * @param BaseChartRequestV1 $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return VedicYogasResponse
      *
      * @throws FreeAstroException
      */
-    public function yogasV1(array $body, ?RequestOptions $options = null): mixed
+    public function yogasV1(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/vedic/yogas', [], [], $body, $options);
+        /** @var VedicYogasResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/vedic/yogas',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_vedic_yogas',
+        );
+
+        return $result;
     }
 
     /**
@@ -304,7 +432,15 @@ final class VedicResource
     public function calculate(array $body, ?RequestOptions $options = null): array
     {
         /** @var CalculateV2Response $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/calculate', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/calculate',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_calculate',
+        );
 
         return $result;
     }
@@ -326,7 +462,15 @@ final class VedicResource
     public function chart(array $body, ?RequestOptions $options = null): array
     {
         /** @var ChartV2Response $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/chart', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/chart',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_chart',
+        );
 
         return $result;
     }
@@ -350,7 +494,15 @@ final class VedicResource
     public function chat(array $body, ?RequestOptions $options = null): array
     {
         /** @var VedicChatResponse $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/chat', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/chat',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_chat',
+        );
 
         return $result;
     }
@@ -372,7 +524,15 @@ final class VedicResource
     public function compatibility(array $body, ?RequestOptions $options = null): array
     {
         /** @var CompatibilityV2Response $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/compatibility', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/compatibility',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_compatibility',
+        );
 
         return $result;
     }
@@ -394,7 +554,15 @@ final class VedicResource
     public function dasha(array $body, ?RequestOptions $options = null): array
     {
         /** @var DashaV2Response $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/dasha', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/dasha',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_dasha',
+        );
 
         return $result;
     }
@@ -416,7 +584,15 @@ final class VedicResource
     public function dashaInsights(array $body, ?RequestOptions $options = null): array
     {
         /** @var VedicDashaInsightsResponse $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/dasha/insights', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/dasha/insights',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_dasha_insights',
+        );
 
         return $result;
     }
@@ -438,7 +614,15 @@ final class VedicResource
     public function kp(array $body, ?RequestOptions $options = null): array
     {
         /** @var KPChartResponse $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/kp', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/kp',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_kp',
+        );
 
         return $result;
     }
@@ -469,6 +653,7 @@ final class VedicResource
             $body,
             $options,
             'image/svg+xml, image/png',
+            operationId: 'v2_vedic_kp_render',
         );
     }
 
@@ -489,7 +674,15 @@ final class VedicResource
     public function match(array $body, ?RequestOptions $options = null): array
     {
         /** @var CompatibilityV2Response $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/match', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/match',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_match',
+        );
 
         return $result;
     }
@@ -512,7 +705,15 @@ final class VedicResource
     public function panchang(array $body, ?RequestOptions $options = null): array
     {
         /** @var PanchangV2Response $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/panchang', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/panchang',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_panchang',
+        );
 
         return $result;
     }
@@ -534,7 +735,15 @@ final class VedicResource
     public function qa(array $body, ?RequestOptions $options = null): array
     {
         /** @var VedicQAResponse $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/qa', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/qa',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_qa',
+        );
 
         return $result;
     }
@@ -556,7 +765,15 @@ final class VedicResource
     public function strength(array $body, ?RequestOptions $options = null): array
     {
         /** @var StrengthV2Response $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/strength', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/strength',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_strength',
+        );
 
         return $result;
     }
@@ -578,7 +795,15 @@ final class VedicResource
     public function vargas(array $body, ?RequestOptions $options = null): array
     {
         /** @var VargasV2Response $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/vargas', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/vargas',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_vargas',
+        );
 
         return $result;
     }
@@ -600,7 +825,15 @@ final class VedicResource
     public function yogas(array $body, ?RequestOptions $options = null): array
     {
         /** @var YogasV2Response $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/yogas', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/yogas',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_yogas',
+        );
 
         return $result;
     }

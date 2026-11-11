@@ -62,6 +62,7 @@ final class ProgressionsResource
             $query,
             $body,
             $options,
+            operationId: 'v1_western_progressions_converse_secondary',
         );
 
         return $result;
@@ -89,6 +90,7 @@ final class ProgressionsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_progressions_converse_secondary_calendar',
         );
 
         return $result;
@@ -116,6 +118,7 @@ final class ProgressionsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_progressions_converse_secondary_exact_aspects',
         );
 
         return $result;
@@ -143,6 +146,7 @@ final class ProgressionsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_progressions_converse_secondary_exact_ingresses',
         );
 
         return $result;
@@ -173,6 +177,7 @@ final class ProgressionsResource
             $query,
             $body,
             $options,
+            operationId: 'v1_western_progressions_quaternary',
         );
 
         return $result;
@@ -200,6 +205,7 @@ final class ProgressionsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_progressions_quaternary_calendar',
         );
 
         return $result;
@@ -227,6 +233,7 @@ final class ProgressionsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_progressions_quaternary_exact_aspects',
         );
 
         return $result;
@@ -254,6 +261,7 @@ final class ProgressionsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_progressions_quaternary_exact_ingresses',
         );
 
         return $result;
@@ -277,7 +285,15 @@ final class ProgressionsResource
     public function quotidian(array $body, array $query = [], ?RequestOptions $options = null): array
     {
         /** @var ProgressionChartResponse|ProgressionTableResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/progressions/quotidian', [], $query, $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/progressions/quotidian',
+            [],
+            $query,
+            $body,
+            $options,
+            operationId: 'v1_western_progressions_quotidian',
+        );
 
         return $result;
     }
@@ -304,6 +320,7 @@ final class ProgressionsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_progressions_quotidian_calendar',
         );
 
         return $result;
@@ -331,6 +348,7 @@ final class ProgressionsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_progressions_quotidian_exact_aspects',
         );
 
         return $result;
@@ -358,6 +376,7 @@ final class ProgressionsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_progressions_quotidian_exact_ingresses',
         );
 
         return $result;
@@ -385,7 +404,15 @@ final class ProgressionsResource
     public function secondary(array $body, array $query = [], ?RequestOptions $options = null): array
     {
         /** @var SecondaryProgressionsResponse|ProgressionTableResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/progressions/secondary', [], $query, $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/progressions/secondary',
+            [],
+            $query,
+            $body,
+            $options,
+            operationId: 'v1_western_progressions_secondary',
+        );
 
         return $result;
     }
@@ -412,6 +439,7 @@ final class ProgressionsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_progressions_secondary_calendar',
         );
 
         return $result;
@@ -439,6 +467,7 @@ final class ProgressionsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_progressions_secondary_exact_aspects',
         );
 
         return $result;
@@ -466,6 +495,7 @@ final class ProgressionsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_progressions_secondary_exact_ingresses',
         );
 
         return $result;
@@ -489,7 +519,15 @@ final class ProgressionsResource
     public function tertiary(array $body, array $query = [], ?RequestOptions $options = null): array
     {
         /** @var ProgressionChartResponse|ProgressionTableResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/progressions/tertiary', [], $query, $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/progressions/tertiary',
+            [],
+            $query,
+            $body,
+            $options,
+            operationId: 'v1_western_progressions_tertiary',
+        );
 
         return $result;
     }
@@ -516,6 +554,7 @@ final class ProgressionsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_progressions_tertiary_calendar',
         );
 
         return $result;
@@ -543,6 +582,7 @@ final class ProgressionsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_progressions_tertiary_exact_aspects',
         );
 
         return $result;
@@ -570,6 +610,7 @@ final class ProgressionsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_progressions_tertiary_exact_ingresses',
         );
 
         return $result;

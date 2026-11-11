@@ -102,6 +102,38 @@ final class ErrorMappingTest extends TestCase
         }
     }
 
+    public function testGatewayErrorResponse(): void
+    {
+        $http = new QueueClient(QueueClient::json(
+            ['error' => 'rate_limited', 'detail' => 'Too many requests', 'retry_after_ms' => 60000],
+            429,
+        ));
+        try {
+            Factory::client($http)->geo->search(['q' => 'Paris']);
+            self::fail('Expected a RateLimitException');
+        } catch (RateLimitException $e) {
+            self::assertSame('FreeAstroAPI returned HTTP 429: Too many requests', $e->getMessage());
+            self::assertSame('rate_limited', $e->getErrorCode());
+            self::assertSame(60.0, $e->getRetryAfter());
+        }
+        self::assertCount(1, $http->requests);
+    }
+
+    public function testRouteErrorResponseWithADetailObject(): void
+    {
+        $http = new QueueClient(QueueClient::json(
+            ['detail' => ['error' => 'city_not_found', 'message' => 'No city matches "Atlantis"', 'q' => 'Atlantis']],
+            404,
+        ));
+        try {
+            Factory::client($http)->geo->search(['q' => 'Atlantis']);
+            self::fail('Expected a NotFoundException');
+        } catch (NotFoundException $e) {
+            self::assertSame('FreeAstroAPI returned HTTP 404: No city matches "Atlantis"', $e->getMessage());
+            self::assertSame('city_not_found', $e->getErrorCode());
+        }
+    }
+
     public function testProblemJson(): void
     {
         $http = new QueueClient(new Response(

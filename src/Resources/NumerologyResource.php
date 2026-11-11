@@ -41,7 +41,15 @@ final class NumerologyResource
     public function alphabets(?RequestOptions $options = null): array
     {
         /** @var NumerologyAlphabetsResponse $result */
-        $result = $this->transport->json('GET', '/api/v1/numerology/alphabets', [], [], null, $options);
+        $result = $this->transport->json(
+            'GET',
+            '/api/v1/numerology/alphabets',
+            [],
+            [],
+            null,
+            $options,
+            operationId: 'v1_numerology_alphabets',
+        );
 
         return $result;
     }
@@ -60,7 +68,15 @@ final class NumerologyResource
     public function methods(?RequestOptions $options = null): array
     {
         /** @var NumerologyMethodsResponse $result */
-        $result = $this->transport->json('GET', '/api/v1/numerology/methods', [], [], null, $options);
+        $result = $this->transport->json(
+            'GET',
+            '/api/v1/numerology/methods',
+            [],
+            [],
+            null,
+            $options,
+            operationId: 'v1_numerology_methods',
+        );
 
         return $result;
     }
@@ -82,7 +98,15 @@ final class NumerologyResource
     public function profile(array $body, ?RequestOptions $options = null): array
     {
         /** @var NumerologyProfileResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/numerology/profile', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/numerology/profile',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_numerology_profile',
+        );
 
         return $result;
     }

@@ -50,6 +50,7 @@ final class VisualResource
             $body,
             $options,
             'image/svg+xml, image/png',
+            operationId: 'v2_vedic_visual_chart',
         );
     }
 }

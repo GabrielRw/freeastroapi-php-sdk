@@ -16,6 +16,13 @@ use FreeAstroApi\Sdk\Schemas;
 /**
  * Operations reached through `$client->horoscope->daily`.
  *
+ * @phpstan-import-type HoroscopeDailyBulkResponse from Schemas
+ * @phpstan-import-type HoroscopeDailyPersonalResponse from Schemas
+ * @phpstan-import-type HoroscopeDailyPersonalV2Response from Schemas
+ * @phpstan-import-type HoroscopeDailyPersonalV3Response from Schemas
+ * @phpstan-import-type HoroscopeDailySignResponse from Schemas
+ * @phpstan-import-type HoroscopeDailySignV2Response from Schemas
+ * @phpstan-import-type HoroscopeDailySignV3Response from Schemas
  * @phpstan-import-type PersonalHoroscopeRequestV1 from Schemas
  * @phpstan-import-type PersonalHoroscopeRequestV2 from Schemas
  * @phpstan-import-type PersonalHoroscopeRequestV3 from Schemas
@@ -41,14 +48,22 @@ final class DailyResource
      * } $query
      * @param RequestOptions|null $options
      *
-     * @return array<string, mixed>
+     * @return HoroscopeDailyBulkResponse
      *
      * @throws FreeAstroException
      */
     public function bulk(array $query = [], ?RequestOptions $options = null): array
     {
-        /** @var array<string, mixed> $result */
-        $result = $this->transport->json('GET', '/api/v1/horoscope/daily/bulk', [], $query, null, $options);
+        /** @var HoroscopeDailyBulkResponse $result */
+        $result = $this->transport->json(
+            'GET',
+            '/api/v1/horoscope/daily/bulk',
+            [],
+            $query,
+            null,
+            $options,
+            operationId: 'v1_horoscope_daily_bulk',
+        );
 
         return $result;
     }
@@ -63,14 +78,22 @@ final class DailyResource
      * @param PersonalHoroscopeRequestV1 $body
      * @param RequestOptions|null $options
      *
-     * @return array<string, mixed>
+     * @return HoroscopeDailyPersonalResponse
      *
      * @throws FreeAstroException
      */
     public function personalV1(array $body, ?RequestOptions $options = null): array
     {
-        /** @var array<string, mixed> $result */
-        $result = $this->transport->json('POST', '/api/v1/horoscope/daily/personal', [], [], $body, $options);
+        /** @var HoroscopeDailyPersonalResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/horoscope/daily/personal',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_horoscope_daily_personal',
+        );
 
         return $result;
     }
@@ -95,14 +118,22 @@ final class DailyResource
      * } $query
      * @param RequestOptions|null $options
      *
-     * @return array<string, mixed>
+     * @return HoroscopeDailySignResponse
      *
      * @throws FreeAstroException
      */
     public function signV1(array $query, ?RequestOptions $options = null): array
     {
-        /** @var array<string, mixed> $result */
-        $result = $this->transport->json('GET', '/api/v1/horoscope/daily/sign', [], $query, null, $options);
+        /** @var HoroscopeDailySignResponse $result */
+        $result = $this->transport->json(
+            'GET',
+            '/api/v1/horoscope/daily/sign',
+            [],
+            $query,
+            null,
+            $options,
+            operationId: 'v1_horoscope_daily_sign',
+        );
 
         return $result;
     }
@@ -115,14 +146,22 @@ final class DailyResource
      * @param PersonalHoroscopeRequestV2 $body
      * @param RequestOptions|null $options
      *
-     * @return array<string, mixed>
+     * @return HoroscopeDailyPersonalV2Response
      *
      * @throws FreeAstroException
      */
     public function personalV2(array $body, ?RequestOptions $options = null): array
     {
-        /** @var array<string, mixed> $result */
-        $result = $this->transport->json('POST', '/api/v2/horoscope/daily/personal', [], [], $body, $options);
+        /** @var HoroscopeDailyPersonalV2Response $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/horoscope/daily/personal',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_horoscope_daily_personal',
+        );
 
         return $result;
     }
@@ -141,14 +180,22 @@ final class DailyResource
      * } $query
      * @param RequestOptions|null $options
      *
-     * @return array<string, mixed>
+     * @return HoroscopeDailySignV2Response
      *
      * @throws FreeAstroException
      */
     public function signV2(array $query, ?RequestOptions $options = null): array
     {
-        /** @var array<string, mixed> $result */
-        $result = $this->transport->json('GET', '/api/v2/horoscope/daily/sign', [], $query, null, $options);
+        /** @var HoroscopeDailySignV2Response $result */
+        $result = $this->transport->json(
+            'GET',
+            '/api/v2/horoscope/daily/sign',
+            [],
+            $query,
+            null,
+            $options,
+            operationId: 'v2_horoscope_daily_sign',
+        );
 
         return $result;
     }
@@ -161,14 +208,22 @@ final class DailyResource
      * @param PersonalHoroscopeRequestV3 $body
      * @param RequestOptions|null $options
      *
-     * @return array<string, mixed>
+     * @return HoroscopeDailyPersonalV3Response
      *
      * @throws FreeAstroException
      */
     public function personal(array $body, ?RequestOptions $options = null): array
     {
-        /** @var array<string, mixed> $result */
-        $result = $this->transport->json('POST', '/api/v3/horoscope/daily/personal', [], [], $body, $options);
+        /** @var HoroscopeDailyPersonalV3Response $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v3/horoscope/daily/personal',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v3_horoscope_daily_personal',
+        );
 
         return $result;
     }
@@ -195,14 +250,22 @@ final class DailyResource
      * } $query
      * @param RequestOptions|null $options
      *
-     * @return array<string, mixed>
+     * @return HoroscopeDailySignV3Response
      *
      * @throws FreeAstroException
      */
     public function sign(array $query, ?RequestOptions $options = null): array
     {
-        /** @var array<string, mixed> $result */
-        $result = $this->transport->json('GET', '/api/v3/horoscope/daily/sign', [], $query, null, $options);
+        /** @var HoroscopeDailySignV3Response $result */
+        $result = $this->transport->json(
+            'GET',
+            '/api/v3/horoscope/daily/sign',
+            [],
+            $query,
+            null,
+            $options,
+            operationId: 'v3_horoscope_daily_sign',
+        );
 
         return $result;
     }

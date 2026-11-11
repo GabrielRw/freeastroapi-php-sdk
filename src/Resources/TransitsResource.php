@@ -17,6 +17,7 @@ use FreeAstroApi\Sdk\Schemas;
  * Operations reached through `$client->transits`.
  *
  * @phpstan-import-type TransitRequest from Schemas
+ * @phpstan-import-type TransitsCalculateResponse from Schemas
  */
 final class TransitsResource
 {
@@ -37,12 +38,23 @@ final class TransitsResource
      * } $query
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return TransitsCalculateResponse
      *
      * @throws FreeAstroException
      */
-    public function calculate(array $body, array $query = [], ?RequestOptions $options = null): mixed
+    public function calculate(array $body, array $query = [], ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/transits/calculate', [], $query, $body, $options);
+        /** @var TransitsCalculateResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/transits/calculate',
+            [],
+            $query,
+            $body,
+            $options,
+            operationId: 'v1_transits_calculate',
+        );
+
+        return $result;
     }
 }

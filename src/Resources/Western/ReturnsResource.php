@@ -43,7 +43,15 @@ final class ReturnsResource
     public function calculate(array $body, ?RequestOptions $options = null): array
     {
         /** @var PlanetReturnResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/returns/calculate', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/returns/calculate',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_western_returns_calculate',
+        );
 
         return $result;
     }

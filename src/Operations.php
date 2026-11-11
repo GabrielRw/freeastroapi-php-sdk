@@ -238,7 +238,7 @@ final class Operations
             'hasBody' => true,
             'pathParams' => [],
             'requiredQuery' => [],
-            'responseTypes' => ['application/json'],
+            'responseTypes' => ['image/svg+xml', 'image/png'],
             'deprecated' => false,
         ],
         'v1_natal_chart_composite' => [
@@ -248,7 +248,7 @@ final class Operations
             'hasBody' => true,
             'pathParams' => [],
             'requiredQuery' => [],
-            'responseTypes' => ['application/json'],
+            'responseTypes' => ['image/svg+xml', 'image/png'],
             'deprecated' => false,
         ],
         'v1_natal_chart_progressions' => [
@@ -258,7 +258,7 @@ final class Operations
             'hasBody' => true,
             'pathParams' => [],
             'requiredQuery' => [],
-            'responseTypes' => ['application/json'],
+            'responseTypes' => ['image/svg+xml', 'image/png'],
             'deprecated' => false,
         ],
         'v1_natal_chart_secondary_progressions' => [
@@ -268,7 +268,7 @@ final class Operations
             'hasBody' => true,
             'pathParams' => [],
             'requiredQuery' => [],
-            'responseTypes' => ['application/json'],
+            'responseTypes' => ['image/svg+xml', 'image/png'],
             'deprecated' => false,
         ],
         'v1_natal_chart_solar_return' => [
@@ -278,7 +278,7 @@ final class Operations
             'hasBody' => true,
             'pathParams' => [],
             'requiredQuery' => [],
-            'responseTypes' => ['application/json'],
+            'responseTypes' => ['image/svg+xml', 'image/png'],
             'deprecated' => false,
         ],
         'v1_natal_chart_synastry' => [
@@ -288,7 +288,7 @@ final class Operations
             'hasBody' => true,
             'pathParams' => [],
             'requiredQuery' => [],
-            'responseTypes' => ['application/json'],
+            'responseTypes' => ['image/svg+xml', 'image/png'],
             'deprecated' => false,
         ],
         'v1_natal_chart_transits' => [
@@ -298,7 +298,7 @@ final class Operations
             'hasBody' => true,
             'pathParams' => [],
             'requiredQuery' => [],
-            'responseTypes' => ['application/json'],
+            'responseTypes' => ['image/svg+xml', 'image/png'],
             'deprecated' => false,
         ],
         'v1_natal_experimental_solar_return' => [
@@ -308,7 +308,7 @@ final class Operations
             'hasBody' => true,
             'pathParams' => [],
             'requiredQuery' => [],
-            'responseTypes' => ['application/json'],
+            'responseTypes' => ['image/svg+xml', 'image/png'],
             'deprecated' => true,
         ],
         'v1_natal_experimental_transits' => [
@@ -318,7 +318,7 @@ final class Operations
             'hasBody' => true,
             'pathParams' => [],
             'requiredQuery' => [],
-            'responseTypes' => ['application/json'],
+            'responseTypes' => ['image/svg+xml', 'image/png'],
             'deprecated' => true,
         ],
         'v1_natal_report_credits' => [
@@ -338,7 +338,7 @@ final class Operations
             'hasBody' => false,
             'pathParams' => ['job_id'],
             'requiredQuery' => [],
-            'responseTypes' => ['application/json'],
+            'responseTypes' => ['application/json', 'application/pdf'],
             'deprecated' => false,
         ],
         'v1_numerology_alphabets' => [
@@ -398,7 +398,7 @@ final class Operations
             'hasBody' => true,
             'pathParams' => [],
             'requiredQuery' => [],
-            'responseTypes' => ['application/json'],
+            'responseTypes' => ['image/svg+xml'],
             'deprecated' => false,
         ],
         'v1_transits_calculate' => [

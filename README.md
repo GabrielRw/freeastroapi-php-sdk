@@ -104,7 +104,7 @@ final class DailyPanchang
 }
 ```
 
-Where the spec does not describe a response yet, the method returns `mixed`.
+Every operation has a typed response: JSON operations return their response shape (for example `MoonPhaseResponse`), image and Markdown operations return `string`. The shapes describe what the API documents; the SDK never checks them at runtime, so a response with a missing field, a `null`, an extra field or a new enum value is returned unchanged instead of throwing.
 
 A top-level empty body `[]` is sent as `{}`. PHP cannot tell an empty list from an empty object, so to send an empty JSON object *inside* a body use `new \stdClass()`.
 
@@ -153,23 +153,32 @@ PSR-17 factories are discovered too; pass `requestFactory:` and `streamFactory:`
 
 Every request sends `User-Agent: freeastroapi-php/<version>` and the key in the `x-api-key` header.
 
-## Retries and idempotency
+## Retries
 
-GET, HEAD and OPTIONS requests are retried on network errors and HTTP 408, 429, 500, 502, 503 and 504, with exponential backoff (0.5 s, 1 s, ... up to 10 s). A `Retry-After` header is honoured; when it asks for longer than 10 seconds the SDK does not retry and throws `RateLimitException` (or `ServerException`) so you can schedule the retry yourself.
+Failed requests are retried automatically, up to `maxRetries` times (default 2), with exponential backoff and full jitter: a random wait of up to 0.5 s, then up to 1 s, 2 s, ... capped at 8 s.
 
-POST requests are not retried unless they are known to be replay-safe: pass an idempotency key, or opt in explicitly.
+- **429 Too Many Requests** is retried for every operation, since the API rejected the request before running it.
+- **408, 500, 502, 503, 504, network errors and timeouts** are retried for every operation except the side-effecting ones listed in `FreeAstroApi\Sdk\RetryPolicy::SIDE_EFFECTING_OPERATIONS`: `v1_natal_calculate` (can create a paid report job), `v1_ai_generate`, `v2_vedic_chat`, `v2_western_chat`, `v2_vedic_qa`, `v1_western_transits_timeline` and `v1_western_transits_insights`. Those are retried only when you pass an idempotency key (sent as the `Idempotency-Key` header) or opt in with `retry: true`.
+- **Other 4xx statuses** (400, 401, 403, 404, 409, 422, ...) are never retried.
+
+When the API says how long to wait, with a `Retry-After` header (seconds or an HTTP date) or `retry_after_ms` in the error body, the SDK waits exactly that long instead of the backoff. If that is more than 30 seconds it does not wait: it throws right away (`RateLimitException` for a 429) and `getRetryAfter()` returns the requested delay in seconds, so you can schedule the retry yourself.
+
+Per-request settings override the defaults:
 
 ```php
 use FreeAstroApi\Sdk\RequestOptions;
 
-$client->western->chat($message, new RequestOptions(idempotencyKey: 'chat-2026-01-14-001'));
-$client->natal->calculate($birth, options: new RequestOptions(retry: true));
-$client->geo->search(['q' => 'Paris'], new RequestOptions(retry: false));
+$client->western->chat($message, new RequestOptions(idempotencyKey: 'chat-2026-01-14-001')); // retried safely
+$client->natal->calculate($birth, options: new RequestOptions(retry: true));  // retry transient errors anyway
+$client->geo->search(['q' => 'Paris'], new RequestOptions(retry: false));     // no retries at all, 429 included
+$client->vedic->panchang($birth, new RequestOptions(maxRetries: 5));
 ```
+
+Generic `request()` calls follow the same rules, matching side-effecting operations by method and path.
 
 ## Errors
 
-Every exception implements `FreeAstroApi\Sdk\Exception\FreeAstroException`. HTTP errors extend `ApiException`, which carries the status, raw body, decoded body, error code and request id:
+Every exception implements `FreeAstroApi\Sdk\Exception\FreeAstroException`. HTTP errors extend `ApiException`, which carries the status, raw body, decoded body (`getDetails()`, usually the spec's `ErrorResponse`: `detail`, `error`, `retry_after_ms`, ...), error code and request id. `getErrorCode()` returns the stable code from `error`, `detail.error` or `code`:
 
 | Status | Exception |
 | --- | --- |
@@ -178,7 +187,7 @@ Every exception implements `FreeAstroApi\Sdk\Exception\FreeAstroException`. HTTP
 | 403 | `PermissionDeniedException` |
 | 404 | `NotFoundException` |
 | 409 | `ConflictException` |
-| 429 | `RateLimitException` (`getRetryAfter()`) |
+| 429 | `RateLimitException` (`getRetryAfter()`: `Retry-After` or `retry_after_ms`, in seconds) |
 | 5xx | `ServerException` |
 | other | `ApiException` |
 

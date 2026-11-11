@@ -27,9 +27,14 @@ final class Factory
 
     /**
      * @param list<float> $sleeps receives every delay the transport waits for
+     * @param float $jitter what the jitter source returns (1.0: every backoff waits its full ceiling)
      */
-    public static function transport(QueueClient $http, array &$sleeps, int $maxRetries = 2): Transport
-    {
+    public static function transport(
+        QueueClient $http,
+        array &$sleeps,
+        int $maxRetries = 2,
+        float $jitter = 1.0,
+    ): Transport {
         $factory = new HttpFactory();
         $sleep = Closure::fromCallable(static function (float $seconds) use (&$sleeps): void {
             $sleeps[] = $seconds;
@@ -43,6 +48,7 @@ final class Factory
             streamFactory: $factory,
             maxRetries: $maxRetries,
             sleep: $sleep,
+            random: static fn (): float => $jitter,
         );
     }
 }

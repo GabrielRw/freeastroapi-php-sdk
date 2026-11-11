@@ -45,7 +45,15 @@ final class ProfectionsResource
     public function annual(array $body, array $query = [], ?RequestOptions $options = null): array
     {
         /** @var AnnualProfectionResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/profections/annual', [], $query, $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/profections/annual',
+            [],
+            $query,
+            $body,
+            $options,
+            operationId: 'v1_western_profections_annual',
+        );
 
         return $result;
     }

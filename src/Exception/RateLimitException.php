@@ -11,11 +11,12 @@ use FreeAstroApi\Sdk\Internal\Transport;
  */
 class RateLimitException extends ApiException
 {
-    /** Seconds to wait before retrying, from the `Retry-After` header, or null when absent. */
+    /**
+     * Seconds to wait before retrying: the `Retry-After` header, else `retry_after_ms` from the error
+     * body; null when the API gave neither.
+     */
     public function getRetryAfter(): ?float
     {
-        $value = $this->getResponse()->getHeaderLine('Retry-After');
-
-        return $value === '' ? null : Transport::parseRetryAfter($value);
+        return Transport::retryAfter($this->getResponse());
     }
 }

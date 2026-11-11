@@ -32,18 +32,29 @@ final class ExperimentalResource
      *
      * `POST /api/v1/natal/experimental/solar-return`
      *
+     * Returns the image/svg+xml or image/png response body as a string; binary formats are raw bytes.
+     *
      * @param ExperimentalSolarReturnChartRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return string
      *
      * @throws FreeAstroException
      *
      * @deprecated This operation is deprecated by the API.
      */
-    public function solarReturn(array $body, ?RequestOptions $options = null): mixed
+    public function solarReturn(array $body, ?RequestOptions $options = null): string
     {
-        return $this->transport->json('POST', '/api/v1/natal/experimental/solar-return', [], [], $body, $options);
+        return $this->transport->text(
+            'POST',
+            '/api/v1/natal/experimental/solar-return',
+            [],
+            [],
+            $body,
+            $options,
+            'image/svg+xml, image/png',
+            operationId: 'v1_natal_experimental_solar_return',
+        );
     }
 
     /**
@@ -53,17 +64,28 @@ final class ExperimentalResource
      *
      * `POST /api/v1/natal/experimental/transits`
      *
+     * Returns the image/svg+xml or image/png response body as a string; binary formats are raw bytes.
+     *
      * @param ExperimentalTransitChartRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return string
      *
      * @throws FreeAstroException
      *
      * @deprecated This operation is deprecated by the API.
      */
-    public function transits(array $body, ?RequestOptions $options = null): mixed
+    public function transits(array $body, ?RequestOptions $options = null): string
     {
-        return $this->transport->json('POST', '/api/v1/natal/experimental/transits', [], [], $body, $options);
+        return $this->transport->text(
+            'POST',
+            '/api/v1/natal/experimental/transits',
+            [],
+            [],
+            $body,
+            $options,
+            'image/svg+xml, image/png',
+            operationId: 'v1_natal_experimental_transits',
+        );
     }
 }

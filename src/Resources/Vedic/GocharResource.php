@@ -46,7 +46,15 @@ final class GocharResource
     public function timelineV1(array $body, ?RequestOptions $options = null): array
     {
         /** @var VedicGocharTimelineResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/vedic/gochar/timeline', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/vedic/gochar/timeline',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_vedic_gochar_timeline',
+        );
 
         return $result;
     }
@@ -68,7 +76,15 @@ final class GocharResource
     public function timelineInsightsV1(array $body, ?RequestOptions $options = null): array
     {
         /** @var VedicGocharTimelineInsightsResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/vedic/gochar/timeline/insights', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/vedic/gochar/timeline/insights',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_vedic_gochar_timeline_insights',
+        );
 
         return $result;
     }
@@ -90,7 +106,15 @@ final class GocharResource
     public function timeline(array $body, ?RequestOptions $options = null): array
     {
         /** @var GocharTimelineV2Response $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/gochar/timeline', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/gochar/timeline',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_gochar_timeline',
+        );
 
         return $result;
     }
@@ -112,7 +136,15 @@ final class GocharResource
     public function timelineInsights(array $body, ?RequestOptions $options = null): array
     {
         /** @var VedicGocharTimelineInsightsV2Response $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/gochar/timeline/insights', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/gochar/timeline/insights',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_gochar_timeline_insights',
+        );
 
         return $result;
     }

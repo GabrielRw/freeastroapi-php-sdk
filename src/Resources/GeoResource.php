@@ -48,7 +48,15 @@ final class GeoResource
     public function searchV1(array $query = [], ?RequestOptions $options = null): array
     {
         /** @var CitySearchResponse $result */
-        $result = $this->transport->json('GET', '/api/v1/geo/search', [], $query, null, $options);
+        $result = $this->transport->json(
+            'GET',
+            '/api/v1/geo/search',
+            [],
+            $query,
+            null,
+            $options,
+            operationId: 'v1_geo_search',
+        );
 
         return $result;
     }
@@ -74,7 +82,15 @@ final class GeoResource
     public function search(array $query, ?RequestOptions $options = null): array
     {
         /** @var CitySearchResponse $result */
-        $result = $this->transport->json('GET', '/api/v2/geo/search', [], $query, null, $options);
+        $result = $this->transport->json(
+            'GET',
+            '/api/v2/geo/search',
+            [],
+            $query,
+            null,
+            $options,
+            operationId: 'v2_geo_search',
+        );
 
         return $result;
     }

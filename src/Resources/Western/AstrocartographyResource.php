@@ -17,10 +17,15 @@ use FreeAstroApi\Sdk\Schemas;
  * Operations reached through `$client->western->astrocartography`.
  *
  * @phpstan-import-type AstrocartographyCityCheckRequest from Schemas
+ * @phpstan-import-type AstrocartographyCityCheckResponse from Schemas
  * @phpstan-import-type AstrocartographyLinesRequest from Schemas
+ * @phpstan-import-type AstrocartographyLinesResponse from Schemas
  * @phpstan-import-type AstrocartographyParansRequest from Schemas
+ * @phpstan-import-type AstrocartographyParansResponse from Schemas
  * @phpstan-import-type AstrocartographyRecommendationsRequest from Schemas
+ * @phpstan-import-type AstrocartographyRecommendationsResponse from Schemas
  * @phpstan-import-type AstrocartographyRelocationRequest from Schemas
+ * @phpstan-import-type AstrocartographyRelocationResponse from Schemas
  */
 final class AstrocartographyResource
 {
@@ -38,13 +43,13 @@ final class AstrocartographyResource
      * @param AstrocartographyCityCheckRequest $body
      * @param RequestOptions|null $options
      *
-     * @return array<string, mixed>
+     * @return AstrocartographyCityCheckResponse
      *
      * @throws FreeAstroException
      */
     public function cityCheck(array $body, ?RequestOptions $options = null): array
     {
-        /** @var array<string, mixed> $result */
+        /** @var AstrocartographyCityCheckResponse $result */
         $result = $this->transport->json(
             'POST',
             '/api/v1/western/astrocartography/city-check',
@@ -52,6 +57,7 @@ final class AstrocartographyResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_astrocartography_city_check',
         );
 
         return $result;
@@ -67,14 +73,22 @@ final class AstrocartographyResource
      * @param AstrocartographyLinesRequest $body
      * @param RequestOptions|null $options
      *
-     * @return array<string, mixed>
+     * @return AstrocartographyLinesResponse
      *
      * @throws FreeAstroException
      */
     public function lines(array $body, ?RequestOptions $options = null): array
     {
-        /** @var array<string, mixed> $result */
-        $result = $this->transport->json('POST', '/api/v1/western/astrocartography/lines', [], [], $body, $options);
+        /** @var AstrocartographyLinesResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/astrocartography/lines',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_western_astrocartography_lines',
+        );
 
         return $result;
     }
@@ -89,14 +103,22 @@ final class AstrocartographyResource
      * @param AstrocartographyParansRequest $body
      * @param RequestOptions|null $options
      *
-     * @return array<string, mixed>
+     * @return AstrocartographyParansResponse
      *
      * @throws FreeAstroException
      */
     public function parans(array $body, ?RequestOptions $options = null): array
     {
-        /** @var array<string, mixed> $result */
-        $result = $this->transport->json('POST', '/api/v1/western/astrocartography/parans', [], [], $body, $options);
+        /** @var AstrocartographyParansResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/astrocartography/parans',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_western_astrocartography_parans',
+        );
 
         return $result;
     }
@@ -111,13 +133,13 @@ final class AstrocartographyResource
      * @param AstrocartographyRecommendationsRequest $body
      * @param RequestOptions|null $options
      *
-     * @return array<string, mixed>
+     * @return AstrocartographyRecommendationsResponse
      *
      * @throws FreeAstroException
      */
     public function recommendations(array $body, ?RequestOptions $options = null): array
     {
-        /** @var array<string, mixed> $result */
+        /** @var AstrocartographyRecommendationsResponse $result */
         $result = $this->transport->json(
             'POST',
             '/api/v1/western/astrocartography/recommendations',
@@ -125,6 +147,7 @@ final class AstrocartographyResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_astrocartography_recommendations',
         );
 
         return $result;
@@ -140,13 +163,13 @@ final class AstrocartographyResource
      * @param AstrocartographyRelocationRequest $body
      * @param RequestOptions|null $options
      *
-     * @return array<string, mixed>
+     * @return AstrocartographyRelocationResponse
      *
      * @throws FreeAstroException
      */
     public function relocation(array $body, ?RequestOptions $options = null): array
     {
-        /** @var array<string, mixed> $result */
+        /** @var AstrocartographyRelocationResponse $result */
         $result = $this->transport->json(
             'POST',
             '/api/v1/western/astrocartography/relocation',
@@ -154,6 +177,7 @@ final class AstrocartographyResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_astrocartography_relocation',
         );
 
         return $result;

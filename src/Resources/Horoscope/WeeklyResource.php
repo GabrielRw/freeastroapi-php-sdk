@@ -16,6 +16,7 @@ use FreeAstroApi\Sdk\Schemas;
 /**
  * Operations reached through `$client->horoscope->weekly`.
  *
+ * @phpstan-import-type HoroscopeWeeklyPersonalV3Response from Schemas
  * @phpstan-import-type WeeklyPersonalHoroscopeRequest from Schemas
  */
 final class WeeklyResource
@@ -32,14 +33,22 @@ final class WeeklyResource
      * @param WeeklyPersonalHoroscopeRequest $body
      * @param RequestOptions|null $options
      *
-     * @return array<string, mixed>
+     * @return HoroscopeWeeklyPersonalV3Response
      *
      * @throws FreeAstroException
      */
     public function personal(array $body, ?RequestOptions $options = null): array
     {
-        /** @var array<string, mixed> $result */
-        $result = $this->transport->json('POST', '/api/v3/horoscope/weekly/personal', [], [], $body, $options);
+        /** @var HoroscopeWeeklyPersonalV3Response $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v3/horoscope/weekly/personal',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v3_horoscope_weekly_personal',
+        );
 
         return $result;
     }

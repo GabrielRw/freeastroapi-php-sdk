@@ -17,6 +17,7 @@ use FreeAstroApi\Sdk\Schemas;
  * Operations reached through `$client->ai`.
  *
  * @phpstan-import-type AtomicReportRequest from Schemas
+ * @phpstan-import-type AtomicReportResponse from Schemas
  */
 final class AiResource
 {
@@ -34,12 +35,23 @@ final class AiResource
      * @param AtomicReportRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return AtomicReportResponse
      *
      * @throws FreeAstroException
      */
-    public function generate(array $body, ?RequestOptions $options = null): mixed
+    public function generate(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/ai/generate', [], [], $body, $options);
+        /** @var AtomicReportResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/ai/generate',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_ai_generate',
+        );
+
+        return $result;
     }
 }

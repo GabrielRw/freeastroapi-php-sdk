@@ -42,7 +42,15 @@ final class SignsResource
     public function midheaven(array $body, ?RequestOptions $options = null): array
     {
         /** @var SignResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/signs/midheaven', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/signs/midheaven',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_western_signs_midheaven',
+        );
 
         return $result;
     }
@@ -64,7 +72,15 @@ final class SignsResource
     public function moon(array $body, ?RequestOptions $options = null): array
     {
         /** @var SignResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/signs/moon', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/signs/moon',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_western_signs_moon',
+        );
 
         return $result;
     }
@@ -86,7 +102,15 @@ final class SignsResource
     public function rising(array $body, ?RequestOptions $options = null): array
     {
         /** @var SignResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/signs/rising', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/signs/rising',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_western_signs_rising',
+        );
 
         return $result;
     }
@@ -108,7 +132,15 @@ final class SignsResource
     public function sun(array $body, ?RequestOptions $options = null): array
     {
         /** @var SignResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/signs/sun', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/signs/sun',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_western_signs_sun',
+        );
 
         return $result;
     }

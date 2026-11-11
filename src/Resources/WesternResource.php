@@ -98,7 +98,15 @@ final class WesternResource
     public function synastryV1(array $body, array $query = [], ?RequestOptions $options = null): array
     {
         /** @var SynastryResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/synastry', [], $query, $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/synastry',
+            [],
+            $query,
+            $body,
+            $options,
+            operationId: 'v1_western_synastry',
+        );
 
         return $result;
     }
@@ -128,7 +136,15 @@ final class WesternResource
     public function synastryHoroscopeV1(array $body, array $query = [], ?RequestOptions $options = null): array
     {
         /** @var CouplesHoroscopeResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/synastry/horoscope', [], $query, $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/synastry/horoscope',
+            [],
+            $query,
+            $body,
+            $options,
+            operationId: 'v1_western_synastry_horoscope',
+        );
 
         return $result;
     }
@@ -151,7 +167,15 @@ final class WesternResource
     public function synastrySimplified(array $body, ?RequestOptions $options = null): array
     {
         /** @var SynastrySimplifiedResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/synastry/simplified', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/synastry/simplified',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_western_synastry_simplified',
+        );
 
         return $result;
     }
@@ -173,7 +197,15 @@ final class WesternResource
     public function synastrySummary(array $body, ?RequestOptions $options = null): array
     {
         /** @var SynastrySummaryResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/synastry/summary', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/synastry/summary',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_western_synastry_summary',
+        );
 
         return $result;
     }
@@ -204,7 +236,15 @@ final class WesternResource
     public function synastrycardsV1(array $body, array $query = [], ?RequestOptions $options = null): array
     {
         /** @var SynastryCardsResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/synastrycards', [], $query, $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/synastrycards',
+            [],
+            $query,
+            $body,
+            $options,
+            operationId: 'v1_western_synastrycards',
+        );
 
         return $result;
     }
@@ -228,7 +268,15 @@ final class WesternResource
     public function chat(array $body, ?RequestOptions $options = null): array
     {
         /** @var WesternChatResponse $result */
-        $result = $this->transport->json('POST', '/api/v2/western/chat', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/western/chat',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_western_chat',
+        );
 
         return $result;
     }
@@ -260,7 +308,15 @@ final class WesternResource
     public function synastry(array $body, array $query = [], ?RequestOptions $options = null): array
     {
         /** @var SynastryResponse $result */
-        $result = $this->transport->json('POST', '/api/v2/western/synastry', [], $query, $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/western/synastry',
+            [],
+            $query,
+            $body,
+            $options,
+            operationId: 'v2_western_synastry',
+        );
 
         return $result;
     }
@@ -283,7 +339,15 @@ final class WesternResource
     public function synastryHoroscope(array $body, array $query = [], ?RequestOptions $options = null): array
     {
         /** @var CouplesHoroscopeV2Response $result */
-        $result = $this->transport->json('POST', '/api/v2/western/synastry/horoscope', [], $query, $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/western/synastry/horoscope',
+            [],
+            $query,
+            $body,
+            $options,
+            operationId: 'v2_western_synastry_horoscope',
+        );
 
         return $result;
     }
@@ -307,7 +371,15 @@ final class WesternResource
     public function synastrycards(array $body, array $query = [], ?RequestOptions $options = null): array
     {
         /** @var SynastryCardsResponse $result */
-        $result = $this->transport->json('POST', '/api/v2/western/synastrycards', [], $query, $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/western/synastrycards',
+            [],
+            $query,
+            $body,
+            $options,
+            operationId: 'v2_western_synastrycards',
+        );
 
         return $result;
     }

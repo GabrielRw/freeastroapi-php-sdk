@@ -65,6 +65,7 @@ final class ElectionalResource
             [],
             $body,
             $options,
+            operationId: 'v2_western_electional_invest_money_search',
         );
 
         return $result;
@@ -92,6 +93,7 @@ final class ElectionalResource
             [],
             $body,
             $options,
+            operationId: 'v2_western_electional_job_audition_search',
         );
 
         return $result;
@@ -119,6 +121,7 @@ final class ElectionalResource
             [],
             $body,
             $options,
+            operationId: 'v2_western_electional_legal_proceedings_search',
         );
 
         return $result;
@@ -146,6 +149,7 @@ final class ElectionalResource
             [],
             $body,
             $options,
+            operationId: 'v2_western_electional_making_contracts_search',
         );
 
         return $result;
@@ -173,6 +177,7 @@ final class ElectionalResource
             [],
             $body,
             $options,
+            operationId: 'v2_western_electional_move_into_new_home_search',
         );
 
         return $result;
@@ -200,6 +205,7 @@ final class ElectionalResource
             [],
             $body,
             $options,
+            operationId: 'v2_western_electional_physical_examination_search',
         );
 
         return $result;
@@ -227,6 +233,7 @@ final class ElectionalResource
             [],
             $body,
             $options,
+            operationId: 'v2_western_electional_purchase_car_search',
         );
 
         return $result;
@@ -254,6 +261,7 @@ final class ElectionalResource
             [],
             $body,
             $options,
+            operationId: 'v2_western_electional_purchase_property_search',
         );
 
         return $result;
@@ -281,6 +289,7 @@ final class ElectionalResource
             [],
             $body,
             $options,
+            operationId: 'v2_western_electional_starting_journey_search',
         );
 
         return $result;
@@ -301,7 +310,15 @@ final class ElectionalResource
     public function weddingSearch(array $body, ?RequestOptions $options = null): array
     {
         /** @var WeddingElectionSearchResponse $result */
-        $result = $this->transport->json('POST', '/api/v2/western/electional/wedding/search', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/western/electional/wedding/search',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_western_electional_wedding_search',
+        );
 
         return $result;
     }

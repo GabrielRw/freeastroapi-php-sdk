@@ -43,7 +43,15 @@ final class MuhuratResource
     public function personalizedSearch(array $body, ?RequestOptions $options = null): array
     {
         /** @var VedicMuhuratSearchResponse $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/muhurat/personalized-search', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/muhurat/personalized-search',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_muhurat_personalized_search',
+        );
 
         return $result;
     }
@@ -65,7 +73,15 @@ final class MuhuratResource
     public function search(array $body, ?RequestOptions $options = null): array
     {
         /** @var VedicMuhuratSearchResponse $result */
-        $result = $this->transport->json('POST', '/api/v2/vedic/muhurat/search', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/muhurat/search',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_muhurat_search',
+        );
 
         return $result;
     }

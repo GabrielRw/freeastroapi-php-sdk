@@ -44,7 +44,15 @@ final class SolarResource
     public function calculate(array $body, ?RequestOptions $options = null): array
     {
         /** @var SolarReturnResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/solar/calculate', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/solar/calculate',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_western_solar_calculate',
+        );
 
         return $result;
     }

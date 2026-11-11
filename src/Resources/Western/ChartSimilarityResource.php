@@ -47,6 +47,7 @@ final class ChartSimilarityResource
             [],
             $body,
             $options,
+            operationId: 'v2_western_chart_similarity_famous_people',
         );
 
         return $result;

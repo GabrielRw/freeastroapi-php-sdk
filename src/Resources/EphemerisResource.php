@@ -17,6 +17,7 @@ use FreeAstroApi\Sdk\Schemas;
  * Operations reached through `$client->ephemeris`.
  *
  * @phpstan-import-type EphemerisRequest from Schemas
+ * @phpstan-import-type EphemerisResponse from Schemas
  */
 final class EphemerisResource
 {
@@ -65,13 +66,24 @@ final class EphemerisResource
      * } $query
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return EphemerisResponse
      *
      * @throws FreeAstroException
      */
-    public function get(array $query, ?RequestOptions $options = null): mixed
+    public function get(array $query, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('GET', '/api/v1/ephemeris', [], $query, null, $options);
+        /** @var EphemerisResponse $result */
+        $result = $this->transport->json(
+            'GET',
+            '/api/v1/ephemeris',
+            [],
+            $query,
+            null,
+            $options,
+            operationId: 'v1_ephemeris',
+        );
+
+        return $result;
     }
 
     /**
@@ -82,12 +94,23 @@ final class EphemerisResource
      * @param EphemerisRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return EphemerisResponse
      *
      * @throws FreeAstroException
      */
-    public function calculate(array $body, ?RequestOptions $options = null): mixed
+    public function calculate(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/ephemeris/calculate', [], [], $body, $options);
+        /** @var EphemerisResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/ephemeris/calculate',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_ephemeris_calculate',
+        );
+
+        return $result;
     }
 }

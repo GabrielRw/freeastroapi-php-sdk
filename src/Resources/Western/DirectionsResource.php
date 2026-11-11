@@ -43,7 +43,15 @@ final class DirectionsResource
     public function primary(array $body, ?RequestOptions $options = null): array
     {
         /** @var PrimaryDirectionsResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/directions/primary', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/directions/primary',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_western_directions_primary',
+        );
 
         return $result;
     }
@@ -70,6 +78,7 @@ final class DirectionsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_directions_primary_calendar',
         );
 
         return $result;
@@ -97,6 +106,7 @@ final class DirectionsResource
             [],
             $body,
             $options,
+            operationId: 'v1_western_directions_primary_exact_aspects',
         );
 
         return $result;
@@ -117,7 +127,15 @@ final class DirectionsResource
     public function primarySearch(array $body, ?RequestOptions $options = null): array
     {
         /** @var PrimaryDirectionsResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/western/directions/primary/search', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/western/directions/primary/search',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_western_directions_primary_search',
+        );
 
         return $result;
     }

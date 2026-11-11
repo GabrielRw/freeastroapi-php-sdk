@@ -42,7 +42,15 @@ final class TransitsResource
     public function insights(array $body, ?RequestOptions $options = null): array
     {
         /** @var VedicTransitInsightsResponse $result */
-        $result = $this->transport->json('POST', '/api/v1/vedic/transits/insights', [], [], $body, $options);
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/vedic/transits/insights',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_vedic_transits_insights',
+        );
 
         return $result;
     }

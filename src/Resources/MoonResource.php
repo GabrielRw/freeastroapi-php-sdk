@@ -60,7 +60,15 @@ final class MoonResource
     public function month(array $query, ?RequestOptions $options = null): array
     {
         /** @var MoonMonthResponse $result */
-        $result = $this->transport->json('GET', '/api/v1/moon/month', [], $query, null, $options);
+        $result = $this->transport->json(
+            'GET',
+            '/api/v1/moon/month',
+            [],
+            $query,
+            null,
+            $options,
+            operationId: 'v1_moon_month',
+        );
 
         return $result;
     }
@@ -98,7 +106,15 @@ final class MoonResource
     public function phase(array $query = [], ?RequestOptions $options = null): array
     {
         /** @var MoonPhaseResponse $result */
-        $result = $this->transport->json('GET', '/api/v1/moon/phase', [], $query, null, $options);
+        $result = $this->transport->json(
+            'GET',
+            '/api/v1/moon/phase',
+            [],
+            $query,
+            null,
+            $options,
+            operationId: 'v1_moon_phase',
+        );
 
         return $result;
     }

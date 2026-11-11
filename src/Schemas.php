@@ -221,6 +221,152 @@ namespace FreeAstroApi\Sdk;
  *     progressed_to_natal: list<ProgressedToNatalAspect>,
  *     progressed_to_progressed: list<ProgressedToProgressedAspect>,
  * }
+ * @phpstan-type AstrocartographyCityCheckCity array{
+ *     name: string,
+ *     country: string,
+ *     state: string,
+ *     lat: float|int,
+ *     lng: float|int,
+ *     timezone: string,
+ *     population: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyCityCheckCityVisualExplanation array{
+ *     primary_lines: list<AstrocartographyCityCheckCityVisualExplanationPrimaryLine>,
+ *     nearest_lines: list<AstrocartographyCityCheckCityVisualExplanationPrimaryLine>,
+ *     primary_parans: list<AstrocartographyCityCheckCityVisualExplanationPrimaryParan>,
+ *     relevant_crossings: list<AstrocartographyCityCheckCityVisualExplanationRelevantCrossing>,
+ *     map_line_ids: list<string>,
+ *     explanation_mode: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyCityCheckCityVisualExplanationPrimaryLine array{
+ *     body: string,
+ *     angle: string,
+ *     distance_km: float|int,
+ *     line_id: string,
+ *     is_close: bool,
+ *     visual_strength: string,
+ *     source_focuses: list<string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyCityCheckCityVisualExplanationPrimaryParan array{
+ *     id: string,
+ *     body_a: string,
+ *     event_a: string,
+ *     body_b: string,
+ *     event_b: string,
+ *     distance_km: float|int,
+ *     is_close: bool,
+ *     visual_strength: string,
+ *     source_focuses: list<string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyCityCheckCityVisualExplanationRelevantCrossing array{
+ *     lat?: float|int|null,
+ *     lng?: float|int|null,
+ *     distance_km?: float|int|null,
+ *     lines?: list<AstrocartographyLinesCrossingLine>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyCityCheckFocusScores array{
+ *     career: AstrocartographyCityCheckFocusScoresCareer,
+ *     romance: AstrocartographyCityCheckFocusScoresCareer,
+ *     home: AstrocartographyCityCheckFocusScoresCareer,
+ *     health: AstrocartographyCityCheckFocusScoresCareer,
+ *     spiritual: AstrocartographyCityCheckFocusScoresCareer,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyCityCheckFocusScoresCareer array{
+ *     score: float|int,
+ *     summary: string,
+ *     top_factors: list<AstrocartographyCityCheckFocusScoresCareerTopFactor>,
+ *     nearest_favorable_distance_km: float|int,
+ *     nearest_challenging_distance_km: float|int,
+ *     nearest_favorable_line: AstrocartographyCityCheckFocusScoresCareerNearestFavorableLine,
+ *     nearest_challenging_line: AstrocartographyCityCheckFocusScoresCareerNearestFavorableLine,
+ *     line_score: float|int,
+ *     paran_score: float|int,
+ *     relocation_score: float|int,
+ *     top_parans: list<AstrocartographyCityCheckFocusScoresCareerTopParan>,
+ *     nearest_favorable_paran?: AstrocartographyCityCheckFocusScoresCareerNearestFavorableParan|null,
+ *     nearest_challenging_paran?: AstrocartographyCityCheckFocusScoresCareerNearestFavorableParan|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyCityCheckFocusScoresCareerNearestFavorableLine array{
+ *     body: string,
+ *     angle: string,
+ *     distance_km: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyCityCheckFocusScoresCareerNearestFavorableParan array{
+ *     id: string,
+ *     body_a: string,
+ *     event_a: string,
+ *     body_b: string,
+ *     event_b: string,
+ *     latitude: float|int,
+ *     distance_km: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyCityCheckFocusScoresCareerTopFactor array{
+ *     body: string,
+ *     angle: string,
+ *     distance_km: float|int,
+ *     weight: float|int,
+ *     score: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyCityCheckFocusScoresCareerTopParan array{
+ *     id: string,
+ *     body_a: string,
+ *     event_a: string,
+ *     body_b: string,
+ *     event_b: string,
+ *     latitude: float|int,
+ *     distance_km: float|int,
+ *     score: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyCityCheckMeta array{
+ *     mode: string,
+ *     bodies: list<string>,
+ *     angles: list<string>,
+ *     timezone: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyCityCheckRelocationSummary array{
+ *     resolved_timezone: string,
+ *     angles: AstrocartographyCityCheckRelocationSummaryAngles,
+ *     angles_details: array<string, AstrocartographyCityCheckRelocationSummaryAnglesDetailsEntry>,
+ *     angular_planets: list<AstrocartographyCityCheckRelocationSummaryAngularPlanet>,
+ *     dominant_themes: list<string>,
+ *     summary_short: string,
+ *     summary_caution: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyCityCheckRelocationSummaryAngles array{
+ *     asc: float|int,
+ *     mc: float|int,
+ *     ic: float|int,
+ *     dc: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyCityCheckRelocationSummaryAnglesDetailsEntry array{
+ *     sign: string,
+ *     sign_id: string,
+ *     pos: float|int,
+ *     abs_pos: float|int,
+ *     house: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyCityCheckRelocationSummaryAngularPlanet array{
+ *     body: string,
+ *     angle: string,
+ *     orb_deg: float|int,
+ *     house: int,
+ *     ...<string, mixed>
+ * }
  * @phpstan-type AstrocartographyCityCheckRequest array{
  *     natal: NatalChartRequest,
  *     city: string,
@@ -238,6 +384,140 @@ namespace FreeAstroApi\Sdk;
  *     include_map_lines?: bool,
  *     include_crossings?: bool,
  * }
+ * @phpstan-type AstrocartographyCityCheckResponse array{
+ *     meta: AstrocartographyCityCheckMeta,
+ *     warnings: list<string>,
+ *     city: AstrocartographyCityCheckCity,
+ *     overall_score: float|int,
+ *     focus_scores: AstrocartographyCityCheckFocusScores,
+ *     city_visual_explanation: AstrocartographyCityCheckCityVisualExplanation,
+ *     relocation_summary?: AstrocartographyCityCheckRelocationSummary|null,
+ *     map?: AstrocartographyLinesResponse|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyLinesChartFamily array{
+ *     id: string,
+ *     body: string,
+ *     kind: string,
+ *     angles: list<string>,
+ *     member_line_ids: list<string>,
+ *     geometry: AstrocartographyLinesLineGeometry,
+ *     line_family: string,
+ *     geometry_scope: string,
+ *     endpoint_behavior: string,
+ *     complete_geometry: bool,
+ *     world_wrapped: bool,
+ *     segment_count: int,
+ *     lat_range: AstrocartographyLinesLineLatRange,
+ *     lng_range: AstrocartographyLinesLineLatRange,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyLinesCrossing array{
+ *     lat: float|int,
+ *     lng: float|int,
+ *     lines: list<AstrocartographyLinesCrossingLine>,
+ *     geometry: AstrocartographyLinesCrossingGeometry,
+ *     nearest_city: AstrocartographyLinesCrossingNearestCity,
+ *     quality: AstrocartographyLinesCrossingQuality,
+ *     strongest_focus: string,
+ *     secondary_focus: string,
+ *     polarity: string,
+ *     interpretation_short: string,
+ *     interpretation_caution: string,
+ *     benefit_keywords: list<string>,
+ *     risk_keywords: list<string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyLinesCrossingGeometry array{
+ *     type: string,
+ *     coordinates: list<float|int>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyLinesCrossingLine array{
+ *     id: string,
+ *     body: string,
+ *     angle: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyLinesCrossingNearestCity array{
+ *     name: string,
+ *     country: string,
+ *     state: string,
+ *     lat: float|int,
+ *     lng: float|int,
+ *     timezone: string,
+ *     population: int,
+ *     distance_km: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyLinesCrossingQuality array{
+ *     overall_score: float|int,
+ *     strongest_focus: string,
+ *     strongest_focus_score: float|int,
+ *     secondary_focus: string,
+ *     secondary_focus_score: float|int,
+ *     polarity: string,
+ *     match_tier: string,
+ *     focus_scores: AstrocartographyLinesCrossingQualityFocusScores,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyLinesCrossingQualityFocusScores array{
+ *     career: float|int,
+ *     health: float|int,
+ *     home: float|int,
+ *     romance: float|int,
+ *     spiritual: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyLinesLine array{
+ *     id: string,
+ *     body: string,
+ *     angle: string,
+ *     _kind: string,
+ *     _segments?: list<list<AstrocartographyLinesLineSegmentItem>>|null,
+ *     geometry: AstrocartographyLinesLineGeometry,
+ *     chart_family_id?: string|null,
+ *     paired_line_id?: string|null,
+ *     line_family: string,
+ *     geometry_scope: string,
+ *     endpoint_behavior: string,
+ *     complete_geometry: bool,
+ *     world_wrapped: bool,
+ *     segment_count: int,
+ *     lat_range: AstrocartographyLinesLineLatRange,
+ *     lng_range: AstrocartographyLinesLineLatRange,
+ *     _longitude?: float|int|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyLinesLineGeometry array{
+ *     type: string,
+ *     coordinates: list<list<list<float|int>|float|int>>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyLinesLineLatRange array{
+ *     min: float|int,
+ *     max: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyLinesLineSegmentItem array{
+ *     lat: float|int,
+ *     lng: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyLinesMeta array{
+ *     mode: string,
+ *     bodies: list<string>,
+ *     angles: list<string>,
+ *     timezone: string,
+ *     geometry_format: string,
+ *     coordinate_reference_system: string,
+ *     coordinate_order: string,
+ *     sample_step_degrees: float|int,
+ *     line_sample_step_degrees: float|int,
+ *     crossing_count: int,
+ *     chart_family_count: int,
+ *     ...<string, mixed>
+ * }
  * @phpstan-type AstrocartographyLinesRequest array{
  *     natal: NatalChartRequest,
  *     mode?: 'in_mundo'|'projected',
@@ -245,6 +525,52 @@ namespace FreeAstroApi\Sdk;
  *     angles?: list<string>|null,
  *     topocentric?: bool,
  *     include_crossings?: bool,
+ * }
+ * @phpstan-type AstrocartographyLinesResponse array{
+ *     meta: AstrocartographyLinesMeta,
+ *     warnings: list<string>,
+ *     lines: list<AstrocartographyLinesLine>,
+ *     chart_families: list<AstrocartographyLinesChartFamily>,
+ *     crossings: list<AstrocartographyLinesCrossing>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyParansMeta array{
+ *     mode: string,
+ *     bodies: list<string>,
+ *     events: list<string>,
+ *     timezone: string,
+ *     paran_orb_deg: float|int,
+ *     paran_tail_deg: float|int,
+ *     count: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyParansParan array{
+ *     id: string,
+ *     body_a: string,
+ *     event_a: string,
+ *     body_b: string,
+ *     event_b: string,
+ *     latitude: float|int,
+ *     orb_deg: float|int,
+ *     kind: string,
+ *     geometry: AstrocartographyParansParanGeometry,
+ *     nearest_cities: list<AstrocartographyLinesCrossingNearestCity>,
+ *     strength: float|int,
+ *     strongest_focus: string,
+ *     secondary_focus: string,
+ *     polarity: string,
+ *     interpretation_short: string,
+ *     interpretation_caution: string,
+ *     benefit_keywords: list<string>,
+ *     risk_keywords: list<string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyParansParanGeometry array{
+ *     center_lat: float|int,
+ *     north_lat: float|int,
+ *     south_lat: float|int,
+ *     segments: list<list<AstrocartographyLinesLineSegmentItem>>,
+ *     ...<string, mixed>
  * }
  * @phpstan-type AstrocartographyParansRequest array{
  *     natal: NatalChartRequest,
@@ -256,6 +582,30 @@ namespace FreeAstroApi\Sdk;
  *     paran_orb_deg?: float|int,
  *     paran_tail_deg?: float|int,
  *     include_nearby_cities?: bool,
+ * }
+ * @phpstan-type AstrocartographyParansResponse array{
+ *     meta: AstrocartographyParansMeta,
+ *     warnings: list<string>,
+ *     parans: list<AstrocartographyParansParan>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyRecommendationsMeta array{
+ *     focus: string,
+ *     mode: string,
+ *     country_scope: string,
+ *     city_size?: string|null,
+ *     population_min?: int|null,
+ *     population_max?: int|null,
+ *     bodies: list<string>,
+ *     angles: list<string>,
+ *     timezone: string,
+ *     candidate_count: int,
+ *     scored_count: int,
+ *     signal_strength: string,
+ *     confidence: string,
+ *     match_tier: string,
+ *     no_strong_matches: bool,
+ *     ...<string, mixed>
  * }
  * @phpstan-type AstrocartographyRecommendationsRequest array{
  *     natal: NatalChartRequest,
@@ -279,12 +629,222 @@ namespace FreeAstroApi\Sdk;
  *     include_paran_summary?: bool,
  *     include_relocation_summary?: bool,
  * }
+ * @phpstan-type AstrocartographyRecommendationsResponse array{
+ *     meta: AstrocartographyRecommendationsMeta,
+ *     warnings: list<string>,
+ *     results: list<AstrocartographyRecommendationsResult>,
+ *     map?: AstrocartographyLinesResponse|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyRecommendationsResult array{
+ *     city: AstrocartographyRecommendationsResultCity,
+ *     distance_from_natal_km?: float|int|null,
+ *     score: float|int,
+ *     summary: string,
+ *     top_factors: list<AstrocartographyCityCheckFocusScoresCareerTopFactor>,
+ *     nearest_favorable_distance_km: float|int,
+ *     nearest_challenging_distance_km: float|int,
+ *     nearest_favorable_line: AstrocartographyCityCheckFocusScoresCareerNearestFavorableLine,
+ *     nearest_challenging_line: AstrocartographyCityCheckFocusScoresCareerNearestFavorableLine,
+ *     line_score: float|int,
+ *     paran_score: float|int,
+ *     relocation_score: float|int,
+ *     top_parans: list<AstrocartographyCityCheckFocusScoresCareerTopParan>,
+ *     nearest_favorable_paran?: AstrocartographyCityCheckFocusScoresCareerNearestFavorableParan|null,
+ *     nearest_challenging_paran?: AstrocartographyCityCheckFocusScoresCareerNearestFavorableParan|null,
+ *     rank: int,
+ *     relocation_summary?: AstrocartographyCityCheckRelocationSummary|null,
+ *     city_visual_explanation: AstrocartographyCityCheckCityVisualExplanation,
+ *     signal_strength: string,
+ *     match_tier: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyRecommendationsResultCity array{
+ *     name: string,
+ *     country: string,
+ *     state?: string|null,
+ *     lat: float|int,
+ *     lng: float|int,
+ *     timezone: string,
+ *     population: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyRelocationChart array{
+ *     subject: AstrocartographyRelocationChartSubject,
+ *     planets: list<AstrocartographyRelocationChartPlanet>,
+ *     aspects: list<AstrocartographyRelocationChartAspect>,
+ *     aspects_summary: AstrocartographyRelocationChartAspectsSummary,
+ *     confidence: AstrocartographyRelocationChartConfidence,
+ *     houses: list<AstrocartographyRelocationChartHouse>,
+ *     angles: AstrocartographyRelocationChartAngles,
+ *     angles_details: array<string, AstrocartographyCityCheckRelocationSummaryAnglesDetailsEntry>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyRelocationChartAngles array{
+ *     asc: float|int,
+ *     mc: float|int,
+ *     ic: float|int,
+ *     dc: float|int,
+ *     vertex: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyRelocationChartAspect array{
+ *     p1: string,
+ *     p2: string,
+ *     type: string,
+ *     orb: float|int,
+ *     deg: float|int,
+ *     is_major: bool,
+ *     is_applying: bool,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyRelocationChartAspectsSummary array{
+ *     total: int,
+ *     major: int,
+ *     minor: int,
+ *     by_type: AstrocartographyRelocationChartAspectsSummaryByType,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyRelocationChartAspectsSummaryByType array{
+ *     square: int,
+ *     trine: int,
+ *     opposition?: int|null,
+ *     sextile: int,
+ *     conjunction: int,
+ *     semi_square?: int|null,
+ *     quintile?: int|null,
+ *     quincunx?: int|null,
+ *     semi_sextile?: int|null,
+ *     sesquiquadrate?: int|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyRelocationChartConfidence array{
+ *     houses: string,
+ *     angles: string,
+ *     overall: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyRelocationChartHouse array{
+ *     house: int,
+ *     name: string,
+ *     sign: string,
+ *     sign_id: string,
+ *     pos: float|int,
+ *     abs_pos: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyRelocationChartPlanet array{
+ *     id: string,
+ *     name: string,
+ *     sign: string,
+ *     sign_id: string,
+ *     pos: float|int,
+ *     abs_pos: float|int,
+ *     retrograde: bool,
+ *     house: int,
+ *     declination_deg?: float|int|null,
+ *     variant?: string|null,
+ *     dignity?: string|null,
+ *     speed?: float|int|null,
+ *     is_stationary?: bool|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyRelocationChartSubject array{
+ *     name: string,
+ *     datetime: string,
+ *     location: AstrocartographyRelocationChartSubjectLocation,
+ *     settings: AstrocartographyRelocationChartSubjectSettings,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyRelocationChartSubjectLocation array{
+ *     city: string,
+ *     lat: float|int,
+ *     lng: float|int,
+ *     timezone: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyRelocationChartSubjectSettings array{
+ *     house_system: string,
+ *     julian_day: float|int,
+ *     julian_day_tt: float|int,
+ *     delta_t_days: float|int,
+ *     delta_t_seconds: float|int,
+ *     zodiac_type: string,
+ *     time_known: bool,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AstrocartographyRelocationMeta array{
+ *     mode: string,
+ *     timezone: string,
+ *     house_system: string,
+ *     ...<string, mixed>
+ * }
  * @phpstan-type AstrocartographyRelocationRequest array{
  *     natal: NatalChartRequest,
  *     city: string,
  *     country?: string|null,
  *     lat?: float|int|null,
  *     lng?: float|int|null,
+ * }
+ * @phpstan-type AstrocartographyRelocationResponse array{
+ *     meta: AstrocartographyRelocationMeta,
+ *     warnings: list<string>,
+ *     city: AstrocartographyCityCheckCity,
+ *     relocation_summary: AstrocartographyCityCheckRelocationSummary,
+ *     chart: AstrocartographyRelocationChart,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AtomicInterpretation array{
+ *     metadata: AtomicInterpretationMetadata,
+ *     sections: AtomicInterpretationSections,
+ *     index: AtomicInterpretationIndex,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AtomicInterpretationAspect array{
+ *     p1: string,
+ *     p2: string,
+ *     type: string,
+ *     key: string,
+ *     title?: string|null,
+ *     content?: string|array<string, mixed>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AtomicInterpretationBlock array{
+ *     key?: string|null,
+ *     category?: string|null,
+ *     title?: string|null,
+ *     body?: string|array<string, mixed>|null,
+ *     tone?: string|null,
+ *     tags?: list<string>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AtomicInterpretationIndex array{
+ *     placements: list<AtomicInterpretationPlacement>,
+ *     aspects: list<AtomicInterpretationAspect>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AtomicInterpretationMetadata array{
+ *     key_count: int,
+ *     found_count: int,
+ *     missing_keys: list<string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AtomicInterpretationPlacement array{
+ *     planet: string,
+ *     key: string,
+ *     type: string,
+ *     title?: string|null,
+ *     content?: string|array<string, mixed>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type AtomicInterpretationSections array{
+ *     core_self: list<AtomicInterpretationBlock>,
+ *     mind: list<AtomicInterpretationBlock>,
+ *     love_relating: list<AtomicInterpretationBlock>,
+ *     work_path: list<AtomicInterpretationBlock>,
+ *     social_collective: list<AtomicInterpretationBlock>,
+ *     karmic_healing: list<AtomicInterpretationBlock>,
+ *     ...<string, mixed>
  * }
  * @phpstan-type AtomicReportRequest array{
  *     name: string,
@@ -299,6 +859,13 @@ namespace FreeAstroApi\Sdk;
  *     tz_str?: string|null,
  *     dst_policy?: 'reject'|'earlier'|'later'|'shift_forward'|null,
  *     template?: string,
+ * }
+ * @phpstan-type AtomicReportResponse array{
+ *     metadata: AtomicInterpretationMetadata,
+ *     sections: AtomicInterpretationSections,
+ *     index: AtomicInterpretationIndex,
+ *     resolved_time?: ResolvedTime|null,
+ *     ...<string, mixed>
  * }
  * @phpstan-type BaseChartRequestV1 array{
  *     year: int,
@@ -330,6 +897,266 @@ namespace FreeAstroApi\Sdk;
  *     node_type?: string,
  *     reference_date?: string|null,
  * }
+ * @phpstan-type BaziChartAstroDebug array{
+ *     input_local_time: string,
+ *     input_calendar: string,
+ *     input_gregorian_equivalent: string,
+ *     effective_solar_time_local: string,
+ *     effective_solar_time_absolute: string,
+ *     effective_solar_time_absolute_reference: string,
+ *     resolved_timezone: string,
+ *     time_standard: string,
+ *     equation_of_time_minutes: float|int,
+ *     solar_terms: array<string, string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartCurrentYearTriggers array{
+ *     year: int,
+ *     gan_zhi: string,
+ *     interactions: list<BaziChartCurrentYearTriggersInteraction>,
+ *     stars: list<BaziChartCurrentYearTriggersStar>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartCurrentYearTriggersInteraction array{
+ *     id: string,
+ *     type: string,
+ *     scope: string,
+ *     pillars: list<string>,
+ *     stems?: list<string>|null,
+ *     can_transform?: bool|null,
+ *     transform_level?: string|null,
+ *     transform_score?: float|int|null,
+ *     transform_to?: string|null,
+ *     branches?: list<string>|null,
+ *     missing_branch?: string|null,
+ *     is_formed?: bool|null,
+ *     note?: string|null,
+ *     interpretation?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartCurrentYearTriggersStar array{
+ *     name: string,
+ *     pillar: string,
+ *     zhi: string,
+ *     xun_audit?: BaziChartStarXunAudit|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartDayMaster array{
+ *     stem: string,
+ *     info: BaziChartDayMasterInfo,
+ *     pinyin?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartDayMasterInfo array{
+ *     name: string,
+ *     pinyin?: string|null,
+ *     element: string,
+ *     polarity: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartElements array{
+ *     scoring_model: string,
+ *     weights: BaziChartElementsWeights,
+ *     points: BaziChartElementsPoints,
+ *     percentages: BaziChartElementsPercentages,
+ *     dominant: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartElementsPercentages array{
+ *     Wood: float|int,
+ *     Fire: float|int,
+ *     Earth: float|int,
+ *     Metal: float|int,
+ *     Water: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartElementsPoints array{
+ *     Wood: int,
+ *     Fire: int,
+ *     Earth: int,
+ *     Metal: int,
+ *     Water: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartElementsWeights array{
+ *     stem: int,
+ *     branch: int,
+ *     hidden_stem: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartInteraction array{
+ *     id: string,
+ *     type: string,
+ *     scope: string,
+ *     pillars: list<string>,
+ *     stems?: list<string>|null,
+ *     can_transform?: bool|null,
+ *     transform_level?: string|null,
+ *     transform_score?: float|int|null,
+ *     transform_to?: string|null,
+ *     transform_evidence?: BaziChartInteractionTransformEvidence|null,
+ *     conditions?: string|null,
+ *     interpretation: string,
+ *     branches?: list<string>|null,
+ *     is_formed?: bool|null,
+ *     note?: string|null,
+ *     missing_branch?: string|null,
+ *     mitigated_by_branches?: list<string>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartInteractionTransformEvidence array{
+ *     month_branch: string,
+ *     supporting_elements?: list<string>|null,
+ *     opposing_elements?: list<string>|null,
+ *     season_support_score?: float|int|null,
+ *     final_decision: string,
+ *     season_support?: bool|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartLuckCycle array{
+ *     start_age_years: int,
+ *     is_forward: bool,
+ *     pillars: list<BaziChartLuckCyclePillar>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartLuckCyclePillar array{
+ *     start_age: int,
+ *     start_year: int,
+ *     end_year: int,
+ *     gan_zhi: string,
+ *     gan: string,
+ *     zhi: string,
+ *     gan_pinyin?: string|null,
+ *     zhi_pinyin?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartMetadata array{
+ *     engine_version: string,
+ *     ruleset: string,
+ *     solar_term_source: string,
+ *     life_stage_method: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartPillar array{
+ *     label: string,
+ *     gan: string,
+ *     zhi: string,
+ *     gan_info: BaziChartDayMasterInfo,
+ *     zhi_info: BaziChartPillarZhiInfo,
+ *     nayin: string,
+ *     life_stage: BaziChartPillarLifeStage,
+ *     gan_pinyin?: string|null,
+ *     zhi_pinyin?: string|null,
+ *     ten_gods?: BaziChartPillarTenGods|null,
+ *     interpretation?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartPillarLifeStage array{
+ *     chinese: string,
+ *     name: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartPillarTenGods array{
+ *     stem: string,
+ *     hidden: list<BaziChartPillarTenGodsHiddenItem>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartPillarTenGodsHiddenItem array{
+ *     gan: string,
+ *     info: BaziChartDayMasterInfo,
+ *     ten_god: string,
+ *     pinyin?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartPillarZhiInfo array{
+ *     name: string,
+ *     pinyin?: string|null,
+ *     element: string,
+ *     polarity: string,
+ *     zodiac: string,
+ *     hidden: list<string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartProfessional array{
+ *     dm_strength: string,
+ *     structure: string,
+ *     yong_shen_candidates: list<string>,
+ *     favorable_elements: list<string>,
+ *     unfavorable_elements: list<string>,
+ *     professional_debug?: BaziChartProfessionalProfessionalDebug|null,
+ *     interpretation: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartProfessionalProfessionalDebug array{
+ *     dm_strength_score: float|int,
+ *     seasonal_factor: float|int,
+ *     season_reason: string,
+ *     balance_ratio: float|int,
+ *     yong_shen_rationale: list<string>,
+ *     structure_rationale: string,
+ *     xi_ji_method: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartResponse array{
+ *     day_master: BaziChartDayMaster,
+ *     pillars: list<BaziChartPillar>,
+ *     luck_cycle: BaziChartLuckCycle,
+ *     elements: BaziChartElements,
+ *     summary: BaziChartSummary,
+ *     stars?: list<BaziChartStar>|null,
+ *     interactions?: list<BaziChartInteraction>|null,
+ *     professional?: BaziChartProfessional|null,
+ *     xun_kong?: BaziChartStarXunAudit|null,
+ *     stars_ruleset?: string|null,
+ *     interpretation_ruleset: string,
+ *     metadata: BaziChartMetadata,
+ *     astro_debug?: BaziChartAstroDebug|null,
+ *     current_year_triggers?: BaziChartCurrentYearTriggers|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartStar array{
+ *     name: string,
+ *     pillar: string,
+ *     zhi: string,
+ *     desc: string,
+ *     trigger_rule: BaziChartStarTriggerRule|string,
+ *     trigger_text: string,
+ *     xun_audit?: BaziChartStarXunAudit|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartStarTriggerRule array{
+ *     type: string,
+ *     dm?: string|null,
+ *     target?: string|null,
+ *     star?: string|null,
+ *     ref_branch?: string|null,
+ *     day_pillar?: string|null,
+ *     xun?: string|null,
+ *     void_branches?: list<string>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartStarXunAudit array{
+ *     void_branches: list<string>,
+ *     xun_name: string,
+ *     xun_index: int,
+ *     day_pillar: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartSummary array{
+ *     lunar_date: string,
+ *     zodiac: string,
+ *     solar_term?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziDictionaryEntry array{
+ *     type: string,
+ *     name: string,
+ *     stems?: list<string>|null,
+ *     branches?: list<string>|null,
+ *     element?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziDictionaryResponse array<string, BaziDictionaryEntry>
  * @phpstan-type BaziFlowRequest array{
  *     year: int,
  *     month: int,
@@ -351,6 +1178,191 @@ namespace FreeAstroApi\Sdk;
  *     dictionary_response?: bool,
  *     lang?: string,
  * }
+ * @phpstan-type BaziFlowResponse array{
+ *     years: list<BaziFlowYear>,
+ *     x_dict?: array<string, BaziDictionaryEntry>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziFlowYear array{
+ *     year: int,
+ *     gan_zhi: string,
+ *     gan: string,
+ *     zhi: string,
+ *     age: int,
+ *     months: list<BaziFlowYearMonth>,
+ *     gan_pinyin?: string|null,
+ *     zhi_pinyin?: string|null,
+ *     active_luck?: BaziFlowYearActiveLuck|null,
+ *     interactions: list<BaziFlowYearMonthInteraction|int>,
+ *     stars?: list<BaziFlowYearMonthStar|int>|null,
+ *     baseline_interactions?: list<BaziFlowYearBaselineInteraction|int>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziFlowYearActiveLuck array{
+ *     gan_zhi: string,
+ *     start_year: int,
+ *     end_year: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziFlowYearBaselineInteraction array{
+ *     id: string,
+ *     type: string,
+ *     scope: string,
+ *     pillars: list<string>,
+ *     stems?: list<string>|null,
+ *     can_transform?: bool|null,
+ *     transform_level?: string|null,
+ *     transform_score?: float|int|null,
+ *     transform_to?: string|null,
+ *     transform_evidence?: BaziChartInteractionTransformEvidence|null,
+ *     conditions?: string|null,
+ *     interpretation: string,
+ *     branches?: list<string>|null,
+ *     is_formed?: bool|null,
+ *     note?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziFlowYearMonth array{
+ *     index: int,
+ *     gan_zhi: string,
+ *     gan: string,
+ *     zhi: string,
+ *     gan_pinyin?: string|null,
+ *     zhi_pinyin?: string|null,
+ *     interactions: list<BaziFlowYearMonthInteraction|int>,
+ *     stars?: list<BaziFlowYearMonthStar|int>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziFlowYearMonthInteraction array{
+ *     id: string,
+ *     type: string,
+ *     scope: string,
+ *     pillars: list<string>,
+ *     stems?: list<string>|null,
+ *     can_transform?: bool|null,
+ *     transform_level?: string|null,
+ *     transform_score?: float|int|null,
+ *     transform_to?: string|null,
+ *     branches?: list<string>|null,
+ *     missing_branch?: string|null,
+ *     is_formed?: bool|null,
+ *     mitigated_by_branches?: list<string>|null,
+ *     note?: string|null,
+ *     interpretation?: string|null,
+ *     transform_evidence?: BaziChartInteractionTransformEvidence|null,
+ *     conditions?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziFlowYearMonthStar array{
+ *     name: string,
+ *     pillar: string,
+ *     zhi: string,
+ *     xun_audit?: BaziChartStarXunAudit|null,
+ *     desc?: string|null,
+ *     trigger_rule?: BaziChartStarTriggerRule|string|null,
+ *     trigger_text?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthBaziContext array{
+ *     day_master: string,
+ *     day_master_element: string,
+ *     day_master_strength: string,
+ *     favorable_elements: list<string>,
+ *     unfavorable_elements: list<string>,
+ *     rationale: list<string>,
+ *     balance_strategy: BaziHealthBaziContextBalanceStrategy,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthBaziContextBalanceStrategy array{
+ *     priority_elements: list<string>,
+ *     reason: list<string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthConstitution array{
+ *     temperature: string,
+ *     temperature_score: float|int,
+ *     temperature_scale: string,
+ *     temperature_components: BaziChartElementsPercentages,
+ *     temperature_confidence: float|int,
+ *     moisture: string,
+ *     moisture_score: float|int,
+ *     moisture_scale: string,
+ *     moisture_components: BaziChartElementsPercentages,
+ *     moisture_confidence: float|int,
+ *     yin_yang_skew: string,
+ *     yang_ratio: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthDataQuality array{
+ *     rooting_model: string,
+ *     hidden_stems_weighting: string,
+ *     transformations: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthElementBalance array{
+ *     raw_absolute: BaziChartElementsPercentages,
+ *     raw_total: float|int,
+ *     raw_distribution: BaziChartElementsPercentages,
+ *     effective_pre_normalized: BaziChartElementsPercentages,
+ *     effective_distribution: BaziChartElementsPercentages,
+ *     effective_method: string,
+ *     seasonal_adjustments: BaziHealthElementBalanceSeasonalAdjustments,
+ *     rooting_scores: BaziChartElementsPercentages,
+ *     rooting_raw: BaziChartElementsPercentages,
+ *     dominant_elements: list<string>,
+ *     weak_elements: list<string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthElementBalanceSeasonalAdjustments array{
+ *     month_branch: string,
+ *     multipliers: BaziChartElementsPercentages,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthInstabilityMarkers array{
+ *     markers: BaziHealthInstabilityMarkersMarkers,
+ *     total_clashes: int,
+ *     total_punishments: int,
+ *     total_harms: int,
+ *     instability_index: float|int,
+ *     level: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthInstabilityMarkersMarkers array{
+ *     clashes: list<BaziHealthInstabilityMarkersMarkersClash>,
+ *     punishments: list<BaziHealthInstabilityMarkersMarkersPunishment>,
+ *     harms: list<BaziHealthInstabilityMarkersMarkersPunishment>,
+ *     self_punishments: list<BaziHealthInstabilityMarkersMarkersSelfPunishment>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthInstabilityMarkersMarkersClash array{
+ *     type: string,
+ *     pillars: list<string>,
+ *     elements: list<string>,
+ *     impact: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthInstabilityMarkersMarkersPunishment array{
+ *     type: string,
+ *     pillars: list<string>,
+ *     branches: list<string>,
+ *     impact: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthInstabilityMarkersMarkersSelfPunishment array{
+ *     type: string,
+ *     pillars: list<string>,
+ *     branch?: string|null,
+ *     impact: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthMetadata array{
+ *     version: string,
+ *     framework: string,
+ *     day_master: string,
+ *     month_branch: string,
+ *     birth_year: int,
+ *     ...<string, mixed>
+ * }
  * @phpstan-type BaziHealthRequest array{
  *     year: int,
  *     month: int,
@@ -367,6 +1379,127 @@ namespace FreeAstroApi\Sdk;
  *     timing_years_ahead?: int,
  *     lang?: string,
  * }
+ * @phpstan-type BaziHealthResponse array{
+ *     bazi_context: BaziHealthBaziContext,
+ *     constitution: BaziHealthConstitution,
+ *     element_balance: BaziHealthElementBalance,
+ *     susceptibility_themes: list<BaziHealthSusceptibilityTheme>,
+ *     stress_patterns: BaziHealthStressPatterns,
+ *     tcm_correspondences: list<BaziHealthTcmCorrespondence>,
+ *     instability_markers: BaziHealthInstabilityMarkers,
+ *     timing?: BaziHealthTiming|null,
+ *     metadata: BaziHealthMetadata,
+ *     data_quality: BaziHealthDataQuality,
+ *     disclaimer: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthStressPatterns array{
+ *     patterns: BaziHealthStressPatternsPatterns,
+ *     ten_god_distribution: BaziHealthStressPatternsTenGodDistribution,
+ *     dm_strength_context: string,
+ *     overall_stress_index: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthStressPatternsPatterns array{
+ *     depletion_risk: BaziHealthStressPatternsPatternsDepletionRisk,
+ *     overwork_risk: BaziHealthStressPatternsPatternsDepletionRisk,
+ *     pressure_load: BaziHealthStressPatternsPatternsDepletionRisk,
+ *     recovery_capacity: BaziHealthStressPatternsPatternsDepletionRisk,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthStressPatternsPatternsDepletionRisk array{
+ *     level: string,
+ *     score: float|int,
+ *     drivers: list<string>,
+ *     description: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthStressPatternsTenGodDistribution array{
+ *     Friend: float|int,
+ *     'Rob Wealth': float|int,
+ *     'Eating God': float|int,
+ *     'Hurting Officer': float|int,
+ *     'Indirect Wealth': float|int,
+ *     'Direct Wealth': float|int,
+ *     '7 Killings': float|int,
+ *     'Direct Officer': float|int,
+ *     'Indirect Resource': float|int,
+ *     'Direct Resource': float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthSusceptibilityTheme array{
+ *     theme: string,
+ *     category: string,
+ *     drivers: list<string>,
+ *     confidence: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthTcmCorrespondence array{
+ *     element: string,
+ *     system: string,
+ *     tendency: string,
+ *     themes: list<string>,
+ *     drivers: list<string>,
+ *     confidence: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthTiming array{
+ *     decade_peaks: list<BaziHealthTimingDecadePeak>,
+ *     year_peaks: list<BaziHealthTimingYearPeak>,
+ *     analysis_range: string,
+ *     note: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthTimingDecadePeak array{
+ *     period: string,
+ *     gan_zhi: string,
+ *     strain_index: float|int,
+ *     strain_breakdown: BaziHealthTimingDecadePeakStrainBreakdown,
+ *     strain_type: string,
+ *     drivers: list<string>,
+ *     level: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthTimingDecadePeakStrainBreakdown array{
+ *     unfavorable_elements: float|int,
+ *     clash_activation: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziHealthTimingYearPeak array{
+ *     year: int,
+ *     gan_zhi: string,
+ *     strain_index: float|int,
+ *     strain_type: string,
+ *     drivers: list<string>,
+ *     level: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziLifespanCurveItem array{
+ *     age: int,
+ *     year: int,
+ *     j0: float|int,
+ *     j_final: float|int,
+ *     jing_prenatal: float|int,
+ *     jing_postnatal: float|int,
+ *     qi: float|int,
+ *     qi_pre_heaven: float|int,
+ *     qi_post_heaven: float|int,
+ *     prenatal_integrity: float|int,
+ *     shen: float|int,
+ *     S: float|int,
+ *     D: float|int,
+ *     V: float|int,
+ *     H: float|int,
+ *     explain: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziLifespanMetadata array{
+ *     max_age: int,
+ *     sex: string,
+ *     cultivation_level: float|int,
+ *     algorithm: string,
+ *     ...<string, mixed>
+ * }
  * @phpstan-type BaziLifespanRequest array{
  *     year: int,
  *     month: int,
@@ -382,6 +1515,11 @@ namespace FreeAstroApi\Sdk;
  *     max_age?: int,
  *     cultivation_factor?: float|int,
  *     lang?: string,
+ * }
+ * @phpstan-type BaziLifespanResponse array{
+ *     metadata: BaziLifespanMetadata,
+ *     curve: list<BaziLifespanCurveItem>,
+ *     ...<string, mixed>
  * }
  * @phpstan-type BaziRequest array{
  *     year: int,
@@ -405,10 +1543,88 @@ namespace FreeAstroApi\Sdk;
  *     include_current_flow?: bool,
  *     lang?: string,
  * }
+ * @phpstan-type BaziSynastryConflictScan array{
+ *     clashes: int,
+ *     harms: int,
+ *     punishments: int,
+ *     destructions: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziSynastryDayMasterAnalysis array{
+ *     dm_a: string,
+ *     dm_b: string,
+ *     relation: string,
+ *     score: float|int,
+ *     description: string,
+ *     dynamic: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziSynastryElementAnalysis array{
+ *     score: float|int,
+ *     details: list<string>,
+ *     a_needs: string,
+ *     b_needs: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziSynastryHiddenInteractions array{
+ *     connections: list<string>,
+ *     count: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziSynastryPillarInteraction array{
+ *     pillar: string,
+ *     weight: float|int,
+ *     branch_interaction: BaziSynastryPillarInteractionBranchInteraction,
+ *     stem_interaction: string,
+ *     net_score: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziSynastryPillarInteractionBranchInteraction array{
+ *     type: string,
+ *     label: string,
+ *     score_modifier: float|int,
+ *     ...<string, mixed>
+ * }
  * @phpstan-type BaziSynastryRequest array{
  *     person_a: BaziRequest,
  *     person_b: BaziRequest,
  *     lang?: string,
+ * }
+ * @phpstan-type BaziSynastryResponse array{
+ *     score: float|int,
+ *     score_breakdown: BaziSynastryScoreBreakdown,
+ *     overall_compatibility: string,
+ *     day_master_analysis: BaziSynastryDayMasterAnalysis,
+ *     spouse_palace_analysis: BaziSynastrySpousePalaceAnalysis,
+ *     element_analysis: BaziSynastryElementAnalysis,
+ *     pillar_interactions: list<BaziSynastryPillarInteraction>,
+ *     hidden_interactions: BaziSynastryHiddenInteractions,
+ *     conflict_scan: BaziSynastryConflictScan,
+ *     conflict_summary: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziSynastryScoreBreakdown array{
+ *     day_master: float|int,
+ *     spouse_palace: float|int,
+ *     pillars: float|int,
+ *     elements: float|int,
+ *     hidden_bonus: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziSynastrySpousePalaceAnalysis array{
+ *     branch_a: string,
+ *     branch_b: string,
+ *     interaction: string,
+ *     score: float|int,
+ *     description: string,
+ *     type: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziTimeCorrectionModalities array{
+ *     civil: string,
+ *     true_solar: string,
+ *     true_solar_absolute: string,
+ *     ...<string, mixed>
  * }
  * @phpstan-type BaziTimeCorrectionRequest array{
  *     year: int,
@@ -421,6 +1637,19 @@ namespace FreeAstroApi\Sdk;
  *     city?: string|null,
  *     tz_str?: string|null,
  *     lang?: string,
+ * }
+ * @phpstan-type BaziTimeCorrectionResponse array{
+ *     civil_time: string,
+ *     lmt: string,
+ *     true_solar_relative: string,
+ *     true_solar_absolute: string,
+ *     equation_of_time_minutes: float|int,
+ *     longitude_correction_minutes: float|int,
+ *     standard_meridian: float|int,
+ *     resolved_timezone: string,
+ *     dst_offset_hours: float|int,
+ *     modalities: BaziTimeCorrectionModalities,
+ *     ...<string, mixed>
  * }
  * @phpstan-type BhavaChalitAscendant array{
  *     degree: float|int,
@@ -875,6 +2104,41 @@ namespace FreeAstroApi\Sdk;
  * @phpstan-type ChineseCalendarYearProfiles array{
  *     lunar_new_year: ChineseCalendarYearProfile,
  *     li_chun: ChineseCalendarYearProfile,
+ * }
+ * @phpstan-type ChineseTodayPillar array{
+ *     label: string,
+ *     gan: string,
+ *     zhi: string,
+ *     info: ChineseTodayPillarInfo,
+ *     gan_pinyin: string,
+ *     zhi_pinyin: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type ChineseTodayPillarInfo array{
+ *     stem: ChineseTodayPillarInfoStem,
+ *     branch: ChineseTodayPillarInfoBranch,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type ChineseTodayPillarInfoBranch array{
+ *     name: string,
+ *     pinyin: string,
+ *     element: string,
+ *     polarity: string,
+ *     zodiac: string,
+ *     hidden: list<string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type ChineseTodayPillarInfoStem array{
+ *     name: string,
+ *     pinyin: string,
+ *     element: string,
+ *     polarity: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type ChineseTodayResponse array{
+ *     timestamp: string,
+ *     pillars: list<ChineseTodayPillar>,
+ *     ...<string, mixed>
  * }
  * @phpstan-type CityResult array{
  *     name: string,
@@ -1363,8 +2627,8 @@ namespace FreeAstroApi\Sdk;
  * @phpstan-type EclipseData array{
  *     is_eclipse?: bool,
  *     is_blood_moon?: bool,
- *     kind?: string|null,
- *     type?: string|null,
+ *     kind?: 'solar'|'lunar'|null,
+ *     type?: 'total'|'annular'|'hybrid'|'partial'|'penumbral'|null,
  *     date?: string|null,
  *     starts_at?: string|null,
  *     ends_at?: string|null,
@@ -1372,7 +2636,7 @@ namespace FreeAstroApi\Sdk;
  *     central_phase_ends_at?: string|null,
  *     visibility?: string|null,
  *     visible_at_location?: bool|null,
- *     type_at_location?: string|null,
+ *     type_at_location?: 'total'|'annular'|'hybrid'|'partial'|null,
  *     days_from_query?: float|int|null,
  *     magnitude?: float|int|null,
  *     obscuration?: float|int|null,
@@ -1390,6 +2654,213 @@ namespace FreeAstroApi\Sdk;
  * @phpstan-type EngineMeta array{
  *     name?: string,
  *     version?: string,
+ * }
+ * @phpstan-type EphemerisDataAngles array{
+ *     asc: float|int,
+ *     mc: float|int,
+ *     ic: float|int,
+ *     dc: float|int,
+ *     vertex: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDataAnglesDetailsEntry array{
+ *     sign: string,
+ *     sign_abbr: string,
+ *     sign_id: string,
+ *     pos: float|int,
+ *     abs_pos: float|int,
+ *     house: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDataAspect array{
+ *     p1: string,
+ *     p2: string,
+ *     type: string,
+ *     orb: float|int,
+ *     deg: float|int,
+ *     is_major: bool,
+ *     is_applying: bool,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDataAstrology array{
+ *     retrograde_bodies: list<string>,
+ *     stations: list<EphemerisDataAstrologyStation>,
+ *     ingresses: list<EphemerisDataAstrologyIngress>,
+ *     angular_bodies: list<EphemerisDataAstrologyAngularBody>,
+ *     notable_conditions: list<string>,
+ *     moon_phase: EphemerisDataAstrologyMoonPhase,
+ *     moon_void_of_course?: EphemerisDataAstrologyMoonVoidOfCourse|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDataAstrologyAngularBody array{
+ *     body: string,
+ *     house: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDataAstrologyIngress array{
+ *     body: string,
+ *     sign: string,
+ *     degree_in_sign: float|int,
+ *     direction: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDataAstrologyMoonPhase array{
+ *     name: string,
+ *     phase_angle_deg: float|int,
+ *     is_waxing: bool,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDataAstrologyMoonVoidOfCourse array{
+ *     is_void: bool,
+ *     definition: string,
+ *     current_sign: string,
+ *     next_sign: string,
+ *     sign_ingress_at: string,
+ *     next_applying_aspect?: EphemerisDataAstrologyMoonVoidOfCourseNextApplyingAspect|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDataAstrologyMoonVoidOfCourseNextApplyingAspect array{
+ *     body: string,
+ *     aspect: string,
+ *     exact_at: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDataAstrologyStation array{
+ *     body: string,
+ *     motion_state: string,
+ *     speed?: float|int|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDataBodiesEntry array{
+ *     id: string,
+ *     name: string,
+ *     sign: string,
+ *     sign_id: string,
+ *     pos: float|int,
+ *     abs_pos: float|int,
+ *     retrograde?: bool|null,
+ *     speed?: float|int|null,
+ *     is_stationary?: bool|null,
+ *     latitude_deg: float|int,
+ *     distance_au: float|int,
+ *     sign_abbr: string,
+ *     position_text: string,
+ *     degree_in_sign: float|int,
+ *     longitude_deg: float|int,
+ *     declination_deg?: float|int|null,
+ *     motion_state?: string|null,
+ *     house?: int|null,
+ *     dignity?: string|null,
+ *     variant?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDataFixedStarError array{
+ *     name?: string|null,
+ *     error?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDataFixedStarsEntry array{
+ *     id: string,
+ *     name: string,
+ *     requested_name: string,
+ *     swiss_name: string,
+ *     sign: string,
+ *     sign_abbr: string,
+ *     sign_id: string,
+ *     pos: float|int,
+ *     abs_pos: float|int,
+ *     longitude_deg: float|int,
+ *     latitude_deg: float|int,
+ *     distance_au?: float|int|null,
+ *     position_text: string,
+ *     degree_in_sign: float|int,
+ *     right_ascension_deg?: float|int|null,
+ *     declination_deg?: float|int|null,
+ *     speed?: float|int|null,
+ *     motion_state?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDataHouse array{
+ *     house: int,
+ *     name: string,
+ *     sign: string,
+ *     sign_abbr: string,
+ *     sign_id: string,
+ *     pos: float|int,
+ *     abs_pos: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDataSubject array{
+ *     datetime: string,
+ *     location: EphemerisDataSubjectLocation,
+ *     settings: EphemerisDataSubjectSettings,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDataSubjectLocation array{
+ *     city?: string|null,
+ *     lat: float|int,
+ *     lng: float|int,
+ *     timezone: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDataSubjectSettings array{
+ *     julian_day: float|int,
+ *     julian_day_tt: float|int,
+ *     delta_t_days: float|int,
+ *     delta_t_seconds: float|int,
+ *     zodiac_type: string,
+ *     house_system: string,
+ *     sidereal_ayanamsa?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDisplay array{
+ *     sign_style: string,
+ *     position_text_suffixes?: list<string>|null,
+ *     body_order?: list<string>|null,
+ *     cell_format?: string|null,
+ *     motion_markers?: EphemerisDisplayMotionMarkers|null,
+ *     columns?: list<string>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisDisplayMotionMarkers array{
+ *     retrograde: string,
+ *     stationary: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisGridCell array{
+ *     text: string,
+ *     degree_text: string,
+ *     sign: string,
+ *     sign_abbr: string,
+ *     motion_marker?: string|null,
+ *     entered_sign: bool,
+ *     station: bool,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisMeta array{
+ *     start: string,
+ *     end?: string|null,
+ *     step?: string|null,
+ *     rows: int,
+ *     bodies: list<string>,
+ *     format: string,
+ *     zodiac_type: string,
+ *     sidereal_ayanamsa?: string|null,
+ *     timezone: string,
+ *     fixed_stars?: list<string>|null,
+ *     resolved_time?: ResolvedTime|null,
+ *     table_style?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisRawRow array{
+ *     timestamp: string,
+ *     bodies: array<string, EphemerisDataBodiesEntry>,
+ *     astrology: EphemerisDataAstrology,
+ *     angles?: EphemerisDataAngles|null,
+ *     houses?: list<EphemerisDataHouse>|null,
+ *     fixed_stars?: array<string, EphemerisDataFixedStarsEntry>|null,
+ *     fixed_star_errors?: list<EphemerisDataFixedStarError>|null,
+ *     ...<string, mixed>
  * }
  * @phpstan-type EphemerisRequest array{
  *     start: string,
@@ -1424,6 +2895,57 @@ namespace FreeAstroApi\Sdk;
  *     include_chart_links?: bool,
  *     sign_display?: 'abbr'|'full'|null,
  *     show_motion_markers?: bool|null,
+ * }
+ * @phpstan-type EphemerisResponse array{
+ *     meta: EphemerisMeta,
+ *     data?: EphemerisSnapshot|list<EphemerisSnapshot>|null,
+ *     display?: EphemerisDisplay|null,
+ *     columns?: list<string>|array<string, list<string>>|null,
+ *     rows?: list<EphemerisRow>|null,
+ *     raw_rows?: list<EphemerisRawRow>|null,
+ *     index?: list<string>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisRow array{
+ *     timestamp?: string|null,
+ *     date?: EphemerisRowDate|null,
+ *     weekday?: string|null,
+ *     sidereal_time?: string|null,
+ *     chart?: EphemerisRowChart|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisRowChart array{
+ *     timestamp: string,
+ *     date: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisRowDate array{
+ *     iso: string,
+ *     day: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisSnapshot array{
+ *     timestamp: string,
+ *     local_timestamp: string,
+ *     subject: EphemerisDataSubject,
+ *     bodies: array<string, EphemerisDataBodiesEntry>,
+ *     astrology: EphemerisDataAstrology,
+ *     angles?: EphemerisDataAngles|null,
+ *     angles_details?: array<string, EphemerisDataAnglesDetailsEntry>|null,
+ *     houses?: list<EphemerisDataHouse>|null,
+ *     aspects?: list<EphemerisDataAspect>|null,
+ *     fixed_stars?: array<string, EphemerisDataFixedStarsEntry>|null,
+ *     resolved_time?: ResolvedTime|null,
+ *     fixed_star_errors?: list<EphemerisDataFixedStarError>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type ErrorResponse array{
+ *     detail?: string|array<string, mixed>|list<mixed>|null,
+ *     error?: string|null,
+ *     docs?: string|null,
+ *     retry_after_ms?: int|null,
+ *     limit_info?: array<string, mixed>|null,
+ *     ...<string, mixed>
  * }
  * @phpstan-type ExactAspectSearchRequest array{
  *     natal: SecondaryProgressionsNatalInput,
@@ -2033,6 +3555,545 @@ namespace FreeAstroApi\Sdk;
  *     interpretation_key: string,
  *     reason_codes: list<string>,
  * }
+ * @phpstan-type HoroscopeDailyBulkDataEntry array{
+ *     sign: string,
+ *     date: string,
+ *     scores: HoroscopeDailyBulkDataEntryScores,
+ *     score_factors: list<HoroscopeDailyBulkDataEntryScoreFactor>,
+ *     lucky: HoroscopeDailyBulkDataEntryLucky,
+ *     content: HoroscopeDailyBulkDataEntryContent,
+ *     astro: HoroscopeDailyBulkDataEntryAstro,
+ *     sign_label: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyBulkDataEntryAstro array{
+ *     moon_sign: HoroscopeDailyBulkDataEntryLuckyColor,
+ *     moon_phase: HoroscopeDailyBulkDataEntryLuckyColor,
+ *     highlights: list<HoroscopeDailyBulkDataEntryAstroHighlight>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyBulkDataEntryAstroHighlight array{
+ *     type: string,
+ *     key: string,
+ *     label: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyBulkDataEntryContent array{
+ *     text: string,
+ *     theme: string,
+ *     keywords: list<string>,
+ *     supporting_insights: list<string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyBulkDataEntryLucky array{
+ *     color: HoroscopeDailyBulkDataEntryLuckyColor,
+ *     number: int,
+ *     time_window: HoroscopeDailyBulkDataEntryLuckyTimeWindow,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyBulkDataEntryLuckyColor array{
+ *     key: string,
+ *     label: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyBulkDataEntryLuckyTimeWindow array{
+ *     display: string,
+ *     start: string,
+ *     end: string,
+ *     tz: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyBulkDataEntryScoreFactor array{
+ *     dimension: string,
+ *     reason: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyBulkDataEntryScores array{
+ *     overall: int,
+ *     love: int,
+ *     career: int,
+ *     money: int,
+ *     health: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyBulkMeta array{
+ *     request_id: string,
+ *     generated_at: string,
+ *     settings: HoroscopeDailyBulkMetaSettings,
+ *     cache: HoroscopeDailyBulkMetaCache,
+ *     engine: HoroscopeDailyBulkMetaEngine,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyBulkMetaCache array{
+ *     hit: bool,
+ *     ttl_seconds: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyBulkMetaEngine array{
+ *     name: string,
+ *     version: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyBulkMetaSettings array{
+ *     timezone: string,
+ *     locale: string,
+ *     date_resolved: string,
+ *     orb_policy: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyBulkResponse array{
+ *     meta: HoroscopeDailyBulkMeta,
+ *     data: array<string, HoroscopeDailyBulkDataEntry>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalData array{
+ *     sign: string,
+ *     date: string,
+ *     scores: HoroscopeDailyBulkDataEntryScores,
+ *     score_factors: list<HoroscopeDailyBulkDataEntryScoreFactor>,
+ *     lucky: HoroscopeDailyBulkDataEntryLucky,
+ *     content: HoroscopeDailyBulkDataEntryContent,
+ *     astro: HoroscopeDailyBulkDataEntryAstro,
+ *     sign_label: string,
+ *     personal: HoroscopeDailyPersonalDataPersonal,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalDataPersonal array{
+ *     transits_top: list<HoroscopeDailyPersonalDataPersonalTransitsTopItem>,
+ *     focus_areas: list<string>,
+ *     confidence_score: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalDataPersonalTransitsTopItem array{
+ *     transit_planet: HoroscopeDailyBulkDataEntryLuckyColor,
+ *     natal_planet: HoroscopeDailyBulkDataEntryLuckyColor,
+ *     aspect: HoroscopeDailyBulkDataEntryLuckyColor,
+ *     orb_deg: float|int,
+ *     score: float|int,
+ *     is_applying: bool,
+ *     exact_at?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalResponse array{
+ *     meta: HoroscopeDailyBulkMeta,
+ *     data: HoroscopeDailyPersonalData,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV2Data array{
+ *     sign: string,
+ *     date: string,
+ *     scores: HoroscopeDailyBulkDataEntryScores,
+ *     score_factors: list<HoroscopeDailySignV2DataScoreFactor>,
+ *     lucky: HoroscopeDailyBulkDataEntryLucky,
+ *     content: HoroscopeDailyBulkDataEntryContent,
+ *     astro: HoroscopeDailyBulkDataEntryAstro,
+ *     sign_label: string,
+ *     personal: HoroscopeDailyPersonalV2DataPersonal,
+ *     scores_meta: HoroscopeDailyPersonalV2DataScoresMeta,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV2DataPersonal array{
+ *     transits_top: list<HoroscopeDailyPersonalV2DataPersonalTransitsTopItem>,
+ *     focus_areas: list<string>,
+ *     confidence_score: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV2DataPersonalTransitsTopItem array{
+ *     transit_planet: HoroscopeDailyBulkDataEntryLuckyColor,
+ *     natal_planet: HoroscopeDailyBulkDataEntryLuckyColor,
+ *     aspect: HoroscopeDailyBulkDataEntryLuckyColor,
+ *     orb_deg: float|int,
+ *     score: float|int,
+ *     is_applying: bool,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV2DataScoresMeta array{
+ *     overall_method: string,
+ *     weights: HoroscopeDailyPersonalV2DataScoresMetaWeights,
+ *     rounding: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV2DataScoresMetaWeights array{
+ *     love: float|int,
+ *     career: float|int,
+ *     money: float|int,
+ *     health: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV2Meta array{
+ *     request_id: string,
+ *     generated_at: string,
+ *     settings: HoroscopeDailyPersonalV2MetaSettings,
+ *     engine: HoroscopeDailyBulkMetaEngine,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV2MetaSettings array{
+ *     date_resolved: string,
+ *     version: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV2Response array{
+ *     meta: HoroscopeDailyPersonalV2Meta,
+ *     data: HoroscopeDailyPersonalV2Data,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV3Data array{
+ *     sign: string,
+ *     date: string,
+ *     scores: HoroscopeDailyBulkDataEntryScores,
+ *     score_factors: list<HoroscopeDailySignV2DataScoreFactor>,
+ *     lucky: HoroscopeDailyBulkDataEntryLucky,
+ *     content: HoroscopeDailyPersonalV3DataContent,
+ *     astro: HoroscopeDailyBulkDataEntryAstro,
+ *     sign_label: string,
+ *     personal: HoroscopeDailyPersonalV3DataPersonal,
+ *     scores_meta: HoroscopeDailyPersonalV2DataScoresMeta,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV3DataContent array{
+ *     theme: string,
+ *     keywords: list<string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV3DataPersonal array{
+ *     transits_top: list<HoroscopeDailyPersonalV3DataPersonalTransitsTopItem>,
+ *     focus_areas: list<string>,
+ *     confidence_score: float|int,
+ *     day_context: HoroscopeDailyPersonalV3DataPersonalDayContext,
+ *     active_windows: list<HoroscopeDailyPersonalV3DataPersonalDayContextActiveWindow>,
+ *     exact_hits: list<HoroscopeDailyPersonalV3DataPersonalDayContextExactHit>,
+ *     next_shift: HoroscopeDailyPersonalV3DataPersonalDayContextNextShift,
+ *     dominant_topics: list<HoroscopeDailyPersonalV3DataPersonalDayContextDominantTopic>,
+ *     supportive_vs_challenging: HoroscopeDailyPersonalV3DataPersonalDayContextSupportiveVsChallenging,
+ *     insights_meta: HoroscopeDailyPersonalV3DataPersonalInsightsMeta,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV3DataPersonalDayContext array{
+ *     active_windows: list<HoroscopeDailyPersonalV3DataPersonalDayContextActiveWindow>,
+ *     exact_hits: list<HoroscopeDailyPersonalV3DataPersonalDayContextExactHit>,
+ *     next_shift: HoroscopeDailyPersonalV3DataPersonalDayContextNextShift,
+ *     dominant_topics: list<HoroscopeDailyPersonalV3DataPersonalDayContextDominantTopic>,
+ *     supportive_vs_challenging: HoroscopeDailyPersonalV3DataPersonalDayContextSupportiveVsChallenging,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV3DataPersonalDayContextActiveWindow array{
+ *     id: string,
+ *     label: string,
+ *     category: string,
+ *     transit_planet: string,
+ *     natal_point: string,
+ *     aspect_type: string,
+ *     pass_type: string,
+ *     start: string,
+ *     end: string,
+ *     exact_hits: list<string>,
+ *     lookup_key: string,
+ *     has_interpretation_block: bool,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV3DataPersonalDayContextDominantTopic array{
+ *     title: string,
+ *     category: string,
+ *     focus_type: string,
+ *     score: float|int,
+ *     peak_datetime: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV3DataPersonalDayContextExactHit array{
+ *     timestamp: string,
+ *     label: string,
+ *     category: string,
+ *     aspect_type: string,
+ *     transit_planet: string,
+ *     natal_point: string,
+ *     lookup_key: string,
+ *     has_interpretation_block: bool,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV3DataPersonalDayContextNextShift array{
+ *     timestamp: string,
+ *     label: string,
+ *     type: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV3DataPersonalDayContextSupportiveVsChallenging array{
+ *     supportive: int,
+ *     challenging: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV3DataPersonalInsightsMeta array{
+ *     source: string,
+ *     timeline_enabled: bool,
+ *     insights_enabled: bool,
+ *     interpretation_blocks_enabled: bool,
+ *     timeline_pass_count: int,
+ *     generated_fact_count: int,
+ *     range_start: string,
+ *     range_end: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV3DataPersonalTransitsTopItem array{
+ *     transit_planet: HoroscopeDailyBulkDataEntryLuckyColor,
+ *     natal_planet: HoroscopeDailyBulkDataEntryLuckyColor,
+ *     aspect: HoroscopeDailyBulkDataEntryLuckyColor,
+ *     label: string,
+ *     score: float|int,
+ *     exact_at?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV3Meta array{
+ *     request_id: string,
+ *     generated_at: string,
+ *     settings: HoroscopeDailyPersonalV3MetaSettings,
+ *     engine: HoroscopeDailyBulkMetaEngine,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV3MetaSettings array{
+ *     date_resolved: string,
+ *     version: string,
+ *     include_interpretation_blocks: bool,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailyPersonalV3Response array{
+ *     meta: HoroscopeDailyPersonalV3Meta,
+ *     data: HoroscopeDailyPersonalV3Data,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailySignMeta array{
+ *     request_id: string,
+ *     generated_at: string,
+ *     settings: HoroscopeDailySignMetaSettings,
+ *     cache: HoroscopeDailyBulkMetaCache,
+ *     engine: HoroscopeDailyBulkMetaEngine,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailySignMetaSettings array{
+ *     timezone: string,
+ *     lang: string,
+ *     locale: string,
+ *     date_resolved: string,
+ *     orb_policy: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailySignResponse array{
+ *     meta: HoroscopeDailySignMeta,
+ *     data: HoroscopeDailyBulkDataEntry,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailySignV2Data array{
+ *     sign: string,
+ *     date: string,
+ *     scores: HoroscopeDailyBulkDataEntryScores,
+ *     score_factors: list<HoroscopeDailySignV2DataScoreFactor>,
+ *     lucky: HoroscopeDailyBulkDataEntryLucky,
+ *     content: HoroscopeDailyBulkDataEntryContent,
+ *     astro: HoroscopeDailyBulkDataEntryAstro,
+ *     sign_label: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailySignV2DataScoreFactor array{
+ *     dimension: string,
+ *     type: string,
+ *     reason: HoroscopeDailySignV2DataScoreFactorReason,
+ *     drivers: list<HoroscopeDailySignV2DataScoreFactorDriver>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailySignV2DataScoreFactorDriver array{
+ *     type: string,
+ *     key: string,
+ *     value?: float|int|null,
+ *     label?: string|null,
+ *     weight?: float|int|null,
+ *     intensity?: string|null,
+ *     orb_deg?: float|int|null,
+ *     house?: int|null,
+ *     condition_score?: float|int|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailySignV2DataScoreFactorReason array{
+ *     main: string,
+ *     secondary?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailySignV2Meta array{
+ *     request_id: string,
+ *     generated_at: string,
+ *     settings: HoroscopeDailySignV2MetaSettings,
+ *     engine: HoroscopeDailyBulkMetaEngine,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailySignV2MetaSettings array{
+ *     date_resolved: string,
+ *     version: string,
+ *     lang: string,
+ *     locale: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailySignV2Response array{
+ *     meta: HoroscopeDailySignV2Meta,
+ *     data: HoroscopeDailySignV2Data,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailySignV3Meta array{
+ *     request_id: string,
+ *     generated_at: string,
+ *     settings: HoroscopeDailySignV3MetaSettings,
+ *     engine: HoroscopeDailyBulkMetaEngine,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailySignV3MetaSettings array{
+ *     date_resolved: string,
+ *     timezone: string,
+ *     lang: string,
+ *     locale: string,
+ *     type: string,
+ *     style: string,
+ *     variant?: string|null,
+ *     version: string,
+ *     compatibility_source: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeDailySignV3Response array{
+ *     meta: HoroscopeDailySignV3Meta,
+ *     data: HoroscopeDailySignV2Data,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeWeeklyPersonalV3Data array{
+ *     sign: string,
+ *     scores: HoroscopeDailyBulkDataEntryScores,
+ *     score_factors: list<HoroscopeDailySignV2DataScoreFactor>,
+ *     lucky: HoroscopeDailyBulkDataEntryLucky,
+ *     content: HoroscopeWeeklyPersonalV3DataContent,
+ *     astro: HoroscopeDailyBulkDataEntryAstro,
+ *     sign_label: string,
+ *     personal: HoroscopeWeeklyPersonalV3DataPersonal,
+ *     scores_meta: HoroscopeWeeklyPersonalV3DataScoresMeta,
+ *     period: HoroscopeWeeklyPersonalV3DataPeriod,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeWeeklyPersonalV3DataContent array{
+ *     text: string,
+ *     theme: string,
+ *     keywords: list<string>,
+ *     supporting_insights: list<string>,
+ *     weekly_summary: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeWeeklyPersonalV3DataPeriod array{
+ *     start: string,
+ *     end: string,
+ *     days: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeWeeklyPersonalV3DataPersonal array{
+ *     transits_top: list<HoroscopeWeeklyPersonalV3DataPersonalTransitsTopItem>,
+ *     focus_areas: list<string>,
+ *     confidence_score: float|int,
+ *     days: list<HoroscopeWeeklyPersonalV3DataPersonalDay>,
+ *     week_context: HoroscopeWeeklyPersonalV3DataPersonalDayDayContext,
+ *     active_windows: list<HoroscopeWeeklyPersonalV3DataPersonalDayDayContextActiveWindow>,
+ *     exact_hits: list<HoroscopeWeeklyPersonalV3DataPersonalDayDayContextExactHit>,
+ *     next_shift: HoroscopeDailyPersonalV3DataPersonalDayContextNextShift,
+ *     dominant_topics: list<HoroscopeDailyPersonalV3DataPersonalDayContextDominantTopic>,
+ *     supportive_vs_challenging: HoroscopeDailyPersonalV3DataPersonalDayContextSupportiveVsChallenging,
+ *     insights_meta: HoroscopeWeeklyPersonalV3DataPersonalInsightsMeta,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeWeeklyPersonalV3DataPersonalDay array{
+ *     date: string,
+ *     weekday: string,
+ *     scores: HoroscopeDailyBulkDataEntryScores,
+ *     focus_areas: list<string>,
+ *     transits_top: list<HoroscopeWeeklyPersonalV3DataPersonalTransitsTopItem>,
+ *     day_context: HoroscopeWeeklyPersonalV3DataPersonalDayDayContext,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeWeeklyPersonalV3DataPersonalDayDayContext array{
+ *     range_start: string,
+ *     range_end: string,
+ *     active_windows: list<HoroscopeWeeklyPersonalV3DataPersonalDayDayContextActiveWindow>,
+ *     exact_hits: list<HoroscopeWeeklyPersonalV3DataPersonalDayDayContextExactHit>,
+ *     next_shift: HoroscopeDailyPersonalV3DataPersonalDayContextNextShift,
+ *     dominant_topics: list<HoroscopeDailyPersonalV3DataPersonalDayContextDominantTopic>,
+ *     supportive_vs_challenging: HoroscopeDailyPersonalV3DataPersonalDayContextSupportiveVsChallenging,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeWeeklyPersonalV3DataPersonalDayDayContextActiveWindow array{
+ *     id: string,
+ *     label: string,
+ *     category: string,
+ *     transit_planet: string,
+ *     natal_point: string,
+ *     aspect_type: string,
+ *     pass_type: string,
+ *     start: string,
+ *     end: string,
+ *     exact_hits: list<string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeWeeklyPersonalV3DataPersonalDayDayContextExactHit array{
+ *     timestamp: string,
+ *     label: string,
+ *     category: string,
+ *     aspect_type: string,
+ *     transit_planet: string,
+ *     natal_point: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeWeeklyPersonalV3DataPersonalInsightsMeta array{
+ *     source: string,
+ *     timeline_enabled: bool,
+ *     insights_enabled: bool,
+ *     interpretation_blocks_enabled: bool,
+ *     period: string,
+ *     timeline_segment_count: int,
+ *     timeline_pass_count: int,
+ *     generated_fact_count: int,
+ *     range_start: string,
+ *     range_end: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeWeeklyPersonalV3DataPersonalTransitsTopItem array{
+ *     transit_planet: HoroscopeDailyBulkDataEntryLuckyColor,
+ *     natal_planet: HoroscopeDailyBulkDataEntryLuckyColor,
+ *     aspect: HoroscopeDailyBulkDataEntryLuckyColor,
+ *     label: string,
+ *     score: float|int,
+ *     event_date: string,
+ *     active_start: string,
+ *     active_end: string,
+ *     exact_hits: list<string>,
+ *     exact_at?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeWeeklyPersonalV3DataScoresMeta array{
+ *     overall_method: string,
+ *     weights: HoroscopeDailyPersonalV2DataScoresMetaWeights,
+ *     daily_sample_count: int,
+ *     rounding: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeWeeklyPersonalV3Meta array{
+ *     request_id: string,
+ *     generated_at: string,
+ *     settings: HoroscopeWeeklyPersonalV3MetaSettings,
+ *     engine: HoroscopeDailyBulkMetaEngine,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeWeeklyPersonalV3MetaSettings array{
+ *     week_start: string,
+ *     week_end: string,
+ *     date_anchor?: string|null,
+ *     start_week_on: string,
+ *     version: string,
+ *     include_interpretation_blocks: bool,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type HoroscopeWeeklyPersonalV3Response array{
+ *     meta: HoroscopeWeeklyPersonalV3Meta,
+ *     data: HoroscopeWeeklyPersonalV3Data,
+ *     ...<string, mixed>
+ * }
  * @phpstan-type HouseOverlayItem array{
  *     sr_body: string,
  *     natal_house: int,
@@ -2105,6 +4166,11 @@ namespace FreeAstroApi\Sdk;
  *     template_id?: string|null,
  *     language?: string|null,
  *     style?: string|null,
+ * }
+ * @phpstan-type InterpretationUnavailable array{
+ *     error: string,
+ *     details?: string|null,
+ *     ...<string, mixed>
  * }
  * @phpstan-type InvestMoneyElectionFactor array{
  *     code: string,
@@ -2948,7 +5014,13 @@ namespace FreeAstroApi\Sdk;
  *     forecast?: array<string, mixed>|null,
  *     interpretation?: MoonInterpretationData|null,
  *     traditional_moon?: TraditionalMoonData|null,
- *     next_phases: array<string, string>,
+ *     next_phases: array{
+ *         new_moon: string,
+ *         first_quarter: string,
+ *         full_moon: string,
+ *         last_quarter: string,
+ *         ...<string, mixed>
+ *     },
  *     calendar_date: string,
  * }
  * @phpstan-type MoonMonthResponse array{
@@ -2963,7 +5035,7 @@ namespace FreeAstroApi\Sdk;
  *     days: list<MoonMonthDayResponse>,
  * }
  * @phpstan-type MoonPhaseData array{
- *     name: string,
+ *     name: 'New Moon'|'Waxing Crescent'|'First Quarter'|'Waxing Gibbous'|'Full Moon'|'Waning Gibbous'|'Last Quarter'|'Waning Crescent',
  *     phase_angle_deg: float|int,
  *     illumination: float|int,
  *     age_days: float|int,
@@ -2981,7 +5053,13 @@ namespace FreeAstroApi\Sdk;
  *     forecast?: array<string, mixed>|null,
  *     interpretation?: MoonInterpretationData|null,
  *     traditional_moon?: TraditionalMoonData|null,
- *     next_phases: array<string, string>,
+ *     next_phases: array{
+ *         new_moon: string,
+ *         first_quarter: string,
+ *         full_moon: string,
+ *         last_quarter: string,
+ *         ...<string, mixed>
+ *     },
  * }
  * @phpstan-type MoonSignIngressData array{
  *     from_sign: string,
@@ -3135,6 +5213,487 @@ namespace FreeAstroApi\Sdk;
  *     missing_digits: list<int>,
  *     frequency_grid: array<string, int>,
  *     balance: NumberResult,
+ * }
+ * @phpstan-type NatalCalculateAngles array{
+ *     asc: float|int,
+ *     mc: float|int,
+ *     ic: float|int,
+ *     dc: float|int,
+ *     vertex: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateAnglesDetailsEntry array{
+ *     sign: string,
+ *     sign_id: string,
+ *     pos: float|int,
+ *     abs_pos: float|int,
+ *     house: int,
+ *     name?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateAspect array{
+ *     p1: string,
+ *     p2: string,
+ *     type: string,
+ *     orb: float|int,
+ *     deg: float|int,
+ *     is_major: bool,
+ *     is_applying: bool,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateAspectsSummary array{
+ *     total: int,
+ *     major: int,
+ *     minor: int,
+ *     by_type: array<string, int>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateConfidence array{
+ *     houses: string,
+ *     angles: string,
+ *     overall: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateConfigurations array{
+ *     total: int,
+ *     items: list<NatalCalculateConfigurationsItem>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateConfigurationsItem array{
+ *     type: string,
+ *     aliases?: list<string>|null,
+ *     bodies: list<string>,
+ *     base?: list<string>|null,
+ *     apex: string,
+ *     sextiles?: list<list<string>>|null,
+ *     trines?: list<list<string>>|null,
+ *     aspects: list<NatalCalculateConfigurationsItemAspect>,
+ *     derived_from_minor_aspects: bool,
+ *     opposition?: list<string>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateConfigurationsItemAspect array{
+ *     p1: string,
+ *     p2: string,
+ *     type: string,
+ *     orb: float|int,
+ *     deg: float|int,
+ *     is_major: bool,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateDeclinationAspect array{
+ *     p1: string,
+ *     p2: string,
+ *     type: string,
+ *     orb: float|int,
+ *     orb_deg: float|int,
+ *     declination_1: float|int,
+ *     declination_2: float|int,
+ *     is_major: bool,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateDeclinationAspectsSummary array{
+ *     total: int,
+ *     parallel: int,
+ *     contra_parallel: int,
+ *     orb: float|int,
+ *     by_type: array<string, int>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateDominants array{
+ *     elements: NatalCalculateDominantsElements,
+ *     modalities: NatalCalculateDominantsModalities,
+ *     polarities: NatalCalculateDominantsPolarities,
+ *     dominant_element: string,
+ *     dominant_modality: string,
+ *     dominant_polarity: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateDominantsElements array{
+ *     fire: float|int,
+ *     earth: float|int,
+ *     air: float|int,
+ *     water: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateDominantsModalities array{
+ *     cardinal: float|int,
+ *     fixed: float|int,
+ *     mutable: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateDominantsPolarities array{
+ *     masculine: float|int,
+ *     feminine: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateDominantsProfile array{
+ *     method: string,
+ *     dominant_planets: list<NatalCalculateDominantsProfileDominantPlanet>,
+ *     top_planets: list<string>,
+ *     dominant_element: NatalCalculateDominantsProfileDominantElement,
+ *     signature_sign: NatalCalculateDominantsProfileSignatureSign,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateDominantsProfileDominantElement array{
+ *     table: NatalCalculateDominantsProfileDominantElementTable,
+ *     element: string,
+ *     ties: list<string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateDominantsProfileDominantElementTable array{
+ *     fire: NatalCalculateDominantsProfileDominantElementTableFire,
+ *     earth: NatalCalculateDominantsProfileDominantElementTableFire,
+ *     air: NatalCalculateDominantsProfileDominantElementTableFire,
+ *     water: NatalCalculateDominantsProfileDominantElementTableFire,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateDominantsProfileDominantElementTableFire array{
+ *     sun_moon_asc: int,
+ *     personal: int,
+ *     transpersonal: int,
+ *     dominant: int,
+ *     total: int,
+ *     percent: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateDominantsProfileDominantPlanet array{
+ *     id: string,
+ *     name: string,
+ *     sign: int,
+ *     house: int,
+ *     angle: int,
+ *     ruler: int,
+ *     aspects: int,
+ *     total: int,
+ *     percent: float|int,
+ *     rank: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateDominantsProfileSignatureSign array{
+ *     element_counts: NatalCalculateDominantsProfileSignatureSignElementCounts,
+ *     modality_counts: NatalCalculateDominantsProfileSignatureSignModalityCounts,
+ *     element: string,
+ *     modality?: string|null,
+ *     signature?: string|null,
+ *     sign?: string|null,
+ *     includes_asc: bool,
+ *     element_ties: list<string>,
+ *     modality_ties: list<string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateDominantsProfileSignatureSignElementCounts array{
+ *     fire: int,
+ *     earth: int,
+ *     air: int,
+ *     water: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateDominantsProfileSignatureSignModalityCounts array{
+ *     cardinal: int,
+ *     fixed: int,
+ *     mutable: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateFixedStarError array{
+ *     name?: string|null,
+ *     error?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateFixedStarsEntry array{
+ *     id: string,
+ *     name: string,
+ *     requested_name: string,
+ *     swiss_name: string,
+ *     sign: string,
+ *     sign_id: string,
+ *     pos: float|int,
+ *     abs_pos: float|int,
+ *     longitude_deg: float|int,
+ *     latitude_deg: float|int,
+ *     distance_au?: float|int|null,
+ *     degree_in_sign: float|int,
+ *     right_ascension_deg?: float|int|null,
+ *     declination_deg?: float|int|null,
+ *     speed?: float|int|null,
+ *     is_stationary?: bool|null,
+ *     house?: int|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateHouse array{
+ *     house: int,
+ *     name: string,
+ *     sign: string,
+ *     sign_id: string,
+ *     pos: float|int,
+ *     abs_pos: float|int,
+ *     ruler?: NatalCalculateHouseRuler|null,
+ *     classic_ruler?: NatalCalculateHouseRuler|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateHouseRuler array{
+ *     id: string,
+ *     name: string,
+ *     sign: string,
+ *     sign_id: string,
+ *     house: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculatePlanet array{
+ *     id: string,
+ *     name: string,
+ *     sign: string,
+ *     sign_id: string,
+ *     pos: float|int,
+ *     abs_pos: float|int,
+ *     retrograde: bool,
+ *     house?: int|null,
+ *     declination_deg?: float|int|null,
+ *     variant?: string|null,
+ *     dignity?: string|null,
+ *     speed?: float|int|null,
+ *     is_stationary?: bool|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateResponse array{
+ *     subject?: NatalCalculateSubject|null,
+ *     planets?: list<NatalCalculatePlanet>|null,
+ *     aspects?: list<NatalCalculateAspect>|null,
+ *     aspects_summary?: NatalCalculateAspectsSummary|null,
+ *     confidence?: NatalCalculateConfidence|null,
+ *     houses?: list<NatalCalculateHouse>|null,
+ *     angles?: NatalCalculateAngles|null,
+ *     angles_details?: array<string, NatalCalculateAnglesDetailsEntry>|null,
+ *     declination_aspects?: list<NatalCalculateDeclinationAspect>|null,
+ *     declination_aspects_summary?: NatalCalculateDeclinationAspectsSummary|null,
+ *     fixed_stars?: array<string, NatalCalculateFixedStarsEntry>|null,
+ *     dominants?: NatalCalculateDominants|null,
+ *     configurations?: NatalCalculateConfigurations|null,
+ *     stelliums?: NatalCalculateStelliums|null,
+ *     tables?: NatalCalculateTables|null,
+ *     resolved_time?: ResolvedTime|null,
+ *     dominants_profile?: NatalCalculateDominantsProfile|null,
+ *     status?: string|null,
+ *     response_format?: string|null,
+ *     text?: string|null,
+ *     subject_name?: string|null,
+ *     datetime?: string|null,
+ *     city?: string|null,
+ *     timezone?: string|null,
+ *     time_known?: bool|null,
+ *     zodiac_type?: string|null,
+ *     house_system?: string|null,
+ *     planet_count?: int|null,
+ *     house_count?: int|null,
+ *     aspect_count?: int|null,
+ *     fixed_star_count?: int|null,
+ *     fixed_star_names?: string|null,
+ *     fixed_star_errors?: list<NatalCalculateFixedStarError>|null,
+ *     interpretation?: AtomicInterpretation|InterpretationUnavailable|null,
+ *     credits_used?: int|null,
+ *     psychological_report?: NatalPsychologicalReportStatus|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateStelliums array{
+ *     threshold: int,
+ *     signs: list<NatalCalculateStelliumsSign>,
+ *     houses: list<NatalCalculateStelliumsHouse>,
+ *     total: int,
+ *     policy?: string|null,
+ *     definition?: string|null,
+ *     eligible_body_ids?: list<string>|null,
+ *     conjunction_orb_deg?: float|int|null,
+ *     clusters?: list<NatalStelliumCluster>|null,
+ *     concentrations?: NatalCalculateStelliumsConcentrations|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateStelliumsConcentrations array{
+ *     signs?: list<NatalCalculateStelliumsConcentrationsSign>|null,
+ *     houses?: list<NatalCalculateStelliumsConcentrationsHouse>|null,
+ *     total?: int|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateStelliumsConcentrationsHouse array{
+ *     house?: int|null,
+ *     count?: int|null,
+ *     bodies?: list<string>|null,
+ *     co_present_points?: list<string>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateStelliumsConcentrationsSign array{
+ *     sign_id?: string|null,
+ *     count?: int|null,
+ *     bodies?: list<string>|null,
+ *     co_present_points?: list<string>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateStelliumsHouse array{
+ *     house: int,
+ *     count: int,
+ *     bodies: list<string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateStelliumsSign array{
+ *     sign_id: string,
+ *     count: int,
+ *     bodies: list<string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateSubject array{
+ *     name: string,
+ *     datetime: string,
+ *     location: NatalCalculateSubjectLocation,
+ *     settings: NatalCalculateSubjectSettings,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateSubjectLocation array{
+ *     city: string,
+ *     lat: float|int,
+ *     lng: float|int,
+ *     timezone: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateSubjectSettings array{
+ *     house_system: string,
+ *     julian_day: float|int,
+ *     julian_day_tt: float|int,
+ *     delta_t_days: float|int,
+ *     delta_t_seconds: float|int,
+ *     zodiac_type: string,
+ *     time_known: bool,
+ *     sidereal_ayanamsa?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateTables array{
+ *     meta: NatalCalculateTablesMeta,
+ *     positions: NatalCalculateTablesPositions,
+ *     element_modality: NatalCalculateTablesElementModality,
+ *     aspect_matrix: NatalCalculateTablesAspectMatrix,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateTablesAspectMatrix array{
+ *     points: list<NatalCalculateTablesAspectMatrixPoint>,
+ *     rows: list<NatalCalculateTablesAspectMatrixRow>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateTablesAspectMatrixPoint array{
+ *     id: string,
+ *     name: string,
+ *     glyph?: string|null,
+ *     table_glyph?: string|null,
+ *     glyph_source: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateTablesAspectMatrixRow array{
+ *     point: NatalCalculateTablesAspectMatrixPoint,
+ *     cells: list<NatalCalculateTablesAspectMatrixRowCell>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateTablesAspectMatrixRowCell array{
+ *     with_id: string,
+ *     with_name: string,
+ *     with_glyph?: string|null,
+ *     with_table_glyph?: string|null,
+ *     with_glyph_source: string,
+ *     has_aspect: bool,
+ *     type?: string|null,
+ *     type_key?: string|null,
+ *     glyph?: string|null,
+ *     orb?: float|int|null,
+ *     deg?: float|int|null,
+ *     is_major?: bool|null,
+ *     is_applying?: bool|null,
+ *     derived_from_angles?: bool|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateTablesElementModality array{
+ *     columns: list<NatalCalculateTablesElementModalityColumn>,
+ *     rows: list<NatalCalculateTablesElementModalityRow>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateTablesElementModalityColumn array{
+ *     modality: string,
+ *     label: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateTablesElementModalityRow array{
+ *     element: string,
+ *     element_label: string,
+ *     cells: list<NatalCalculateTablesElementModalityRowCell>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateTablesElementModalityRowCell array{
+ *     modality: string,
+ *     modality_label: string,
+ *     count: int,
+ *     items: list<NatalCalculateTablesElementModalityRowCellItem>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateTablesElementModalityRowCellItem array{
+ *     id: string,
+ *     name: string,
+ *     glyph?: string|null,
+ *     table_glyph?: string|null,
+ *     glyph_source: string,
+ *     sign: string,
+ *     sign_id: string,
+ *     sign_glyph: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateTablesMeta array{
+ *     font_family: string,
+ *     mapping_source: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateTablesPositions array{
+ *     point_rows: list<NatalCalculateTablesPositionsPointRow>,
+ *     angle_rows: list<NatalCalculateTablesPositionsAngleRow>,
+ *     house_rows: list<NatalCalculateTablesPositionsHouseRow>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateTablesPositionsAngleRow array{
+ *     id: string,
+ *     name: string,
+ *     glyph?: string|null,
+ *     table_glyph?: string|null,
+ *     glyph_source: string,
+ *     sign: string,
+ *     sign_id: string,
+ *     sign_glyph: string,
+ *     position_in_sign_deg: float|int,
+ *     longitude_deg: float|int,
+ *     longitude_text: string,
+ *     house: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateTablesPositionsHouseRow array{
+ *     house: int,
+ *     name: string,
+ *     sign: string,
+ *     sign_id: string,
+ *     sign_glyph: string,
+ *     position_in_sign_deg: float|int,
+ *     longitude_deg: float|int,
+ *     longitude_text: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalCalculateTablesPositionsPointRow array{
+ *     id: string,
+ *     name: string,
+ *     glyph?: string|null,
+ *     table_glyph?: string|null,
+ *     glyph_source: string,
+ *     sign: string,
+ *     sign_id: string,
+ *     sign_glyph: string,
+ *     position_in_sign_deg: float|int,
+ *     longitude_deg: float|int,
+ *     longitude_text: string,
+ *     house?: int|null,
+ *     retrograde: bool,
+ *     variant?: string|null,
+ *     dignity?: string|null,
+ *     ...<string, mixed>
  * }
  * @phpstan-type NatalChartRequest array{
  *     name?: string|null,
@@ -3410,10 +5969,49 @@ namespace FreeAstroApi\Sdk;
  *     facts_by_category?: array<string, array<string, mixed>>|null,
  *     signatures_by_category?: array<string, array<string, mixed>>|null,
  * }
+ * @phpstan-type NatalPsychologicalReportStatus array{
+ *     status: string,
+ *     mode: string,
+ *     style: string,
+ *     output_format?: string|null,
+ *     include_chart_in_pdf?: bool|null,
+ *     job_id?: string|null,
+ *     fetch_url?: string|null,
+ *     pdf_url?: string|null,
+ *     credits_used?: int|null,
+ *     include_profile_branding_logo?: bool|null,
+ *     subject?: NatalCalculateSubject|null,
+ *     report_metadata?: PsychologicalReportMetadata|null,
+ *     report_content?: PsychologicalReportContent|null,
+ *     report_markdown?: string|null,
+ *     next_poll_after_seconds?: int|null,
+ *     error?: string|null,
+ *     details?: mixed,
+ *     ...<string, mixed>
+ * }
  * @phpstan-type NatalReference array{
  *     natal_datetime_utc: string,
  *     natal_location: SolarReturnLocation,
  *     natal_sun_abs_pos: float|int,
+ * }
+ * @phpstan-type NatalStelliumCluster array{
+ *     count: int,
+ *     bodies: list<string>,
+ *     positions_deg: array<string, float|int>,
+ *     span_deg: float|int,
+ *     conjunction_orb_deg: float|int,
+ *     conjunction_links: list<NatalStelliumLink>,
+ *     sign_ids: list<string>,
+ *     houses: list<int>,
+ *     personal_planet_count: int,
+ *     co_present_points: list<string>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type NatalStelliumLink array{
+ *     p1: string,
+ *     p2: string,
+ *     separation_deg: float|int,
+ *     ...<string, mixed>
  * }
  * @phpstan-type NatalTimeLordDetails array{
  *     id: string,
@@ -4175,6 +6773,75 @@ namespace FreeAstroApi\Sdk;
  *     aspects?: list<TableAspectRow>,
  *     events?: list<TableEventRow>,
  * }
+ * @phpstan-type PsychologicalReportChapter array{
+ *     id: string,
+ *     title: string,
+ *     question: string,
+ *     sections: list<PsychologicalReportSection>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type PsychologicalReportChapterPlan array{
+ *     id?: string|null,
+ *     title?: string|null,
+ *     question?: string|null,
+ *     target_words?: int|null,
+ *     subsections: list<PsychologicalReportSubsectionPlan>,
+ *     evidence: list<PsychologicalReportEvidence>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type PsychologicalReportContent array{
+ *     title: string,
+ *     summary: string,
+ *     word_count: int,
+ *     chapters: list<PsychologicalReportChapter>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type PsychologicalReportEvidence array{
+ *     id?: string|null,
+ *     type?: string|null,
+ *     ref?: string|null,
+ *     note?: string|null,
+ *     weight?: float|int|null,
+ *     source_field?: string|null,
+ *     topics?: list<string>|null,
+ *     bodies?: list<string>|null,
+ *     houses?: list<int>|null,
+ *     signs?: list<string>|null,
+ *     confidence?: float|int|string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type PsychologicalReportJobResponse array{
+ *     job_id: string,
+ *     status: string,
+ *     credits_used?: int|null,
+ *     pdf_url?: string|null,
+ *     include_profile_branding_logo?: bool|null,
+ *     subject?: array<string, mixed>|null,
+ *     natal_chart?: array<string, mixed>|null,
+ *     next_poll_after_seconds?: int|null,
+ *     report_metadata?: PsychologicalReportMetadata|null,
+ *     report_content?: PsychologicalReportContent|null,
+ *     report_markdown?: string|null,
+ *     error?: string|array<string, mixed>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type PsychologicalReportMetadata array{
+ *     report_id?: string|null,
+ *     title?: string|null,
+ *     generated_at?: string|null,
+ *     provider?: string|null,
+ *     model?: string|null,
+ *     summary?: string|null,
+ *     language: string,
+ *     word_count?: int|null,
+ *     structure_plan?: list<PsychologicalReportChapterPlan>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type PsychologicalReportSection array{
+ *     title: string,
+ *     paragraphs: list<string>,
+ *     ...<string, mixed>
+ * }
  * @phpstan-type PsychologicalReportSettings array{
  *     enabled?: bool,
  *     mode?: 'async'|'sync',
@@ -4198,6 +6865,11 @@ namespace FreeAstroApi\Sdk;
  *     include_profile_branding_logo?: bool,
  *     callback_url?: string|null,
  *     callback_signing_secret?: string|null,
+ * }
+ * @phpstan-type PsychologicalReportSubsectionPlan array{
+ *     heading?: string|null,
+ *     purpose?: string|null,
+ *     ...<string, mixed>
  * }
  * @phpstan-type PurchaseCarElectionBuyerResonance array{
  *     buyer: 'buyer',
@@ -4511,6 +7183,14 @@ namespace FreeAstroApi\Sdk;
  *     nakshatra_lord: string,
  *     house_from_moon: int,
  * }
+ * @phpstan-type ReportCreditsResponse array{
+ *     user_id: string,
+ *     key_id?: string|null,
+ *     report_credits_remaining: int,
+ *     auto_recharge_enabled: bool,
+ *     auto_recharge_threshold: int,
+ *     ...<string, mixed>
+ * }
  * @phpstan-type ResolvedAnkJyotishMethod array{
  *     system: 'ank_jyotish',
  *     profile: 'ank-jyotish-civil-cheiro-navagraha-reduce-all-v1',
@@ -4543,6 +7223,15 @@ namespace FreeAstroApi\Sdk;
  *     profile: 'pythagorean-component-preserve-core-v1'|'pythagorean-raw-date-preserve-core-v1',
  *     master_policy: 'preserve_core_11_22_33',
  *     compound_policy: 'root_only'|'compound_and_root'|'full_trace',
+ * }
+ * @phpstan-type ResolvedTime array{
+ *     input_timezone: string,
+ *     resolved_timezone: string,
+ *     utc_offset: string,
+ *     utc_instant: string,
+ *     resolution_status: string,
+ *     tzdb_version: string,
+ *     ...<string, mixed>
  * }
  * @phpstan-type ResponseMeta array{
  *     engine?: MetaEngine,
@@ -4697,12 +7386,39 @@ namespace FreeAstroApi\Sdk;
  * @phpstan-type SignResponse array{
  *     point: string,
  *     sign: string,
- *     sign_id: string,
+ *     sign_id: 'aries'|'taurus'|'gemini'|'cancer'|'leo'|'virgo'|'libra'|'scorpio'|'sagittarius'|'capricorn'|'aquarius'|'pisces',
  *     degree: float|int,
  *     abs_pos: float|int,
  *     house: int,
  *     interpretation?: array<string, mixed>|null,
  *     resolved_time?: array<string, mixed>|null,
+ * }
+ * @phpstan-type SimpleNatalHouse array{
+ *     house: int,
+ *     sign: string,
+ *     sign_id: string,
+ *     degree: float|int,
+ *     absolute_degree: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type SimpleNatalMeta array{
+ *     endpoint: string,
+ *     zodiac_type: string,
+ *     house_system: string,
+ *     planet_count: int,
+ *     house_count: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type SimpleNatalPlanet array{
+ *     id: string,
+ *     name: string,
+ *     sign: string,
+ *     sign_id: string,
+ *     degree: float|int,
+ *     absolute_degree: float|int,
+ *     house?: int|null,
+ *     retrograde: bool,
+ *     ...<string, mixed>
  * }
  * @phpstan-type SimpleNatalRequest array{
  *     name?: string|null,
@@ -4716,6 +7432,30 @@ namespace FreeAstroApi\Sdk;
  *     lat?: float|int|null,
  *     lng?: float|int|null,
  *     tz_str?: string|null,
+ * }
+ * @phpstan-type SimpleNatalResponse array{
+ *     subject: SimpleNatalSubject,
+ *     summary: SimpleNatalSummary,
+ *     planets: list<SimpleNatalPlanet>,
+ *     planets_by_name: array<string, SimpleNatalPlanet>,
+ *     houses: list<SimpleNatalHouse>,
+ *     houses_by_number: array<string, SimpleNatalHouse>,
+ *     angles: array<string, SimpleNatalHouse|null>,
+ *     meta: SimpleNatalMeta,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type SimpleNatalSubject array{
+ *     name: string,
+ *     datetime: string,
+ *     time_known: bool,
+ *     location: NatalCalculateSubjectLocation,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type SimpleNatalSummary array{
+ *     sun_sign: string,
+ *     moon_sign: string,
+ *     rising_sign?: string|null,
+ *     ...<string, mixed>
  * }
  * @phpstan-type SkyEvent array{
  *     id: string,
@@ -4831,6 +7571,59 @@ namespace FreeAstroApi\Sdk;
  *     unstable_factors: list<string>,
  *     suppressed_fields: list<string>,
  * }
+ * @phpstan-type SpaceChartEngine array{
+ *     name: string,
+ *     extension: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type SpaceChartHouses array{
+ *     cusps: list<SpaceChartHousesCusp>,
+ *     asc: SpaceChartPoint,
+ *     mc: SpaceChartPoint,
+ *     obliquity: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type SpaceChartHousesCusp array{
+ *     house: int,
+ *     lon: float|int,
+ *     sign: string,
+ *     sign_degree: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type SpaceChartInstant array{
+ *     jd_ut: float|int,
+ *     jd_tt: float|int,
+ *     utc: string,
+ *     timezone?: string|null,
+ *     time_basis: string,
+ *     light_time_seconds?: float|int|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type SpaceChartMarsTime array{
+ *     sol: int,
+ *     mars_sol_date: float|int,
+ *     local_mean_solar_time: float|int,
+ *     local_time: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type SpaceChartPlanet array{
+ *     id: string,
+ *     lon: float|int,
+ *     sign: string,
+ *     sign_degree: float|int,
+ *     lat: float|int,
+ *     distance_au: float|int,
+ *     speed: float|int,
+ *     retrograde: bool,
+ *     house: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type SpaceChartPoint array{
+ *     lon: float|int,
+ *     sign: string,
+ *     sign_degree: float|int,
+ *     ...<string, mixed>
+ * }
  * @phpstan-type SpaceChartRequest array{
  *     year?: int|null,
  *     month?: int|null,
@@ -4852,6 +7645,28 @@ namespace FreeAstroApi\Sdk;
  *     lng?: float|int|null,
  *     zodiac?: 'earth'|'native',
  *     house_system?: 'placidus'|'whole_sign'|'equal'|'koch'|'porphyry'|'regiomontanus'|'campanus',
+ * }
+ * @phpstan-type SpaceChartResponse array{
+ *     site: SpaceChartSite,
+ *     instant: SpaceChartInstant,
+ *     zodiac: string,
+ *     house_system: string,
+ *     house_note?: string|null,
+ *     planets: list<SpaceChartPlanet>,
+ *     houses: SpaceChartHouses,
+ *     engine: SpaceChartEngine,
+ *     mars_time?: SpaceChartMarsTime|null,
+ *     earth_comparison?: array<string, SpaceChartPoint|null>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type SpaceChartSite array{
+ *     key: string,
+ *     name: string,
+ *     description?: string|null,
+ *     world: string,
+ *     lon: float|int,
+ *     lat: float|int,
+ *     ...<string, mixed>
  * }
  * @phpstan-type SpaceChartSvgRequest array{
  *     year?: int|null,
@@ -5561,6 +8376,92 @@ namespace FreeAstroApi\Sdk;
  *     transit_house_at_exact?: int|null,
  *     transit_house_in_month?: int|null,
  * }
+ * @phpstan-type TransitsCalculateAspect array{
+ *     p1: string,
+ *     p2: string,
+ *     between: TransitsCalculateAspectBetween,
+ *     type: string,
+ *     orb: float|int,
+ *     deg: float|int,
+ *     is_major: bool,
+ *     is_applying: bool,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type TransitsCalculateAspectBetween array{
+ *     natal: string,
+ *     transit: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type TransitsCalculateAspectsSummary array{
+ *     total: int,
+ *     major: int,
+ *     minor: int,
+ *     by_type: TransitsCalculateAspectsSummaryByType,
+ *     exact: int,
+ *     applying: int,
+ *     separating: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type TransitsCalculateAspectsSummaryByType array{
+ *     opposition: int,
+ *     square: int,
+ *     conjunction: int,
+ *     sextile: int,
+ *     trine: int,
+ *     semi_sextile?: int|null,
+ *     semi_square?: int|null,
+ *     quintile?: int|null,
+ *     sesquiquadrate?: int|null,
+ *     quincunx?: int|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type TransitsCalculateNatal array{
+ *     julian_day: float|int,
+ *     house_system: string,
+ *     zodiac_type: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type TransitsCalculateNatalPlanet array{
+ *     id: string,
+ *     name: string,
+ *     sign: string,
+ *     sign_id: string,
+ *     pos: float|int,
+ *     abs_pos: float|int,
+ *     retrograde: bool,
+ *     house?: int|null,
+ *     declination_deg?: float|int|null,
+ *     variant?: string|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type TransitsCalculateResolvedTime array{
+ *     transit: ResolvedTime,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type TransitsCalculateResponse array{
+ *     mode: string,
+ *     transit_date: string,
+ *     transit_planets: list<TransitsCalculateTransitPlanet>,
+ *     natal_planets: list<TransitsCalculateNatalPlanet>,
+ *     natal: TransitsCalculateNatal,
+ *     aspects: list<TransitsCalculateAspect>,
+ *     aspects_summary: TransitsCalculateAspectsSummary,
+ *     interpretation: AtomicInterpretation,
+ *     resolved_time?: TransitsCalculateResolvedTime|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type TransitsCalculateTransitPlanet array{
+ *     id: string,
+ *     name: string,
+ *     sign: string,
+ *     pos: float|int,
+ *     abs_pos: float|int,
+ *     house: int,
+ *     retrograde: bool,
+ *     speed: float|int,
+ *     variant?: string|null,
+ *     ...<string, mixed>
+ * }
  * @phpstan-type TransliterationInput array{
  *     profile?: string|null,
  *     birth?: string|null,
@@ -5659,8 +8560,145 @@ namespace FreeAstroApi\Sdk;
  *     endpoint: 'chart'|'calculate'|'dasha'|'yogas'|'strength'|'vargas'|'panchang',
  *     payload: array<string, mixed>,
  * }
+ * @phpstan-type VedicBatchItemResult array{
+ *     endpoint: string,
+ *     success: bool,
+ *     status_code: int,
+ *     data?: array<string, mixed>|null,
+ *     error?: string|array<string, mixed>|list<mixed>|null,
+ *     ...<string, mixed>
+ * }
  * @phpstan-type VedicBatchRequest array{
  *     items: list<VedicBatchItem>,
+ * }
+ * @phpstan-type VedicBatchResponse array{
+ *     count: int,
+ *     items: list<VedicBatchItemResult>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicCalculateAshtakavarga array{
+ *     sarvashtakavarga: list<int>,
+ *     bhinnashtakavarga: VedicCalculateAshtakavargaBhinnashtakavarga,
+ *     total_points: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicCalculateAshtakavargaBhinnashtakavarga array{
+ *     Sun: list<int>,
+ *     Moon: list<int>,
+ *     Mars: list<int>,
+ *     Mercury: list<int>,
+ *     Jupiter: list<int>,
+ *     Venus: list<int>,
+ *     Saturn: list<int>,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicCalculatePanchang array{
+ *     tithi: VedicCalculatePanchangTithi,
+ *     nakshatra: VedicChartAscendantNakshatra,
+ *     yoga: VedicCalculatePanchangYoga,
+ *     karana: VedicCalculatePanchangYoga,
+ *     weekday: string,
+ *     rahu_kalam: VedicCalculatePanchangRahuKalam,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicCalculatePanchangRahuKalam array{
+ *     start: string,
+ *     end: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicCalculatePanchangTithi array{
+ *     number: int,
+ *     name: string,
+ *     paksha: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicCalculatePanchangYoga array{
+ *     number: int,
+ *     name: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicCalculateResponse array{
+ *     ayanamsha: string,
+ *     timezone_used: string,
+ *     house_system: string,
+ *     node_type: string,
+ *     ascendant: VedicChartAscendant,
+ *     planets: list<VedicChartPlanet>,
+ *     houses: list<VedicChartHouse>,
+ *     vimshottari_dasha: list<VedicDashaPeriod>,
+ *     sade_sati: VedicCalculateSadeSati,
+ *     yogas?: list<VedicCalculateYoga>|null,
+ *     panchang?: VedicCalculatePanchang|null,
+ *     shadbala?: array<string, VedicCalculateShadbalaEntry>|null,
+ *     ashtakavarga?: VedicCalculateAshtakavarga|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicCalculateSadeSati array{
+ *     active: bool,
+ *     phase?: string|null,
+ *     description: string,
+ *     reference_date: string,
+ *     timezone: string,
+ *     moon_sign: string,
+ *     moon_sign_id: int,
+ *     saturn_sign: string,
+ *     saturn_sign_id: int,
+ *     saturn_degree_in_sign: float|int,
+ *     saturn_absolute_degree: float|int,
+ *     saturn_is_retrograde: bool,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicCalculateShadbalaEntry array{
+ *     sthana_bala: float|int,
+ *     dig_bala: float|int,
+ *     kala_bala: float|int,
+ *     cheshta_bala: float|int,
+ *     naisargika_bala: float|int,
+ *     drik_bala: float|int,
+ *     total: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicCalculateYoga array{
+ *     name: string,
+ *     type: string,
+ *     present: bool,
+ *     description: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicChartAscendant array{
+ *     degree: float|int,
+ *     sign: string,
+ *     nakshatra: VedicChartAscendantNakshatra,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicChartAscendantNakshatra array{
+ *     id: int,
+ *     name: string,
+ *     pada: int,
+ *     lord: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicChartHouse array{
+ *     house: int,
+ *     sign: string,
+ *     sign_id: int,
+ *     degree_cusp: float|int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicChartPlanet array{
+ *     name: string,
+ *     absolute_degree: float|int,
+ *     sign: string,
+ *     sign_id: int,
+ *     degree_in_sign: float|int,
+ *     house: int,
+ *     is_retrograde: bool,
+ *     nakshatra: string,
+ *     nakshatra_id: int,
+ *     pada: int,
+ *     nakshatra_lord: string,
+ *     vargas: array<string, VedicPlanetVargaSign>,
+ *     ...<string, mixed>
  * }
  * @phpstan-type VedicChartRequest array{
  *     year: int,
@@ -5681,6 +8719,14 @@ namespace FreeAstroApi\Sdk;
  *     include_shadbala?: bool,
  *     include_ashtakavarga?: bool,
  *     dasha_levels?: int,
+ * }
+ * @phpstan-type VedicChartResponse array{
+ *     ayanamsha: string,
+ *     timezone_used: string,
+ *     ascendant: VedicChartAscendant,
+ *     planets: list<VedicChartPlanet>,
+ *     houses: list<VedicChartHouse>,
+ *     ...<string, mixed>
  * }
  * @phpstan-type VedicChatHistoryItem array{
  *     role: 'user'|'assistant',
@@ -5733,6 +8779,19 @@ namespace FreeAstroApi\Sdk;
  *     quota?: VedicChatQuota|null,
  *     tool_trace?: array<string, mixed>|null,
  * }
+ * @phpstan-type VedicCompatibilityResponse array{
+ *     scores: array<string, VedicCompatibilityScoresEntry>,
+ *     total_score: float|int,
+ *     max_score: float|int,
+ *     percentage: float|int,
+ *     recommendation: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicCompatibilityScoresEntry array{
+ *     score: float|int,
+ *     max: int,
+ *     ...<string, mixed>
+ * }
  * @phpstan-type VedicDashaInsightFact array{
  *     id: string,
  *     category: string,
@@ -5775,6 +8834,20 @@ namespace FreeAstroApi\Sdk;
  *     summary: array<string, array<string, int>>,
  *     importance: list<VedicDashaInsightImportanceItem>,
  *     facts: list<VedicDashaInsightFact>,
+ * }
+ * @phpstan-type VedicDashaPeriod array{
+ *     level: string,
+ *     lord: string,
+ *     start: string,
+ *     end: string,
+ *     duration_years: float|int,
+ *     sub_periods?: list<array<array-key, mixed>>|null,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicDashaResponse array{
+ *     moon_nakshatra: string,
+ *     vimshottari_dasha: list<VedicDashaPeriod>,
+ *     ...<string, mixed>
  * }
  * @phpstan-type VedicGocharTimelineInput array{
  *     transit_planets: list<string>,
@@ -5918,6 +8991,21 @@ namespace FreeAstroApi\Sdk;
  *     search_text: string,
  *     source_fact_ids: list<string>,
  * }
+ * @phpstan-type VedicMatchP1Details array{
+ *     moon_sign: string,
+ *     moon_nakshatra: string,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicMatchResponse array{
+ *     scores: array<string, VedicCompatibilityScoresEntry>,
+ *     total_score: float|int,
+ *     max_score: float|int,
+ *     percentage: float|int,
+ *     recommendation: string,
+ *     p1_details: VedicMatchP1Details,
+ *     p2_details: VedicMatchP1Details,
+ *     ...<string, mixed>
+ * }
  * @phpstan-type VedicMuhuratPersonalizedSearchRequest array{
  *     purpose?: string,
  *     start_date: string,
@@ -6002,6 +9090,20 @@ namespace FreeAstroApi\Sdk;
  * }
  * @phpstan-type VedicMundanChildContext array{
  *     is_first_child?: bool|null,
+ * }
+ * @phpstan-type VedicPanchangResponse array{
+ *     tithi: VedicCalculatePanchangTithi,
+ *     nakshatra: VedicChartAscendantNakshatra,
+ *     yoga: VedicCalculatePanchangYoga,
+ *     karana: VedicCalculatePanchangYoga,
+ *     weekday: string,
+ *     rahu_kalam: VedicCalculatePanchangRahuKalam,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicPlanetVargaSign array{
+ *     sign: string,
+ *     sign_id: int,
+ *     ...<string, mixed>
  * }
  * @phpstan-type VedicQAMetadata array{
  *     endpoint_version: string,
@@ -6088,6 +9190,11 @@ namespace FreeAstroApi\Sdk;
  *     supported_questions: list<string>,
  *     metadata: VedicQAMetadata,
  * }
+ * @phpstan-type VedicStrengthResponse array{
+ *     shadbala: array<string, VedicCalculateShadbalaEntry>,
+ *     ashtakavarga: VedicCalculateAshtakavarga,
+ *     ...<string, mixed>
+ * }
  * @phpstan-type VedicTransitInsightFact array{
  *     id: string,
  *     category: string,
@@ -6149,6 +9256,16 @@ namespace FreeAstroApi\Sdk;
  *     importance: list<VedicTransitInsightImportanceItem>,
  *     facts: list<VedicTransitInsightFact>,
  * }
+ * @phpstan-type VedicVargaPlacement array{
+ *     planet: string,
+ *     sign: string,
+ *     sign_id: int,
+ *     ...<string, mixed>
+ * }
+ * @phpstan-type VedicVargasResponse array{
+ *     vargas: array<string, list<VedicVargaPlacement>>,
+ *     ...<string, mixed>
+ * }
  * @phpstan-type VedicVisualChartRequest array{
  *     year: int,
  *     month: int,
@@ -6178,6 +9295,11 @@ namespace FreeAstroApi\Sdk;
  *     display_settings?: array<string, mixed>|null,
  *     chart_config?: array<string, mixed>|null,
  *     custom_css?: string|null,
+ * }
+ * @phpstan-type VedicYogasResponse array{
+ *     yogas: list<VedicCalculateYoga>,
+ *     sade_sati: VedicCalculateSadeSati,
+ *     ...<string, mixed>
  * }
  * @phpstan-type WeddingElectionFactor array{
  *     code: string,
@@ -6378,7 +9500,7 @@ namespace FreeAstroApi\Sdk;
  * }
  * @phpstan-type ZodiacData array{
  *     sign: string,
- *     sign_id: string,
+ *     sign_id: 'aries'|'taurus'|'gemini'|'cancer'|'leo'|'virgo'|'libra'|'scorpio'|'sagittarius'|'capricorn'|'aquarius'|'pisces',
  *     degree: float|int,
  *     zodiac_type?: string,
  * }

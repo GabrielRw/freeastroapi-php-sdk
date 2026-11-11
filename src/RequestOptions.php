@@ -17,9 +17,11 @@ final class RequestOptions
 {
     /**
      * @param array<string, string> $headers extra headers; they cannot replace `x-api-key`
-     * @param string|null $idempotencyKey sent as `Idempotency-Key`; also makes a POST eligible for retries
-     * @param bool|null $retry true retries this request even if it is a POST without an idempotency key,
-     *                         false disables retries, null keeps the default (GET/HEAD/OPTIONS or idempotency key)
+     * @param string|null $idempotencyKey sent as `Idempotency-Key`; also lets a side-effecting operation
+     *                                    ({@see RetryPolicy::SIDE_EFFECTING_OPERATIONS}) retry transient errors
+     * @param bool|null $retry true also retries transient errors (408, 5xx, network) of side-effecting operations
+     *                         without an idempotency key, false disables every retry (429 included),
+     *                         null keeps the default {@see RetryPolicy}
      * @param int|null $maxRetries overrides the client's `maxRetries` for this request
      */
     public function __construct(

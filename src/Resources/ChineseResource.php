@@ -16,13 +16,21 @@ use FreeAstroApi\Sdk\Schemas;
 /**
  * Operations reached through `$client->chinese`.
  *
+ * @phpstan-import-type BaziChartResponse from Schemas
+ * @phpstan-import-type BaziDictionaryResponse from Schemas
  * @phpstan-import-type BaziFlowRequest from Schemas
+ * @phpstan-import-type BaziFlowResponse from Schemas
  * @phpstan-import-type BaziHealthRequest from Schemas
+ * @phpstan-import-type BaziHealthResponse from Schemas
  * @phpstan-import-type BaziLifespanRequest from Schemas
+ * @phpstan-import-type BaziLifespanResponse from Schemas
  * @phpstan-import-type BaziRequest from Schemas
  * @phpstan-import-type BaziSynastryRequest from Schemas
+ * @phpstan-import-type BaziSynastryResponse from Schemas
  * @phpstan-import-type BaziTimeCorrectionRequest from Schemas
+ * @phpstan-import-type BaziTimeCorrectionResponse from Schemas
  * @phpstan-import-type ChineseCalendarResponse from Schemas
+ * @phpstan-import-type ChineseTodayResponse from Schemas
  */
 final class ChineseResource
 {
@@ -44,13 +52,24 @@ final class ChineseResource
      * @param BaziRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return BaziChartResponse
      *
      * @throws FreeAstroException
      */
-    public function bazi(array $body, ?RequestOptions $options = null): mixed
+    public function bazi(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/chinese/bazi', [], [], $body, $options);
+        /** @var BaziChartResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/chinese/bazi',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_chinese_bazi',
+        );
+
+        return $result;
     }
 
     /**
@@ -66,13 +85,24 @@ final class ChineseResource
      * } $query
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return BaziDictionaryResponse
      *
      * @throws FreeAstroException
      */
-    public function baziDictionary(array $query = [], ?RequestOptions $options = null): mixed
+    public function baziDictionary(array $query = [], ?RequestOptions $options = null): array
     {
-        return $this->transport->json('GET', '/api/v1/chinese/bazi/dictionary', [], $query, null, $options);
+        /** @var BaziDictionaryResponse $result */
+        $result = $this->transport->json(
+            'GET',
+            '/api/v1/chinese/bazi/dictionary',
+            [],
+            $query,
+            null,
+            $options,
+            operationId: 'v1_chinese_bazi_dictionary',
+        );
+
+        return $result;
     }
 
     /**
@@ -86,13 +116,24 @@ final class ChineseResource
      * @param BaziFlowRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return BaziFlowResponse
      *
      * @throws FreeAstroException
      */
-    public function baziFlow(array $body, ?RequestOptions $options = null): mixed
+    public function baziFlow(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/chinese/bazi/flow', [], [], $body, $options);
+        /** @var BaziFlowResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/chinese/bazi/flow',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_chinese_bazi_flow',
+        );
+
+        return $result;
     }
 
     /**
@@ -105,13 +146,24 @@ final class ChineseResource
      * @param BaziHealthRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return BaziHealthResponse
      *
      * @throws FreeAstroException
      */
-    public function baziHealth(array $body, ?RequestOptions $options = null): mixed
+    public function baziHealth(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/chinese/bazi/health', [], [], $body, $options);
+        /** @var BaziHealthResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/chinese/bazi/health',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_chinese_bazi_health',
+        );
+
+        return $result;
     }
 
     /**
@@ -125,13 +177,24 @@ final class ChineseResource
      * @param BaziLifespanRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return BaziLifespanResponse
      *
      * @throws FreeAstroException
      */
-    public function baziLifespan(array $body, ?RequestOptions $options = null): mixed
+    public function baziLifespan(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/chinese/bazi/lifespan', [], [], $body, $options);
+        /** @var BaziLifespanResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/chinese/bazi/lifespan',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_chinese_bazi_lifespan',
+        );
+
+        return $result;
     }
 
     /**
@@ -144,13 +207,24 @@ final class ChineseResource
      * @param BaziSynastryRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return BaziSynastryResponse
      *
      * @throws FreeAstroException
      */
-    public function baziSynastry(array $body, ?RequestOptions $options = null): mixed
+    public function baziSynastry(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/chinese/bazi/synastry', [], [], $body, $options);
+        /** @var BaziSynastryResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/chinese/bazi/synastry',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_chinese_bazi_synastry',
+        );
+
+        return $result;
     }
 
     /**
@@ -164,13 +238,24 @@ final class ChineseResource
      * @param BaziTimeCorrectionRequest $body
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return BaziTimeCorrectionResponse
      *
      * @throws FreeAstroException
      */
-    public function baziTimeCorrection(array $body, ?RequestOptions $options = null): mixed
+    public function baziTimeCorrection(array $body, ?RequestOptions $options = null): array
     {
-        return $this->transport->json('POST', '/api/v1/chinese/bazi/time-correction', [], [], $body, $options);
+        /** @var BaziTimeCorrectionResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v1/chinese/bazi/time-correction',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v1_chinese_bazi_time_correction',
+        );
+
+        return $result;
     }
 
     /**
@@ -202,6 +287,7 @@ final class ChineseResource
             $query,
             null,
             $options,
+            operationId: 'v1_chinese_calendar_date',
         );
 
         return $result;
@@ -221,12 +307,23 @@ final class ChineseResource
      * } $query
      * @param RequestOptions|null $options
      *
-     * @return mixed
+     * @return ChineseTodayResponse
      *
      * @throws FreeAstroException
      */
-    public function today(array $query = [], ?RequestOptions $options = null): mixed
+    public function today(array $query = [], ?RequestOptions $options = null): array
     {
-        return $this->transport->json('GET', '/api/v1/chinese/today', [], $query, null, $options);
+        /** @var ChineseTodayResponse $result */
+        $result = $this->transport->json(
+            'GET',
+            '/api/v1/chinese/today',
+            [],
+            $query,
+            null,
+            $options,
+            operationId: 'v1_chinese_today',
+        );
+
+        return $result;
     }
 }

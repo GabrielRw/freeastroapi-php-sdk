@@ -19,6 +19,7 @@ use FreeAstroApi\Sdk\Exception\UnexpectedResponseException;
 use FreeAstroApi\Sdk\Exception\ValidationException;
 use FreeAstroApi\Sdk\FreeAstro;
 use FreeAstroApi\Sdk\RequestOptions;
+use FreeAstroApi\Sdk\RetryPolicy;
 use JsonException;
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Client\ClientInterface;
@@ -28,24 +29,29 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamFactoryInterface;
 
 /**
- * Builds requests, sends them through the PSR-18 client with retries, and maps error responses.
+ * Builds requests, sends them through the PSR-18 client with retries ({@see RetryPolicy}), and maps
+ * error responses.
  *
  * @internal used by the generated resources; call FreeAstro::request() instead
  */
 final class Transport
 {
-    /** Statuses retried for replay-safe requests. */
-    public const RETRY_STATUSES = [408, 429, 500, 502, 503, 504];
-    private const IDEMPOTENT_METHODS = ['GET', 'HEAD', 'OPTIONS'];
     private const JSON_FLAGS = JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
         | JSON_PRESERVE_ZERO_FRACTION;
 
     /** @var Closure(float): void */
     private readonly Closure $sleep;
 
+    /** @var Closure(): float */
+    private readonly Closure $random;
+
     /**
      * @param array<string, string> $headers default headers for every request
+     * @param float $retryBaseDelay first backoff ceiling, in seconds; doubles on every retry
+     * @param float $maxRetryDelay backoff ceiling, in seconds
+     * @param float $maxRetryAfter longest `Retry-After` the transport waits for; longer ones throw
      * @param (Closure(float): void)|null $sleep waits between retries, in seconds (tests replace it)
+     * @param (Closure(): float)|null $random returns a float in [0, 1] for the backoff jitter (tests replace it)
      */
     public function __construct(
         private readonly string $apiKey,
@@ -53,17 +59,20 @@ final class Transport
         private readonly ClientInterface $httpClient,
         private readonly RequestFactoryInterface $requestFactory,
         private readonly StreamFactoryInterface $streamFactory,
-        private readonly int $maxRetries = 2,
+        private readonly int $maxRetries = RetryPolicy::DEFAULT_MAX_RETRIES,
         private readonly array $headers = [],
-        private readonly float $retryBaseDelay = 0.5,
-        private readonly float $maxRetryDelay = 10.0,
+        private readonly float $retryBaseDelay = RetryPolicy::INITIAL_DELAY,
+        private readonly float $maxRetryDelay = RetryPolicy::MAX_DELAY,
+        private readonly float $maxRetryAfter = RetryPolicy::MAX_RETRY_AFTER,
         ?Closure $sleep = null,
+        ?Closure $random = null,
     ) {
         $this->sleep = $sleep ?? static function (float $seconds): void {
             if ($seconds > 0) {
                 usleep((int) round($seconds * 1_000_000));
             }
         };
+        $this->random = $random ?? static fn (): float => mt_rand() / mt_getrandmax();
     }
 
     /**
@@ -80,8 +89,18 @@ final class Transport
         mixed $body = null,
         ?RequestOptions $options = null,
         string $accept = 'application/json',
+        ?string $operationId = null,
     ): mixed {
-        [$response, $request] = $this->exchange($method, $path, $pathParams, $query, $body, $options, $accept);
+        [$response, $request] = $this->exchange(
+            $method,
+            $path,
+            $pathParams,
+            $query,
+            $body,
+            $options,
+            $accept,
+            $operationId,
+        );
 
         return self::decodeSuccess($response, $request);
     }
@@ -100,8 +119,11 @@ final class Transport
         mixed $body = null,
         ?RequestOptions $options = null,
         string $accept = '*/*',
+        ?string $operationId = null,
     ): string {
-        return (string) $this->exchange($method, $path, $pathParams, $query, $body, $options, $accept)[0]->getBody();
+        $exchange = $this->exchange($method, $path, $pathParams, $query, $body, $options, $accept, $operationId);
+
+        return (string) $exchange[0]->getBody();
     }
 
     /**
@@ -118,8 +140,18 @@ final class Transport
         mixed $body = null,
         ?RequestOptions $options = null,
         string $accept = 'application/json',
+        ?string $operationId = null,
     ): mixed {
-        [$response, $request] = $this->exchange($method, $path, $pathParams, $query, $body, $options, $accept);
+        [$response, $request] = $this->exchange(
+            $method,
+            $path,
+            $pathParams,
+            $query,
+            $body,
+            $options,
+            $accept,
+            $operationId,
+        );
         if (self::isJson($response->getHeaderLine('Content-Type'))) {
             return self::decodeSuccess($response, $request);
         }
@@ -142,8 +174,9 @@ final class Transport
         mixed $body = null,
         ?RequestOptions $options = null,
         string $accept = 'application/json',
+        ?string $operationId = null,
     ): ResponseInterface {
-        return $this->exchange($method, $path, $pathParams, $query, $body, $options, $accept)[0];
+        return $this->exchange($method, $path, $pathParams, $query, $body, $options, $accept, $operationId)[0];
     }
 
     /**
@@ -159,12 +192,16 @@ final class Transport
         mixed $body,
         ?RequestOptions $options,
         string $accept,
+        ?string $operationId,
     ): array {
         $method = strtoupper($method);
         $options ??= new RequestOptions();
         $url = $this->baseUrl . self::expandPath($path, $pathParams) . self::queryString($query);
         $payload = $body === null ? null : self::encodeBody($body);
-        $retries = $this->retriesFor($method, $options);
+        $maxRetries = $options->retry === false ? 0 : ($options->maxRetries ?? $this->maxRetries);
+        $transientRetryable = $options->retry === true
+            || self::hasIdempotencyKey($options)
+            || !RetryPolicy::isSideEffecting($operationId, $method, $path);
         $attempt = 0;
 
         while (true) {
@@ -172,7 +209,7 @@ final class Transport
             try {
                 $response = $this->httpClient->sendRequest($request);
             } catch (ClientExceptionInterface $e) {
-                if ($attempt < $retries) {
+                if ($transientRetryable && $attempt < $maxRetries) {
                     ($this->sleep)($this->backoff($attempt));
                     $attempt++;
                     continue;
@@ -185,13 +222,13 @@ final class Transport
             if ($status >= 200 && $status < 300) {
                 return [$response, $request];
             }
-            if ($attempt < $retries && in_array($status, self::RETRY_STATUSES, true)) {
-                $header = $response->getHeaderLine('Retry-After');
-                $retryAfter = $header === '' ? null : self::parseRetryAfter($header);
-                $delay = $retryAfter ?? $this->backoff($attempt);
+            $retryable = $status === RetryPolicy::RATE_LIMIT_STATUS
+                || ($transientRetryable && in_array($status, RetryPolicy::TRANSIENT_STATUSES, true));
+            if ($retryable && $attempt < $maxRetries) {
+                $retryAfter = self::retryAfter($response);
                 // Never retry sooner than the server asked; give up instead if that is too long.
-                if ($delay <= $this->maxRetryDelay) {
-                    ($this->sleep)($delay);
+                if ($retryAfter === null || $retryAfter <= $this->maxRetryAfter) {
+                    ($this->sleep)($retryAfter ?? $this->backoff($attempt));
                     $attempt++;
                     continue;
                 }
@@ -201,20 +238,26 @@ final class Transport
         }
     }
 
-    private function retriesFor(string $method, RequestOptions $options): int
+    private static function hasIdempotencyKey(RequestOptions $options): bool
     {
-        $max = $options->maxRetries ?? $this->maxRetries;
-        if ($options->retry === false) {
-            return 0;
+        if ($options->idempotencyKey !== null) {
+            return true;
         }
-        $replaySafe = in_array($method, self::IDEMPOTENT_METHODS, true) || $options->idempotencyKey !== null;
+        foreach ($options->headers as $name => $value) {
+            if (strcasecmp($name, 'Idempotency-Key') === 0 && $value !== '') {
+                return true;
+            }
+        }
 
-        return $options->retry === true || $replaySafe ? $max : 0;
+        return false;
     }
 
+    /** Exponential backoff with full jitter: a random delay between 0 and the attempt's ceiling. */
     private function backoff(int $attempt): float
     {
-        return min($this->retryBaseDelay * (2 ** $attempt), $this->maxRetryDelay);
+        $ceiling = min($this->retryBaseDelay * (RetryPolicy::BACKOFF_FACTOR ** $attempt), $this->maxRetryDelay);
+
+        return $ceiling * min(1.0, max(0.0, ($this->random)()));
     }
 
     private function buildRequest(
@@ -328,6 +371,37 @@ final class Transport
         return $base === 'application/json' || str_ends_with($base, '+json');
     }
 
+    /**
+     * Seconds the server asked to wait: the `Retry-After` header, else `retry_after_ms` in the JSON
+     * error body (top level or inside `detail`); null when neither is present.
+     */
+    public static function retryAfter(ResponseInterface $response): ?float
+    {
+        $header = $response->getHeaderLine('Retry-After');
+        if ($header !== '') {
+            $seconds = self::parseRetryAfter($header);
+            if ($seconds !== null) {
+                return $seconds;
+            }
+        }
+        $contents = (string) $response->getBody();
+        if ($contents === '') {
+            return null;
+        }
+        try {
+            $details = json_decode($contents, true, 512, JSON_THROW_ON_ERROR | JSON_BIGINT_AS_STRING);
+        } catch (JsonException) {
+            return null;
+        }
+        if (!is_array($details)) {
+            return null;
+        }
+        $detail = $details['detail'] ?? null;
+        $ms = $details['retry_after_ms'] ?? (is_array($detail) ? ($detail['retry_after_ms'] ?? null) : null);
+
+        return is_int($ms) || is_float($ms) ? max(0.0, $ms / 1000) : null;
+    }
+
     /** Seconds from a `Retry-After` value (delta-seconds or HTTP date), or null when unparseable. */
     public static function parseRetryAfter(string $value): ?float
     {
@@ -415,6 +489,9 @@ final class Transport
 
             return is_string($title) && $title !== '' && $title !== $detail ? "$title: $detail" : $detail;
         }
+        if (is_array($detail) && is_string($detail['message'] ?? null) && trim($detail['message']) !== '') {
+            return trim($detail['message']);
+        }
         if (is_array($detail) && $detail !== []) {
             $parts = [];
             foreach (array_slice($detail, 0, 3) as $item) {
@@ -447,9 +524,15 @@ final class Transport
         if (!is_array($details)) {
             return null;
         }
-        $code = $details['code'] ?? (is_array($details['error'] ?? null) ? ($details['error']['code'] ?? null) : null);
+        $detail = is_array($details['detail'] ?? null) ? $details['detail'] : [];
+        foreach ([$details['error'] ?? null, $detail['error'] ?? null, $details['code'] ?? null] as $code) {
+            if ((is_string($code) && $code !== '') || is_int($code)) {
+                return (string) $code;
+            }
+        }
+        $code = is_array($details['error'] ?? null) ? ($details['error']['code'] ?? null) : null;
 
-        return is_string($code) || is_int($code) ? (string) $code : null;
+        return (is_string($code) && $code !== '') || is_int($code) ? (string) $code : null;
     }
 
     private static function requestId(ResponseInterface $response, mixed $details): ?string

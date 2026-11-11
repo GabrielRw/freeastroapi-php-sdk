@@ -51,7 +51,15 @@ final class SkyEventsResource
     public function list(array $query, ?RequestOptions $options = null): array
     {
         /** @var SkyEventsResponse $result */
-        $result = $this->transport->json('GET', '/api/v1/sky-events', [], $query, null, $options);
+        $result = $this->transport->json(
+            'GET',
+            '/api/v1/sky-events',
+            [],
+            $query,
+            null,
+            $options,
+            operationId: 'v1_sky_events',
+        );
 
         return $result;
     }
