@@ -1863,6 +1863,7 @@ namespace FreeAstroApi\Sdk;
  *     house_system: string,
  *     node_type: string,
  *     timezone_used: string,
+ *     ephemeris?: EphemerisInfo,
  * }
  * @phpstan-type ChartPayload array{
  *     points: array<string, PointPayload>,
@@ -2559,6 +2560,7 @@ namespace FreeAstroApi\Sdk;
  *     elapsed_days: int,
  *     remaining_days: int,
  *     path: list<string>,
+ *     ...<string, mixed>
  * }
  * @phpstan-type DashaBalance array{
  *     lord: string,
@@ -2570,6 +2572,7 @@ namespace FreeAstroApi\Sdk;
  *     remaining_years: float|int,
  *     elapsed_fraction: float|int,
  *     remaining_fraction: float|int,
+ *     ...<string, mixed>
  * }
  * @phpstan-type DashaMetadata array{
  *     endpoint_version: string,
@@ -2578,10 +2581,12 @@ namespace FreeAstroApi\Sdk;
  *     house_system: string,
  *     node_type: string,
  *     timezone_used: string,
+ *     ephemeris?: EphemerisInfo,
  *     system: string,
  *     levels_requested: int,
  *     reference_date: string,
  *     dasha_mode: 'classical'|'astrosage',
+ *     ...<string, mixed>
  * }
  * @phpstan-type DashaRequestV1 array{
  *     year: int,
@@ -2616,6 +2621,7 @@ namespace FreeAstroApi\Sdk;
  *     reference_date?: string|null,
  *     levels?: int,
  *     dasha_mode?: 'classical'|'astrosage',
+ *     boundary_precision?: 'date'|'datetime',
  * }
  * @phpstan-type DashaV2Response array{
  *     moon_nakshatra: NakshatraInfo,
@@ -2836,6 +2842,12 @@ namespace FreeAstroApi\Sdk;
  *     entered_sign: bool,
  *     station: bool,
  *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisInfo array{
+ *     provider: string,
+ *     name: string,
+ *     version: string,
+ *     data?: string|null,
  * }
  * @phpstan-type EphemerisMeta array{
  *     start: string,
@@ -8093,6 +8105,7 @@ namespace FreeAstroApi\Sdk;
  *     include_houses: bool,
  *     timeline_pass_count: int,
  *     generated_fact_count: int,
+ *     ephemeris?: EphemerisInfo,
  * }
  * @phpstan-type TransitInsightsResponse array{
  *     meta: TransitInsightMeta,
@@ -8202,6 +8215,7 @@ namespace FreeAstroApi\Sdk;
  *     range_end: string,
  *     generated_at: string,
  *     resolved_time?: array<string, mixed>|null,
+ *     ephemeris?: EphemerisInfo,
  * }
  * @phpstan-type TransitSearchNextExact array{
  *     series_key: string,
@@ -8311,6 +8325,7 @@ namespace FreeAstroApi\Sdk;
  *     range_end: string,
  *     generated_at: string,
  *     resolved_time?: array<string, mixed>|null,
+ *     ephemeris?: EphemerisInfo,
  *     chart_id: string,
  *     generated_document_count: int,
  *     timeline_pass_count: int,
@@ -8330,6 +8345,7 @@ namespace FreeAstroApi\Sdk;
  *     range_end: string,
  *     generated_at: string,
  *     resolved_time?: array<string, mixed>|null,
+ *     ephemeris?: EphemerisInfo,
  * }
  * @phpstan-type TransitTimelineRequest array{
  *     natal: NatalChartRequest,
@@ -8456,7 +8472,7 @@ namespace FreeAstroApi\Sdk;
  *     sign: string,
  *     pos: float|int,
  *     abs_pos: float|int,
- *     house: int,
+ *     house?: int|null,
  *     retrograde: bool,
  *     speed: float|int,
  *     variant?: string|null,
@@ -8528,6 +8544,7 @@ namespace FreeAstroApi\Sdk;
  *     house_system: string,
  *     node_type: string,
  *     timezone_used: string,
+ *     ephemeris?: EphemerisInfo,
  *     requested_divisions: list<int>,
  *     supported_divisions: list<int>,
  *     calibrated_divisions: list<int>,
