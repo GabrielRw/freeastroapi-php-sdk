@@ -44,6 +44,7 @@ final class DailyResource
      *     date?: string|null,
      *     timezone?: string|null,
      *     tz_str?: string|null,
+     *     lang?: string|null,
      *     locale?: string|null,
      * } $query
      * @param RequestOptions|null $options
