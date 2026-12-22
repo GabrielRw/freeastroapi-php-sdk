@@ -873,6 +873,7 @@ namespace FreeAstroApi\Sdk;
  *     day: int,
  *     hour: int,
  *     minute: int,
+ *     second?: int,
  *     city?: string,
  *     lat?: float|int|null,
  *     lng?: float|int|null,
@@ -1863,6 +1864,7 @@ namespace FreeAstroApi\Sdk;
  *     house_system: string,
  *     node_type: string,
  *     timezone_used: string,
+ *     ephemeris?: EphemerisInfo,
  * }
  * @phpstan-type ChartPayload array{
  *     points: array<string, PointPayload>,
@@ -2559,6 +2561,7 @@ namespace FreeAstroApi\Sdk;
  *     elapsed_days: int,
  *     remaining_days: int,
  *     path: list<string>,
+ *     ...<string, mixed>
  * }
  * @phpstan-type DashaBalance array{
  *     lord: string,
@@ -2570,6 +2573,7 @@ namespace FreeAstroApi\Sdk;
  *     remaining_years: float|int,
  *     elapsed_fraction: float|int,
  *     remaining_fraction: float|int,
+ *     ...<string, mixed>
  * }
  * @phpstan-type DashaMetadata array{
  *     endpoint_version: string,
@@ -2578,10 +2582,12 @@ namespace FreeAstroApi\Sdk;
  *     house_system: string,
  *     node_type: string,
  *     timezone_used: string,
+ *     ephemeris?: EphemerisInfo,
  *     system: string,
  *     levels_requested: int,
  *     reference_date: string,
  *     dasha_mode: 'classical'|'astrosage',
+ *     ...<string, mixed>
  * }
  * @phpstan-type DashaRequestV1 array{
  *     year: int,
@@ -2589,6 +2595,7 @@ namespace FreeAstroApi\Sdk;
  *     day: int,
  *     hour: int,
  *     minute: int,
+ *     second?: int,
  *     city?: string,
  *     lat?: float|int|null,
  *     lng?: float|int|null,
@@ -2616,6 +2623,7 @@ namespace FreeAstroApi\Sdk;
  *     reference_date?: string|null,
  *     levels?: int,
  *     dasha_mode?: 'classical'|'astrosage',
+ *     boundary_precision?: 'date'|'datetime',
  * }
  * @phpstan-type DashaV2Response array{
  *     moon_nakshatra: NakshatraInfo,
@@ -2836,6 +2844,12 @@ namespace FreeAstroApi\Sdk;
  *     entered_sign: bool,
  *     station: bool,
  *     ...<string, mixed>
+ * }
+ * @phpstan-type EphemerisInfo array{
+ *     provider: string,
+ *     name: string,
+ *     version: string,
+ *     data?: string|null,
  * }
  * @phpstan-type EphemerisMeta array{
  *     start: string,
@@ -4560,6 +4574,94 @@ namespace FreeAstroApi\Sdk;
  *     duration_years: float|int,
  *     sub_periods?: list<array<array-key, mixed>>|null,
  * }
+ * @phpstan-type KPHoraryDivision array{
+ *     number: int,
+ *     start_degree: float|int,
+ *     end_degree: float|int,
+ *     span_degrees: float|int,
+ *     sign: string,
+ *     sign_id: int,
+ *     start_degree_in_sign: float|int,
+ *     start_dms: string,
+ *     sign_lord: string,
+ *     nakshatra: string,
+ *     nakshatra_id: int,
+ *     star_lord: string,
+ *     sub_lord: string,
+ *     split_at_sign_boundary: bool,
+ * }
+ * @phpstan-type KPHoraryInfo array{
+ *     number: int,
+ *     division: KPHoraryDivision,
+ *     ascendant_point: string,
+ *     ascendant_policy: string,
+ *     ascendant_degree: float|int,
+ *     cusp_method: string,
+ * }
+ * @phpstan-type KPHoraryMetadata array{
+ *     endpoint_version: string,
+ *     ruleset_version: string,
+ *     calculation_engine: string,
+ *     planet_position_policy: string,
+ *     ayanamsha: string,
+ *     house_system: string,
+ *     house_code: string,
+ *     node_type: string,
+ *     timezone_used: string,
+ *     julian_day_ut: float|int,
+ *     subdivision_basis: string,
+ *     subdivision_boundary_policy: string,
+ *     significator_policy: string,
+ *     node_policy: string,
+ *     horary_ascendant_policy: string,
+ *     horary_solver: KPHorarySolver,
+ * }
+ * @phpstan-type KPHoraryRequest array{
+ *     year: int,
+ *     month: int,
+ *     day: int,
+ *     hour: int,
+ *     minute: int,
+ *     second?: int,
+ *     city?: string,
+ *     lat?: float|int|null,
+ *     lng?: float|int|null,
+ *     tz_str?: string,
+ *     ayanamsha?: 'kp',
+ *     house_system?: 'placidus',
+ *     node_type?: string,
+ *     reference_date?: string|null,
+ *     horary_number: int,
+ *     dasha_levels?: int,
+ *     ascendant_point?: 'start'|'mid',
+ * }
+ * @phpstan-type KPHoraryResponse array{
+ *     system: KPSystem,
+ *     horary: KPHoraryInfo,
+ *     question: KPBirthContext,
+ *     ayanamsha: KPAyanamsha,
+ *     angles: KPAngles,
+ *     ascendant: KPAscendant,
+ *     planets: list<KPPlanet>,
+ *     cusps: list<KPCusp>,
+ *     cuspal_sub_lord_table: list<KPCuspalSubLordRow>,
+ *     planet_significators: list<KPPlanetSignificator>,
+ *     house_significators: list<KPHouseSignificator>,
+ *     ruling_planets: KPRulingPlanets,
+ *     dasha: KPDashaResponse,
+ *     metadata: KPHoraryMetadata,
+ * }
+ * @phpstan-type KPHorarySolver array{
+ *     true_obliquity_degrees: float|int,
+ *     true_ayanamsha_degrees: float|int,
+ *     tropical_ascendant_degrees: float|int,
+ *     ascendant_residual_arcseconds: float|int,
+ * }
+ * @phpstan-type KPHoraryTableResponse array{
+ *     count: int,
+ *     default_ascendant_point: string,
+ *     divisions: list<KPHoraryDivision>,
+ * }
  * @phpstan-type KPHouseSignificator array{
  *     house: int,
  *     levels: KPHouseSignificatorLevels,
@@ -4635,6 +4737,7 @@ namespace FreeAstroApi\Sdk;
  *     moment_basis: string,
  *     timezone_used: string,
  *     day_lord: string,
+ *     day_start?: string|null,
  *     ascendant: KPRulingPoint,
  *     moon: KPRulingPoint,
  *     components: list<KPRulingComponent>,
@@ -6200,6 +6303,7 @@ namespace FreeAstroApi\Sdk;
  *     day: int,
  *     hour?: int,
  *     minute?: int,
+ *     second?: int,
  *     city?: string,
  *     lat?: float|int|null,
  *     lng?: float|int|null,
@@ -8093,6 +8197,7 @@ namespace FreeAstroApi\Sdk;
  *     include_houses: bool,
  *     timeline_pass_count: int,
  *     generated_fact_count: int,
+ *     ephemeris?: EphemerisInfo,
  * }
  * @phpstan-type TransitInsightsResponse array{
  *     meta: TransitInsightMeta,
@@ -8202,6 +8307,7 @@ namespace FreeAstroApi\Sdk;
  *     range_end: string,
  *     generated_at: string,
  *     resolved_time?: array<string, mixed>|null,
+ *     ephemeris?: EphemerisInfo,
  * }
  * @phpstan-type TransitSearchNextExact array{
  *     series_key: string,
@@ -8311,6 +8417,8 @@ namespace FreeAstroApi\Sdk;
  *     range_end: string,
  *     generated_at: string,
  *     resolved_time?: array<string, mixed>|null,
+ *     orb_policy?: array<string, mixed>|null,
+ *     ephemeris?: EphemerisInfo,
  *     chart_id: string,
  *     generated_document_count: int,
  *     timeline_pass_count: int,
@@ -8330,6 +8438,8 @@ namespace FreeAstroApi\Sdk;
  *     range_end: string,
  *     generated_at: string,
  *     resolved_time?: array<string, mixed>|null,
+ *     orb_policy?: array<string, mixed>|null,
+ *     ephemeris?: EphemerisInfo,
  * }
  * @phpstan-type TransitTimelineRequest array{
  *     natal: NatalChartRequest,
@@ -8456,7 +8566,7 @@ namespace FreeAstroApi\Sdk;
  *     sign: string,
  *     pos: float|int,
  *     abs_pos: float|int,
- *     house: int,
+ *     house?: int|null,
  *     retrograde: bool,
  *     speed: float|int,
  *     variant?: string|null,
@@ -8512,6 +8622,7 @@ namespace FreeAstroApi\Sdk;
  *     day: int,
  *     hour: int,
  *     minute: int,
+ *     second?: int,
  *     city?: string,
  *     lat?: float|int|null,
  *     lng?: float|int|null,
@@ -8528,6 +8639,7 @@ namespace FreeAstroApi\Sdk;
  *     house_system: string,
  *     node_type: string,
  *     timezone_used: string,
+ *     ephemeris?: EphemerisInfo,
  *     requested_divisions: list<int>,
  *     supported_divisions: list<int>,
  *     calibrated_divisions: list<int>,
@@ -8706,6 +8818,7 @@ namespace FreeAstroApi\Sdk;
  *     day: int,
  *     hour: int,
  *     minute: int,
+ *     second?: int,
  *     city?: string,
  *     lat?: float|int|null,
  *     lng?: float|int|null,
@@ -8935,6 +9048,7 @@ namespace FreeAstroApi\Sdk;
  *     day: int,
  *     hour: int,
  *     minute: int,
+ *     second?: int,
  *     city?: string,
  *     lat?: float|int|null,
  *     lng?: float|int|null,
@@ -9236,6 +9350,7 @@ namespace FreeAstroApi\Sdk;
  *     day: int,
  *     hour: int,
  *     minute: int,
+ *     second?: int,
  *     city?: string,
  *     lat?: float|int|null,
  *     lng?: float|int|null,
