@@ -16,7 +16,7 @@ namespace FreeAstroApi\Sdk;
  */
 final class Operations
 {
-    public const COUNT = 142;
+    public const COUNT = 144;
 
     /**
      * @var array<string, array{
@@ -1166,6 +1166,26 @@ final class Operations
             'path' => '/api/v2/vedic/kp',
             'accessor' => ['vedic', 'kp'],
             'hasBody' => true,
+            'pathParams' => [],
+            'requiredQuery' => [],
+            'responseTypes' => ['application/json'],
+            'deprecated' => false,
+        ],
+        'v2_vedic_kp_horary' => [
+            'method' => 'POST',
+            'path' => '/api/v2/vedic/kp/horary',
+            'accessor' => ['vedic', 'kpHorary'],
+            'hasBody' => true,
+            'pathParams' => [],
+            'requiredQuery' => [],
+            'responseTypes' => ['application/json'],
+            'deprecated' => false,
+        ],
+        'v2_vedic_kp_horary_table' => [
+            'method' => 'GET',
+            'path' => '/api/v2/vedic/kp/horary/table',
+            'accessor' => ['vedic', 'kpHoraryTable'],
+            'hasBody' => false,
             'pathParams' => [],
             'requiredQuery' => [],
             'responseTypes' => ['application/json'],

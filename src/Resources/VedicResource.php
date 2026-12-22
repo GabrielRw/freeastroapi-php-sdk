@@ -31,6 +31,9 @@ use FreeAstroApi\Sdk\Schemas;
  * @phpstan-import-type KPChartRenderRequest from Schemas
  * @phpstan-import-type KPChartRequest from Schemas
  * @phpstan-import-type KPChartResponse from Schemas
+ * @phpstan-import-type KPHoraryRequest from Schemas
+ * @phpstan-import-type KPHoraryResponse from Schemas
+ * @phpstan-import-type KPHoraryTableResponse from Schemas
  * @phpstan-import-type MatchRequest from Schemas
  * @phpstan-import-type MatchV2Request from Schemas
  * @phpstan-import-type PanchangRequestV1 from Schemas
@@ -622,6 +625,66 @@ final class VedicResource
             $body,
             $options,
             operationId: 'v2_vedic_kp',
+        );
+
+        return $result;
+    }
+
+    /**
+     * Get KP Horary Chart from a 1-249 Number (v2)
+     *
+     * Return a Krishnamurti Paddhati horary (Prashna) chart.
+     *
+     * `POST /api/v2/vedic/kp/horary`
+     *
+     * @param KPHoraryRequest $body
+     * @param RequestOptions|null $options
+     *
+     * @return KPHoraryResponse
+     *
+     * @throws FreeAstroException
+     */
+    public function kpHorary(array $body, ?RequestOptions $options = null): array
+    {
+        /** @var KPHoraryResponse $result */
+        $result = $this->transport->json(
+            'POST',
+            '/api/v2/vedic/kp/horary',
+            [],
+            [],
+            $body,
+            $options,
+            operationId: 'v2_vedic_kp_horary',
+        );
+
+        return $result;
+    }
+
+    /**
+     * List the 249 KP Horary Numbers (v2)
+     *
+     * Return the 249 KP horary divisions: 243 subs, with the six subs that
+     * straddle a sign boundary split in two.
+     *
+     * `GET /api/v2/vedic/kp/horary/table`
+     *
+     * @param RequestOptions|null $options
+     *
+     * @return KPHoraryTableResponse
+     *
+     * @throws FreeAstroException
+     */
+    public function kpHoraryTable(?RequestOptions $options = null): array
+    {
+        /** @var KPHoraryTableResponse $result */
+        $result = $this->transport->json(
+            'GET',
+            '/api/v2/vedic/kp/horary/table',
+            [],
+            [],
+            null,
+            $options,
+            operationId: 'v2_vedic_kp_horary_table',
         );
 
         return $result;
