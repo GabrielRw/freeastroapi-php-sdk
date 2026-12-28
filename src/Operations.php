@@ -16,7 +16,7 @@ namespace FreeAstroApi\Sdk;
  */
 final class Operations
 {
-    public const COUNT = 144;
+    public const COUNT = 145;
 
     /**
      * @var array<string, array{
@@ -59,6 +59,16 @@ final class Operations
             'pathParams' => [],
             'requiredQuery' => [],
             'responseTypes' => ['application/json'],
+            'deprecated' => false,
+        ],
+        'v1_chinese_bazi_chart' => [
+            'method' => 'POST',
+            'path' => '/api/v1/chinese/bazi/chart',
+            'accessor' => ['chinese', 'baziChart'],
+            'hasBody' => true,
+            'pathParams' => [],
+            'requiredQuery' => [],
+            'responseTypes' => ['image/svg+xml', 'image/png'],
             'deprecated' => false,
         ],
         'v1_chinese_bazi_dictionary' => [
