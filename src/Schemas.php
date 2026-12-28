@@ -908,6 +908,9 @@ namespace FreeAstroApi\Sdk;
  *     resolved_timezone: string,
  *     time_standard: string,
  *     equation_of_time_minutes: float|int,
+ *     birth_instant_utc: string,
+ *     solar_term_reference_time: string,
+ *     solar_terms_timezone: string,
  *     solar_terms: array<string, string>,
  *     ...<string, mixed>
  * }
@@ -1016,6 +1019,8 @@ namespace FreeAstroApi\Sdk;
  * }
  * @phpstan-type BaziChartLuckCycle array{
  *     start_age_years: int,
+ *     start_age_months?: int|null,
+ *     start_age_days?: int|null,
  *     is_forward: bool,
  *     pillars: list<BaziChartLuckCyclePillar>,
  *     ...<string, mixed>
@@ -1097,6 +1102,29 @@ namespace FreeAstroApi\Sdk;
  *     structure_rationale: string,
  *     xi_ji_method: string,
  *     ...<string, mixed>
+ * }
+ * @phpstan-type BaziChartRenderRequest array{
+ *     year: int,
+ *     month: int,
+ *     day: int,
+ *     hour?: int|null,
+ *     minute?: int|null,
+ *     lat?: float|int|null,
+ *     lng?: float|int|null,
+ *     city?: string|null,
+ *     tz_str?: string|null,
+ *     sex?: 'M'|'F',
+ *     time_standard?: 'civil'|'true_solar'|'true_solar_absolute',
+ *     calendar?: 'gregorian'|'julian',
+ *     lang?: 'en'|'zh-Hans'|'zh-Hant',
+ *     format?: 'svg'|'png',
+ *     view?: 'full'|'pillars'|'luck',
+ *     theme?: 'light'|'dark',
+ *     color?: bool,
+ *     column_order?: 'rtl'|'ltr',
+ *     layout?: 'desktop'|'mobile',
+ *     width?: int|null,
+ *     png_quality_scale?: float|int,
  * }
  * @phpstan-type BaziChartResponse array{
  *     day_master: BaziChartDayMaster,

@@ -16,6 +16,7 @@ use FreeAstroApi\Sdk\Schemas;
 /**
  * Operations reached through `$client->chinese`.
  *
+ * @phpstan-import-type BaziChartRenderRequest from Schemas
  * @phpstan-import-type BaziChartResponse from Schemas
  * @phpstan-import-type BaziDictionaryResponse from Schemas
  * @phpstan-import-type BaziFlowRequest from Schemas
@@ -70,6 +71,36 @@ final class ChineseResource
         );
 
         return $result;
+    }
+
+    /**
+     * Render BaZi Chart (SVG/PNG)
+     *
+     * Draw the Four Pillars table (ten gods, stems, branches, hidden stems) and the luck pillars.
+     *
+     * `POST /api/v1/chinese/bazi/chart`
+     *
+     * Returns the image/svg+xml or image/png response body as a string; binary formats are raw bytes.
+     *
+     * @param BaziChartRenderRequest $body
+     * @param RequestOptions|null $options
+     *
+     * @return string
+     *
+     * @throws FreeAstroException
+     */
+    public function baziChart(array $body, ?RequestOptions $options = null): string
+    {
+        return $this->transport->text(
+            'POST',
+            '/api/v1/chinese/bazi/chart',
+            [],
+            [],
+            $body,
+            $options,
+            'image/svg+xml, image/png',
+            operationId: 'v1_chinese_bazi_chart',
+        );
     }
 
     /**
